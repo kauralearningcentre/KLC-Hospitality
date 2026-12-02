@@ -89,80 +89,6 @@
         .rotate-y-180 { transform: rotateY(180deg); }
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-        /* Penyesuaian layar mobile saat keyboard virtual muncul di Speed Word */
-        @media (max-width: 767px) {
-            body.mobile-kb-active {
-                padding-bottom: 0.75rem !important;
-            }
-            body.mobile-kb-active header {
-                display: none !important;
-            }
-            body.mobile-kb-active main {
-                padding-top: 0.5rem !important;
-            }
-            body.mobile-kb-active #sw-header-intro,
-            body.mobile-kb-active #sw-settings-bar {
-                display: none !important;
-            }
-            body.mobile-kb-active #sw-arena-card {
-                padding: 0.875rem !important;
-                border-radius: 1.25rem !important;
-            }
-            body.mobile-kb-active #sw-top-status {
-                padding-bottom: 0.5rem !important;
-                margin-bottom: 0.5rem !important;
-            }
-            body.mobile-kb-active #sw-timer-wrap {
-                margin-bottom: 0.625rem !important;
-            }
-            body.mobile-kb-active #sw-play-area {
-                gap: 0.625rem !important;
-            }
-            body.mobile-kb-active #sw-question-box {
-                padding: 0.75rem !important;
-                gap: 0.375rem !important;
-            }
-            body.mobile-kb-active #sw-definition {
-                font-size: 0.95rem !important;
-                line-height: 1.35 !important;
-            }
-            body.mobile-kb-active #sw-hint-badges {
-                padding-top: 0.25rem !important;
-                gap: 0.375rem !important;
-            }
-            body.mobile-kb-active #sw-hint-badges > div {
-                padding: 0.3rem 0.65rem !important;
-                border-radius: 0.75rem !important;
-            }
-            body.mobile-kb-active #sw-first-letter {
-                font-size: 1.05rem !important;
-            }
-            body.mobile-kb-active #sw-letter-hint {
-                font-size: 0.8rem !important;
-            }
-            body.mobile-kb-active #sw-input-row {
-                flex-direction: row !important;
-                gap: 0.4rem !important;
-            }
-            body.mobile-kb-active #sw-input {
-                padding: 0.65rem 0.75rem !important;
-                font-size: 0.95rem !important;
-                text-align: left !important;
-                border-radius: 0.875rem !important;
-            }
-            body.mobile-kb-active #sw-submit-btn {
-                padding: 0.65rem 1rem !important;
-                border-radius: 0.875rem !important;
-            }
-            body.mobile-kb-active #sw-bottom-controls {
-                padding-top: 0.5rem !important;
-            }
-            body.mobile-kb-active #sw-bottom-controls button {
-                padding-top: 0.45rem !important;
-                padding-bottom: 0.45rem !important;
-            }
-        }
     </style>
 </head>
 <body class="antialiased selection:bg-resort-emerald selection:text-white pb-12">
@@ -653,25 +579,35 @@
 
             <!-- Arena Permainan Speed Word -->
             <div class="max-w-2xl mx-auto">
-                <!-- Pengaturan Waktu & Sumber Kata di Atas Game -->
-                <div id="sw-settings-bar" class="bg-white border border-stone-200 rounded-2xl p-3 sm:p-4 mb-3.5 shadow-2xs grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <!-- Pengaturan Mode, Waktu & Sumber Kata di Atas Game -->
+                <div id="sw-settings-bar" class="bg-white border border-stone-200 rounded-2xl p-3 sm:p-4 mb-3.5 shadow-2xs grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    <div>
+                        <label for="speedword-mode-select" class="block text-[10px] font-bold uppercase tracking-wider text-stone-500 mb-1 ml-1">
+                            <i class="fa-solid fa-gamepad text-resort-emerald mr-1"></i> Mode Permainan
+                        </label>
+                        <select id="speedword-mode-select" onchange="changeSpeedWordMode(this.value)" class="w-full px-3 py-2.5 bg-resort-sand border border-stone-300 rounded-xl font-bold text-xs sm:text-sm text-resort-charcoal focus:outline-none focus:border-resort-emerald">
+                            <option value="timed60" selected>Timed Round (60 Detik)</option>
+                            <option value="survival">Survival Mode (1 Nyawa)</option>
+                            <option value="perword">Per Kata (Timer Standar)</option>
+                        </select>
+                    </div>
                     <div>
                         <label for="speedword-time-select" class="block text-[10px] font-bold uppercase tracking-wider text-stone-500 mb-1 ml-1">
                             <i class="fa-solid fa-stopwatch text-resort-emerald mr-1"></i> Rentang Waktu
                         </label>
-                        <select id="speedword-time-select" onchange="changeSpeedWordTimeLimit(parseInt(this.value))" class="w-full px-3.5 py-2.5 bg-resort-sand border border-stone-300 rounded-xl font-bold text-xs sm:text-sm text-resort-charcoal focus:outline-none focus:border-resort-emerald">
-                            <option value="10">10 Detik (Kilat)</option>
-                            <option value="15">15 Detik (Cepat)</option>
-                            <option value="20" selected>20 Detik (Standar)</option>
-                            <option value="30">30 Detik (Santai)</option>
-                            <option value="45">45 Detik (Pemula)</option>
+                        <select id="speedword-time-select" onchange="changeSpeedWordTimeLimit(parseInt(this.value))" class="w-full px-3 py-2.5 bg-resort-sand border border-stone-300 rounded-xl font-bold text-xs sm:text-sm text-resort-charcoal focus:outline-none focus:border-resort-emerald">
+                            <option value="60" selected>60 Detik (Ronde Cepat)</option>
+                            <option value="45">45 Detik</option>
+                            <option value="30">30 Detik</option>
+                            <option value="20">20 Detik</option>
+                            <option value="15">15 Detik (Kilat)</option>
                         </select>
                     </div>
                     <div>
                         <label for="speedword-track-select" class="block text-[10px] font-bold uppercase tracking-wider text-stone-500 mb-1 ml-1">
-                            <i class="fa-solid fa-book text-resort-gold mr-1"></i> Sumber Kata (Word Bank)
+                            <i class="fa-solid fa-book text-resort-gold mr-1"></i> Sumber Kata
                         </label>
-                        <select id="speedword-track-select" onchange="resetSpeedWordSession()" class="w-full px-3.5 py-2.5 bg-resort-sand border border-stone-300 rounded-xl font-bold text-xs sm:text-sm text-resort-charcoal focus:outline-none focus:border-resort-emerald">
+                        <select id="speedword-track-select" onchange="resetSpeedWordSession()" class="w-full px-3 py-2.5 bg-resort-sand border border-stone-300 rounded-xl font-bold text-xs sm:text-sm text-resort-charcoal focus:outline-none focus:border-resort-emerald">
                             <option value="all">Semua Word Bank (Acak)</option>
                             <option value="hosp">Word Bank: Hospitality</option>
                             <option value="gen">Word Bank: General English</option>
@@ -687,7 +623,7 @@
                                 Level 1 • Pemula
                             </span>
                             <span id="sw-time-badge" class="text-[11px] font-bold uppercase tracking-wider text-amber-900 bg-amber-100 border border-amber-300 px-3 py-1 rounded-full">
-                                Timer • 20.0s
+                                Timed • 60.0s
                             </span>
                             <span id="sw-cat-badge" class="hidden sm:inline-block text-[11px] font-bold uppercase tracking-wider text-resort-emerald bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">
                                 Word Bank
@@ -709,7 +645,7 @@
                             <span class="text-stone-600 flex items-center gap-1.5">
                                 <i class="fa-solid fa-stopwatch text-resort-emerald"></i> Sisa Waktu
                             </span>
-                            <span id="sw-timer-text" class="text-sm font-extrabold text-resort-emerald">20.0s</span>
+                            <span id="sw-timer-text" class="text-sm font-extrabold text-resort-emerald">60.0s</span>
                         </div>
                         <div class="w-full h-3 bg-stone-200 rounded-full overflow-hidden">
                             <div id="sw-timer-bar" class="h-full bg-resort-emerald rounded-full transition-all duration-100" style="width: 100%"></div>
@@ -722,43 +658,40 @@
                             <i class="fa-solid fa-bolt"></i>
                         </div>
                         <div>
-                            <h3 class="font-serif font-bold text-xl sm:text-2xl text-resort-charcoal">Siap Uji Kecepatan Kosakatamu?</h3>
-                            <p class="text-xs sm:text-sm text-stone-600 mt-1 max-w-md mx-auto leading-relaxed">
-                                Kamu akan diberi <b>definisi</b> dan <b>huruf pertama</b>. Ketik kata bahasa Inggris yang tepat dan tekan <b>Enter</b> atau tombol <b>Jawab</b> sebelum timer habis!
+                            <h3 class="font-serif font-bold text-xl sm:text-2xl text-resort-charcoal">First-Letter Speed Word Game</h3>
+                            <p class="text-xs sm:text-sm text-stone-600 mt-1.5 max-w-md mx-auto leading-relaxed">
+                                Tebak kata bahasa Inggris dari <b>huruf pertamanya</b> dan <b>deskripsi singkat</b> (contoh: <b>S</b> — buah tropis manis yang sering dimakan di pantai Bali). Ketik secepat mungkin sebelum waktu habis!
                             </p>
                         </div>
-                        <button onclick="startSpeedWordRound()" class="btn-pill px-8 py-3.5 rounded-full bg-resort-emerald text-white font-bold text-xs sm:text-sm uppercase tracking-wider hover:bg-emerald-800 shadow-sm inline-flex items-center gap-2">
+                        <button onclick="startSpeedWordRound(true)" class="btn-pill px-8 py-3.5 rounded-full bg-resort-emerald text-white font-bold text-xs sm:text-sm uppercase tracking-wider hover:bg-emerald-800 shadow-sm inline-flex items-center gap-2">
                             <i class="fa-solid fa-play"></i> Mulai Tantangan
                         </button>
                     </div>
 
                     <!-- Area Bermain Aktif -->
-                    <div id="sw-play-area" class="hidden flex flex-col space-y-5">
+                    <div id="sw-play-area" class="hidden flex flex-col space-y-4">
                         <!-- Kartu Definisi & Petunjuk Huruf Pertama -->
                         <div id="sw-question-box" class="p-4 sm:p-6 rounded-2xl bg-resort-sand border border-stone-200/90 text-center flex flex-col space-y-3">
-                            <span class="text-[11px] font-bold uppercase tracking-wider text-stone-500 block">Definisi / Makna Kata:</span>
-                            <h3 id="sw-definition" class="font-serif font-bold text-xl sm:text-2xl text-resort-charcoal leading-snug max-w-lg mx-auto">
-                                Barang bawaan atau koper milik tamu saat bepergian (topik: First Impression).
-                            </h3>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-stone-500 block">Huruf Awal & Deskripsi Singkat:</span>
+                            <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-3 max-w-xl mx-auto">
+                                <span id="sw-first-letter" class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-resort-emerald text-amber-300 font-sans font-extrabold text-2xl flex items-center justify-center shadow-xs shrink-0">S</span>
+                                <h3 id="sw-definition" class="font-serif font-bold text-lg sm:text-xl text-resort-charcoal leading-snug text-center sm:text-left">
+                                    Koper atau tas bawaan milik tamu yang menginap atau bepergian.
+                                </h3>
+                            </div>
 
-                            <div id="sw-hint-badges" class="pt-2 flex flex-wrap items-center justify-center gap-2.5">
-                                <div class="inline-flex items-center gap-2 bg-white border-2 border-resort-emerald/40 px-4 py-2 rounded-2xl shadow-2xs">
-                                    <span class="text-xs font-bold text-stone-500 uppercase">Huruf Awal:</span>
-                                    <span id="sw-first-letter" class="font-sans font-extrabold text-xl sm:text-2xl text-resort-emerald">S</span>
-                                </div>
-                                <div class="inline-flex items-center gap-2 bg-white border border-stone-300 px-4 py-2 rounded-2xl">
-                                    <span class="text-xs font-bold text-stone-500 uppercase">Panjang:</span>
-                                    <span id="sw-letter-hint" class="font-mono font-bold text-sm sm:text-base text-resort-charcoal tracking-widest">S _ _ _ _ _</span>
+                            <div id="sw-hint-badges" class="pt-1 flex flex-wrap items-center justify-center gap-2">
+                                <div class="inline-flex items-center gap-2 bg-white border border-stone-300 px-3.5 py-1.5 rounded-full">
+                                    <span class="text-[11px] font-bold text-stone-500 uppercase">Pola Huruf:</span>
+                                    <span id="sw-letter-hint" class="font-mono font-bold text-xs sm:text-sm text-resort-charcoal tracking-widest">S _ _ _ _ _</span>
                                 </div>
                             </div>
                         </div>
 
                         <!-- Kotak Ketik Jawaban -->
-                        <div class="space-y-2.5">
+                        <div class="space-y-2">
                             <div id="sw-input-row" class="flex flex-col sm:flex-row gap-2.5">
                                 <input type="text" id="sw-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
-                                    onfocus="handleMobileSpeedWordFocus(true)"
-                                    onblur="handleMobileSpeedWordFocus(false)"
                                     onkeydown="if(event.key === 'Enter') submitSpeedWordAnswer()"
                                     placeholder="Ketik kata lengkap di sini..."
                                     class="flex-1 min-w-0 px-5 py-3.5 rounded-2xl bg-white border-2 border-stone-300 focus:border-resort-emerald focus:outline-none font-sans font-bold text-base sm:text-lg text-resort-charcoal text-center sm:text-left shadow-2xs">
@@ -768,8 +701,8 @@
                             </div>
                         </div>
 
-                        <!-- Feedback Hasil Ronde (Mengambang tipis di atas pada mobile agar tidak menutupi soal/keyboard) -->
-                        <div id="sw-feedback" class="hidden fixed top-2 left-3 right-3 z-50 shadow-lg pointer-events-none md:static md:z-auto md:shadow-none md:pointer-events-auto p-2.5 sm:p-3.5 rounded-2xl text-center font-bold text-xs sm:text-sm"></div>
+                        <!-- Feedback Hasil Ronde -->
+                        <div id="sw-feedback" class="hidden p-2.5 sm:p-3 rounded-2xl text-center font-bold text-xs sm:text-sm"></div>
 
                         <!-- Kontrol Bawah -->
                         <div id="sw-bottom-controls" class="flex items-center justify-between gap-2 pt-3 border-t border-stone-200">
@@ -1204,27 +1137,56 @@
                 </div>
             </div>
 
-            <!-- Umpan Balik AI -->
-            <div class="mt-4 p-4 rounded-2xl bg-white border border-stone-200 space-y-2">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-resort-gold block">
-                    <i class="fa-solid fa-wand-magic-sparkles mr-1"></i> Evaluasi AI:
+            <!-- Ringkasan Evaluasi AI -->
+            <div class="mt-4 p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200/80 space-y-2">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-resort-emerald block">
+                    <i class="fa-solid fa-robot mr-1"></i> Catatan Pemeriksa Makna:
                 </span>
-                <p id="st-modal-feedback" class="text-xs sm:text-sm text-stone-700 leading-relaxed"></p>
-                <div id="st-modal-missing-wrap" class="hidden pt-2 border-t border-stone-100">
-                    <span class="text-[11px] font-bold text-amber-800 block"><i class="fa-solid fa-circle-info text-amber-600 mr-1"></i> Catatan Penyempurnaan:</span>
-                    <p id="st-modal-missing" class="text-xs text-stone-600 mt-0.5 leading-relaxed"></p>
+                <p id="st-modal-feedback" class="text-xs sm:text-sm text-resort-charcoal leading-relaxed font-medium">
+                    Evaluasi makna terjemahan...
+                </p>
+                <div id="st-modal-missing-wrap" class="hidden pt-2 border-t border-amber-200/80 text-xs text-amber-900">
+                    <strong class="block mb-0.5"><i class="fa-solid fa-circle-info text-amber-600 mr-1"></i> Bagian yang perlu dilengkapi:</strong>
+                    <span id="st-modal-missing" class="leading-relaxed"></span>
                 </div>
             </div>
 
-            <!-- Tombol Aksi Pop-up -->
-            <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <!-- Tombol Aksi Modal -->
+            <div class="mt-6 grid grid-cols-2 gap-2.5">
                 <button onclick="closeStoryEvalModal()" class="btn-pill py-3 px-4 rounded-full bg-white border border-stone-300 text-stone-700 hover:bg-stone-100 font-bold text-xs sm:text-sm">
-                    Lihat Detail Halaman
+                    Tutup
                 </button>
                 <button id="st-modal-primary-btn" onclick="handleStoryModalPrimaryAction()" class="btn-pill py-3 px-4 rounded-full bg-resort-emerald text-white hover:bg-emerald-800 font-bold text-xs sm:text-sm shadow-xs">
                     Cerita Berikutnya →
                 </button>
             </div>
+        </div>
+    </div>
+
+    <!-- NOTIFIKASI KECIL PENYEMANGAT DI POJOK ATAS (TIDAK MENGHALANGI KEYBOARD & SOAL) -->
+    <div id="milestone-toast" class="fixed top-3 sm:top-22 left-1/2 -translate-x-1/2 sm:left-auto sm:translate-x-0 sm:right-6 z-50 hidden pointer-events-none w-[92vw] max-w-xs sm:max-w-sm bg-white/95 backdrop-blur-md rounded-2xl p-3 sm:p-3.5 shadow-xl border-2 border-amber-300 overflow-hidden transition-all duration-300 opacity-0 -translate-y-2">
+        <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-base shrink-0">
+                <i id="milestone-icon" class="fa-solid fa-star"></i>
+            </div>
+            <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-2">
+                    <span id="milestone-badge" class="text-[10px] font-bold uppercase tracking-wider text-resort-emerald bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
+                        Semangat!
+                    </span>
+                    <span class="text-[10px] font-semibold text-stone-400">2.5d</span>
+                </div>
+                <h4 id="milestone-title" class="font-serif font-bold text-xs sm:text-sm text-resort-charcoal mt-0.5 leading-snug truncate">
+                    Luar Biasa!
+                </h4>
+                <p id="milestone-desc" class="text-[11px] text-stone-600 leading-snug line-clamp-2">
+                    Terus pertahankan semangat belajarmu!
+                </p>
+            </div>
+        </div>
+        <!-- Progress bar hitung mundur hilang otomatis -->
+        <div class="w-full h-1 bg-amber-100 rounded-full overflow-hidden mt-2">
+            <div id="milestone-timer-bar" class="h-full bg-amber-400 rounded-full transition-all ease-linear" style="width: 100%; transition-duration: 2500ms;"></div>
         </div>
     </div>
 
@@ -1293,33 +1255,6 @@
                     Periksa Jawaban
                 </button>
             </div>
-        </div>
-    </div>
-
-    <!-- NOTIFIKASI KECIL PENYEMANGAT DI POJOK BAWAH (NON-BLOCKING & HILANG OTOMATIS) -->
-    <div id="milestone-toast" class="fixed bottom-20 md:bottom-6 right-3.5 sm:right-6 z-40 hidden pointer-events-none max-w-xs sm:max-w-sm bg-white/95 backdrop-blur-md rounded-2xl p-3.5 sm:p-4 shadow-xl border-2 border-amber-300 overflow-hidden transition-all duration-300 opacity-0 translate-y-2">
-        <div class="flex items-start gap-3">
-            <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-lg shrink-0 mt-0.5">
-                <i id="milestone-icon" class="fa-solid fa-star"></i>
-            </div>
-            <div class="min-w-0 flex-1">
-                <div class="flex items-center justify-between gap-2">
-                    <span id="milestone-badge" class="text-[10px] font-bold uppercase tracking-wider text-resort-emerald bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
-                        Semangat!
-                    </span>
-                    <span class="text-[10px] font-semibold text-stone-400">Otomatis tertutup</span>
-                </div>
-                <h4 id="milestone-title" class="font-serif font-bold text-sm sm:text-base text-resort-charcoal mt-1 leading-snug">
-                    Luar Biasa!
-                </h4>
-                <p id="milestone-desc" class="text-[11px] sm:text-xs text-stone-600 mt-0.5 leading-relaxed">
-                    Terus pertahankan semangat belajarmu!
-                </p>
-            </div>
-        </div>
-        <!-- Progress bar hitung mundur hilang otomatis -->
-        <div class="w-full h-1 bg-amber-100 rounded-full overflow-hidden mt-3">
-            <div id="milestone-timer-bar" class="h-full bg-amber-400 rounded-full transition-all ease-linear" style="width: 100%; transition-duration: 3500ms;"></div>
         </div>
     </div>
 
@@ -4094,8 +4029,9 @@
         let currentSwItem = null;
         let swStreak = 0;
         let swScore = 0;
-        let swTimeLimit = 20;
-        let swTimeRemaining = 20;
+        let swMode = 'timed60';
+        let swTimeLimit = 60;
+        let swTimeRemaining = 60;
         let swTimerInterval = null;
         let swLocked = false;
         let swRevealedIndices = [];
@@ -4205,13 +4141,13 @@
                 bar.style.width = '100%';
             }
 
-            toast.classList.remove('hidden', 'opacity-0', 'translate-y-2');
+            toast.classList.remove('hidden', 'opacity-0', '-translate-y-2');
             toast.classList.add('opacity-100', 'translate-y-0');
 
             requestAnimationFrame(() => {
                 requestAnimationFrame(() => {
                     if (bar) {
-                        bar.style.transitionDuration = '3500ms';
+                        bar.style.transitionDuration = '2500ms';
                         bar.style.width = '0%';
                     }
                 });
@@ -4219,29 +4155,504 @@
 
             milestoneAutoTimer = setTimeout(() => {
                 closeMilestoneModal();
-            }, 3500);
+            }, 2500);
         }
 
         function closeMilestoneModal() {
             const toast = document.getElementById('milestone-toast');
             if (!toast) return;
             toast.classList.remove('opacity-100', 'translate-y-0');
-            toast.classList.add('opacity-0', 'translate-y-2');
+            toast.classList.add('opacity-0', '-translate-y-2');
             setTimeout(() => {
                 toast.classList.add('hidden');
             }, 300);
         }
 
         // ==========================================
-        // AUDIO ENGINE (TONE.JS & ENGLISH-ONLY TTS)
+        // SPEED WORD MINIGAME (FIRST-LETTER SPEED WORD GAME)
         // ==========================================
-        let lastToneScheduledTime = 0;
+        const customWordDefinitions = {
+            "LUGGAGE": "Koper atau tas bawaan milik tamu yang menginap atau bepergian.",
+            "SUITCASES": "Koper besar beroda yang digunakan untuk membawa pakaian saat traveling.",
+            "TRUNK": "Bagasi bagian belakang pada kendaraan mobil untuk menaruh koper.",
+            "TOWEL": "Kain lembut untuk mengeringkan tubuh setelah mandi atau berenang.",
+            "PILLOW": "Bantal empuk sebagai penyangga kepala saat tidur di kamar.",
+            "BLANKET": "Selimut tebal untuk menghangatkan tubuh saat tidur.",
+            "PASSPORT": "Dokumen resmi identitas perjalanan internasional milik tamu asing.",
+            "ELEVATOR": "Lift otomatis untuk naik dan turun antar lantai gedung.",
+            "RESTROOM": "Kamar kecil atau toilet umum yang tersedia di area publik.",
+            "SARONG": "Kain tradisional Bali yang dililitkan di pinggang saat masuk ke pura.",
+            "SASH": "Selendang kain yang diikatkan di pinggang bersama sarung saat ke pura.",
+            "TEMPLE": "Tempat suci peribadatan umat Hindu di Bali (Pura).",
+            "AMBULANCE": "Kendaraan darurat medis untuk membawa pasien ke rumah sakit.",
+            "PHARMACY": "Apotek tempat membeli obat-obatan dan perlengkapan kesehatan.",
+            "RECEIPT": "Struk atau tanda bukti pembayaran resmi setelah transaksi belanja.",
+            "WARDROBE": "Lemari pakaian besar di dalam kamar tidur.",
+            "BALCONY": "Teras kecil di bagian luar kamar yang menghadap pemandangan.",
+            "HEADACHE": "Rasa nyeri atau sakit pada bagian kepala.",
+            "STOMACHACHE": "Rasa sakit atau mulas pada bagian perut.",
+            "FEVER": "Kondisi suhu tubuh yang meningkat tinggi saat sakit (demam).",
+            "RESCHEDULE": "Mengatur atau menjadwalkan ulang waktu keberangkatan atau kegiatan.",
+            "DELAYED": "Tertunda atau mengalami keterlambatan dari jadwal semula.",
+            "SNORKELING": "Aktivitas berenang di permukaan laut memakai masker dan pipa napas.",
+            "SUNSET": "Momen matahari terbenam di ufuk barat pada sore hari.",
+            "BREAKFAST": "Hidangan makan pagi yang disajikan sebelum memulai aktivitas.",
+            "COMPLIMENTARY": "Fasilitas atau layanan yang diberikan gratis tanpa biaya tambahan.",
+            "WELCOME": "Ucapan ramah untuk menyambut kedatangan tamu.",
+            "ASSIST": "Membantu atau menolong tamu dengan sopan.",
+            "HELP": "Memberikan pertolongan atau bantuan kepada seseorang.",
+            "CHECK": "Memeriksa atau mengecek sesuatu dengan teliti.",
+            "INSPECT": "Melakukan pemeriksaan standar terhadap barang atau ruangan.",
+            "CONVENIENT": "Waktu atau kondisi yang nyaman dan sesuai bagi tamu.",
+            "SLEEP": "Beristirahat dengan memejamkan mata di malam hari.",
+            "STAY": "Masa menginap tamu di sebuah penginapan atau resort.",
+            "ACTIVITIES": "Berbagai kegiatan atau aktivitas seru selama liburan.",
+            "STRAIGHT": "Arah lurus ke depan tanpa berbelok kiri atau kanan.",
+            "LEFT": "Arah sebelah kiri saat menunjukkan jalan.",
+            "RIGHT": "Arah sebelah kanan saat menunjukkan jalan.",
+            "SLIPPERY": "Permukaan lantai yang basah dan licin sehingga harus berhati-hati.",
+            "IRON": "Alat pemanas untuk merapikan pakaian yang kusut.",
+            "CALM": "Sikap tenang dan tidak panik saat menghadapi situasi darurat.",
+            "HURT": "Merasa sakit atau terluka pada bagian tubuh.",
+            "CURRENT": "Arus air laut yang bergerak kuat di pantai.",
+            "DEPART": "Berangkat meninggalkan penginapan atau memulai perjalanan.",
+            "BELONGINGS": "Barang-barang pribadi milik seseorang yang dibawa bepergian.",
+            "TRAFFIC": "Kepadatan kendaraan di jalan raya (lalu lintas / macet).",
+            "HELLO": "Kata sapaan ramah yang umum diucapkan saat bertemu seseorang.",
+            "MORNING": "Waktu pagi hari sejak matahari terbit hingga menjelang siang.",
+            "AFTERNOON": "Waktu siang hingga sore hari.",
+            "EVENING": "Waktu petang hingga malam hari.",
+            "PARENTS": "Ayah dan ibu kandung dalam sebuah keluarga.",
+            "SIBLINGS": "Saudara kandung laki-laki maupun perempuan.",
+            "HUSBAND": "Pasangan pria dalam pernikahan.",
+            "WIFE": "Pasangan wanita dalam pernikahan.",
+            "COUSIN": "Anak dari paman atau bibi (sepupu).",
+            "UMBRELLA": "Alat pelindung tubuh dari hujan atau terik matahari.",
+            "FRIENDLY": "Sikap ramah, hangat, dan bersahabat kepada orang lain.",
+            "POLITE": "Berperilaku dan bertutur kata sopan.",
+            "EXPENSIVE": "Memiliki harga yang mahal atau tinggi.",
+            "CHEAP": "Memiliki harga yang murah dan terjangkau.",
+            "CLEAN": "Kondisi ruangan atau benda yang bersih dan rapi.",
+            "DIRTY": "Kondisi benda atau tempat yang kotor dan perlu dibersihkan.",
+            "SPICY": "Rasa makanan yang pedas karena cabai atau merica.",
+            "DELICIOUS": "Rasa makanan atau minuman yang sangat enak dan lezat.",
+            "MENU": "Daftar pilihan makanan dan minuman yang tersedia di restoran.",
+            "BILL": "Catatan rincian biaya yang harus dibayar setelah makan.",
+            "DISCOUNT": "Potongan harga khusus saat berbelanja.",
+            "CASH": "Uang tunai berupa kertas atau koin untuk pembayaran.",
+            "SUNNY": "Cuaca cerah dengan sinar matahari yang terang.",
+            "RAINY": "Cuaca saat turun hujan dari langit.",
+            "HUMID": "Udara yang terasa lembap dan hangat.",
+            "SWIMMING": "Olahraga atau aktivitas berenang di kolam atau laut.",
+            "HIKING": "Kegiatan berjalan kaki mendaki bukit atau jalur alam.",
+            "COOKING": "Kegiatan mengolah bahan makanan di dapur.",
+            "DIZZY": "Perasaan kepala berputar dan kehilangan keseimbangan (pusing).",
+            "MEDICINE": "Obat yang diminum untuk menyembuhkan sakit.",
+            "DOCTOR": "Tenaga medis ahli yang memeriksa dan mengobati pasien.",
+            "KITCHEN": "Ruangan di rumah atau restoran tempat memasak makanan.",
+            "BEDROOM": "Kamar tidur tempat beristirahat.",
+            "MIRROR": "Kaca bening untuk melihat pantulan bayangan diri.",
+            "SOFA": "Kursi panjang yang empuk untuk bersantai di ruang tamu.",
+            "FRIDGE": "Lemari pendingin untuk menyimpan makanan dan minuman dingin.",
+            "YESTERDAY": "Hari sebelum hari ini (kemarin).",
+            "TOMORROW": "Hari setelah hari ini (besok).",
+            "HELMET": "Pelindung kepala wajib saat mengendarai sepeda motor.",
+            "DRIVER": "Orang yang mengemudikan mobil atau kendaraan.",
+            "SCHEDULE": "Daftar rencana waktu kegiatan atau keberangkatan.",
+            "PROBLEM": "Masalah atau kendala yang perlu diselesaikan.",
+            "COLLEAGUE": "Rekan kerja dalam satu tim atau perusahaan.",
+            "READY": "Kondisi sudah siap sedia untuk digunakan atau dimulai."
+        };
 
+        function createCleanWordClue(word, rawMeaning, moduleTitle) {
+            if (customWordDefinitions[word]) return customWordDefinitions[word];
+            const cleaned = rawMeaning
+                .replace(/\(.*?\)/g, '')
+                .replace(/—.*$/g, '')
+                .trim();
+            if (!cleaned) return `Istilah bahasa Inggris yang berkaitan dengan ${moduleTitle}.`;
+            return `${cleaned.charAt(0).toUpperCase() + cleaned.slice(1)} dalam bahasa Inggris.`;
+        }
+
+        function buildSpeedWordPool() {
+            const trackFilter = document.getElementById('speedword-track-select')?.value || 'all';
+            const pool = [];
+            const seenWords = new Set();
+
+            modulesData.forEach(m => {
+                if (trackFilter === 'hosp' && m.track !== 'hosp') return;
+                if (trackFilter === 'gen' && m.track === 'hosp') return;
+
+                m.wordBank.forEach(w => {
+                    if (/[+→=:]/.test(w.en) || /[+→=:]/.test(w.id)) return;
+
+                    const enParts = w.en.split('/').map(s => s.replace(/\(.*?\)/g, '').trim()).filter(Boolean);
+                    const idParts = w.id.split('/').map(s => s.replace(/\(.*?\)/g, '').trim()).filter(Boolean);
+                    if (enParts.length === 0 || idParts.length === 0) return;
+
+                    enParts.forEach((rawCandidate, idx) => {
+                        const cleanEn = rawCandidate.replace(/[^A-Za-z]/g, '').toUpperCase();
+                        if (cleanEn.length < 3 || cleanEn.length > 14) return;
+                        if (seenWords.has(cleanEn)) return;
+
+                        const rawMeaning = (idParts[idx] || idParts[0]).split('—')[0].trim();
+                        if (!rawMeaning || rawMeaning.split(/\s+/).length > 6) return;
+
+                        seenWords.add(cleanEn);
+                        const fullDef = createCleanWordClue(cleanEn, rawMeaning, m.shortTitle);
+
+                        pool.push({
+                            word: cleanEn,
+                            definition: fullDef,
+                            shortMeaning: rawMeaning,
+                            category: m.track === 'hosp' ? 'Hospitality Word Bank' : 'General Word Bank',
+                            modCode: m.code
+                        });
+                    });
+                });
+            });
+
+            return shuffleArray(pool);
+        }
+
+        function stopSpeedWordTimer() {
+            if (swTimerInterval) {
+                clearInterval(swTimerInterval);
+                swTimerInterval = null;
+            }
+        }
+
+        function changeSpeedWordMode(mode) {
+            swMode = mode;
+            const timeSelect = document.getElementById('speedword-time-select');
+            if (mode === 'timed60' && timeSelect) {
+                swTimeLimit = 60;
+                timeSelect.value = '60';
+            } else if (mode === 'perword' && timeSelect && parseInt(timeSelect.value) === 60) {
+                swTimeLimit = 20;
+                timeSelect.value = '20';
+            }
+            resetSpeedWordSession();
+        }
+
+        function changeSpeedWordTimeLimit(seconds) {
+            swTimeLimit = seconds;
+            swTimeRemaining = seconds;
+            updateSpeedWordModeBadge();
+            const timerText = document.getElementById('sw-timer-text');
+            if (timerText) timerText.textContent = `${seconds.toFixed(1)}s`;
+
+            if (currentSwItem && !swLocked) {
+                startSpeedWordTimer();
+            }
+        }
+
+        function updateSpeedWordModeBadge() {
+            const timeBadge = document.getElementById('sw-time-badge');
+            if (!timeBadge) return;
+            if (swMode === 'survival') {
+                timeBadge.textContent = `Survival • ${swTimeLimit.toFixed(0)}s/kata`;
+            } else if (swMode === 'timed60') {
+                timeBadge.textContent = `Timed Round • ${swTimeLimit.toFixed(0)}s`;
+            } else {
+                timeBadge.textContent = `Per Kata • ${swTimeLimit.toFixed(0)}s`;
+            }
+        }
+
+        function handleMobileSpeedWordFocus(isFocused) {
+            // Dinonaktifkan agar tampilan Speed Word tetap stabil
+        }
+
+        function resetSpeedWordSession() {
+            stopSpeedWordTimer();
+            swPool = buildSpeedWordPool();
+            currentSwItem = null;
+            swStreak = 0;
+            swScore = 0;
+            swLocked = false;
+            swTimeRemaining = swTimeLimit;
+
+            document.getElementById('sw-streak').textContent = '0';
+            document.getElementById('sw-score').textContent = '0';
+            updateSpeedWordModeBadge();
+
+            const lvlBadge = document.getElementById('sw-level-badge');
+            if (lvlBadge) {
+                lvlBadge.textContent = 'Level 1 • Pemula';
+                lvlBadge.className = 'text-[11px] font-bold uppercase tracking-wider text-emerald-800 bg-emerald-100/80 border border-emerald-300 px-3 py-1 rounded-full';
+            }
+            document.getElementById('sw-timer-text').textContent = `${swTimeLimit.toFixed(1)}s`;
+            document.getElementById('sw-timer-bar').style.width = '100%';
+            document.getElementById('sw-timer-bar').className = 'h-full bg-resort-emerald rounded-full transition-all duration-100';
+
+            document.getElementById('sw-start-overlay').classList.remove('hidden');
+            document.getElementById('sw-play-area').classList.add('hidden');
+            document.getElementById('sw-feedback').classList.add('hidden');
+        }
+
+        function getSpeedWordDifficultyLevel() {
+            if (swStreak < 3) return { level: 1, label: 'Level 1 • Pemula', minLen: 3, maxLen: 6, badgeClass: 'text-emerald-800 bg-emerald-100/80 border-emerald-300' };
+            if (swStreak < 6) return { level: 2, label: 'Level 2 • Dasar', minLen: 5, maxLen: 7, badgeClass: 'text-teal-800 bg-teal-100/80 border-teal-300' };
+            if (swStreak < 9) return { level: 3, label: 'Level 3 • Menengah', minLen: 6, maxLen: 9, badgeClass: 'text-amber-900 bg-amber-100 border-amber-300' };
+            if (swStreak < 12) return { level: 4, label: 'Level 4 • Mahir', minLen: 8, maxLen: 11, badgeClass: 'text-orange-900 bg-orange-100 border-orange-300' };
+            return { level: 5, label: 'Level 5 • Master', minLen: 9, maxLen: 14, badgeClass: 'text-rose-800 bg-rose-100 border-rose-300' };
+        }
+
+        function renderSpeedWordMask() {
+            if (!currentSwItem) return;
+            const chars = currentSwItem.word.split('');
+            const mask = chars.map((ch, idx) => (swRevealedIndices.includes(idx) ? ch : '_')).join(' ');
+            document.getElementById('sw-letter-hint').textContent = `${mask} (${chars.length} huruf)`;
+        }
+
+        function startSpeedWordRound(isNewSession = false) {
+            if (isNewSession) {
+                swStreak = 0;
+                swScore = 0;
+                swTimeRemaining = swTimeLimit;
+                document.getElementById('sw-streak').textContent = '0';
+                document.getElementById('sw-score').textContent = '0';
+            }
+
+            if (swPool.length === 0) {
+                swPool = buildSpeedWordPool();
+            }
+            if (swPool.length === 0) return;
+
+            const diff = getSpeedWordDifficultyLevel();
+            let candidateIdx = swPool.findIndex(item => item.word.length >= diff.minLen && item.word.length <= diff.maxLen);
+            if (candidateIdx === -1) {
+                swPool = buildSpeedWordPool();
+                candidateIdx = swPool.findIndex(item => item.word.length >= diff.minLen && item.word.length <= diff.maxLen);
+            }
+            currentSwItem = candidateIdx !== -1 ? swPool.splice(candidateIdx, 1)[0] : swPool.shift();
+
+            swLocked = false;
+            swRevealedIndices = [0];
+
+            const lvlBadge = document.getElementById('sw-level-badge');
+            if (lvlBadge) {
+                lvlBadge.textContent = diff.label;
+                lvlBadge.className = `text-[11px] font-bold uppercase tracking-wider border px-3 py-1 rounded-full ${diff.badgeClass}`;
+            }
+
+            document.getElementById('sw-start-overlay').classList.add('hidden');
+            document.getElementById('sw-play-area').classList.remove('hidden');
+            document.getElementById('sw-feedback').classList.add('hidden');
+
+            document.getElementById('sw-cat-badge').textContent = `${currentSwItem.category} • ${currentSwItem.modCode}`;
+            document.getElementById('sw-definition').textContent = currentSwItem.definition;
+            document.getElementById('sw-first-letter').textContent = currentSwItem.word[0];
+            renderSpeedWordMask();
+
+            const inputEl = document.getElementById('sw-input');
+            inputEl.value = '';
+            inputEl.disabled = false;
+            inputEl.focus();
+
+            if (isNewSession || swMode !== 'timed60' || !swTimerInterval) {
+                startSpeedWordTimer(isNewSession || swMode !== 'timed60');
+            }
+        }
+
+        function startSpeedWordTimer(resetClock = true) {
+            stopSpeedWordTimer();
+            if (resetClock) {
+                swTimeRemaining = swTimeLimit;
+            }
+            updateSpeedWordTimerUI();
+
+            swTimerInterval = setInterval(() => {
+                if (swLocked && swMode !== 'timed60') return;
+                swTimeRemaining = Math.max(0, swTimeRemaining - 0.1);
+                updateSpeedWordTimerUI();
+
+                if (swTimeRemaining <= 0) {
+                    handleSpeedWordTimeout();
+                }
+            }, 100);
+        }
+
+        function updateSpeedWordTimerUI() {
+            const pct = Math.max(0, Math.min(100, (swTimeRemaining / swTimeLimit) * 100));
+            const bar = document.getElementById('sw-timer-bar');
+            const text = document.getElementById('sw-timer-text');
+            if (!bar || !text) return;
+
+            text.textContent = `${swTimeRemaining.toFixed(1)}s`;
+            bar.style.width = `${pct}%`;
+
+            if (pct > 50) {
+                bar.className = 'h-full bg-resort-emerald rounded-full transition-all duration-100';
+                text.className = 'text-sm font-extrabold text-resort-emerald';
+            } else if (pct > 25) {
+                bar.className = 'h-full bg-amber-500 rounded-full transition-all duration-100';
+                text.className = 'text-sm font-extrabold text-amber-600';
+            } else {
+                bar.className = 'h-full bg-rose-600 rounded-full transition-all duration-100';
+                text.className = 'text-sm font-extrabold text-rose-600';
+            }
+        }
+
+        function submitSpeedWordAnswer() {
+            if (swLocked || !currentSwItem) return;
+            const inputEl = document.getElementById('sw-input');
+            const guess = (inputEl.value || '').replace(/[^A-Za-z]/g, '').toUpperCase();
+            if (!guess) return;
+
+            const fb = document.getElementById('sw-feedback');
+
+            if (guess === currentSwItem.word) {
+                swLocked = true;
+                if (swMode !== 'timed60') stopSpeedWordTimer();
+                inputEl.disabled = true;
+
+                swStreak += 1;
+                const roundPoints = swMode === 'timed60' ? 1 : (20 + Math.ceil(swTimeRemaining));
+                swScore += roundPoints;
+
+                document.getElementById('sw-streak').textContent = swStreak;
+                document.getElementById('sw-score').textContent = swScore;
+
+                fb.textContent = `Benar! "${currentSwItem.word}" (+${roundPoints} Poin)`;
+                fb.className = 'p-2.5 sm:p-3 rounded-2xl text-center font-bold text-xs sm:text-sm bg-emerald-100 text-resort-emerald border border-emerald-300 block';
+                playSoundEffect('correct');
+                speakText(currentSwItem.word, 0.95);
+
+                if (swStreak === 5) {
+                    triggerMilestoneIfEligible('speedword_5', true, true);
+                }
+
+                setTimeout(() => {
+                    if (swMode === 'timed60' && swTimeRemaining <= 0) return;
+                    startSpeedWordRound(false);
+                }, 850);
+            } else if (swMode === 'survival') {
+                // Survival Mode: selesai saat 1 tebakan salah
+                swLocked = true;
+                stopSpeedWordTimer();
+                inputEl.disabled = true;
+                playSoundEffect('wrong');
+                speakText(currentSwItem.word, 0.9);
+
+                const finalScore = swScore;
+                swStreak = 0;
+                swScore = 0;
+                document.getElementById('sw-streak').textContent = '0';
+                document.getElementById('sw-score').textContent = '0';
+
+                fb.textContent = `Survival Selesai! Jawabannya "${currentSwItem.word}". Total Skor: ${finalScore} Poin.`;
+                fb.className = 'p-3 rounded-2xl text-center font-bold text-xs sm:text-sm bg-rose-100 text-rose-800 border border-rose-300 block';
+
+                setTimeout(() => {
+                    resetSpeedWordSession();
+                }, 2300);
+            } else {
+                playSoundEffect('wrong');
+                fb.textContent = `Belum tepat, terus coba sebelum waktu habis!`;
+                fb.className = 'p-2.5 sm:p-3 rounded-2xl text-center font-bold text-xs sm:text-sm bg-rose-100 text-rose-800 border border-rose-300 block';
+                inputEl.classList.add('animate-shake');
+                setTimeout(() => inputEl.classList.remove('animate-shake'), 380);
+                inputEl.select();
+            }
+        }
+
+        function handleSpeedWordTimeout() {
+            swLocked = true;
+            stopSpeedWordTimer();
+
+            const inputEl = document.getElementById('sw-input');
+            inputEl.value = '';
+            inputEl.disabled = true;
+
+            const fb = document.getElementById('sw-feedback');
+
+            if (swMode === 'timed60') {
+                const finalScore = swScore;
+                swStreak = 0;
+                swScore = 0;
+                document.getElementById('sw-streak').textContent = '0';
+                document.getElementById('sw-score').textContent = '0';
+
+                fb.textContent = `Waktu Ronde Habis! Kata terakhir: "${currentSwItem.word}". Total Skor: ${finalScore} Kata!`;
+                fb.className = 'p-3 rounded-2xl text-center font-bold text-xs sm:text-sm bg-amber-100 text-amber-950 border border-amber-300 block';
+                playSoundEffect('complete');
+
+                setTimeout(() => {
+                    resetSpeedWordSession();
+                }, 2400);
+            } else if (swMode === 'survival') {
+                const finalScore = swScore;
+                swStreak = 0;
+                swScore = 0;
+                document.getElementById('sw-streak').textContent = '0';
+                document.getElementById('sw-score').textContent = '0';
+
+                fb.textContent = `Waktu Habis! Survival Selesai. Jawabannya "${currentSwItem.word}". Total Skor: ${finalScore} Poin.`;
+                fb.className = 'p-3 rounded-2xl text-center font-bold text-xs sm:text-sm bg-rose-100 text-rose-800 border border-rose-300 block';
+                playSoundEffect('wrong');
+
+                setTimeout(() => {
+                    resetSpeedWordSession();
+                }, 2400);
+            } else {
+                swStreak = 0;
+                document.getElementById('sw-streak').textContent = '0';
+                fb.textContent = `Waktu habis! Jawaban yang benar adalah "${currentSwItem.word}".`;
+                fb.className = 'p-3 rounded-2xl text-center font-bold text-xs sm:text-sm bg-rose-100 text-rose-800 border border-rose-300 block';
+                playSoundEffect('wrong');
+                speakText(currentSwItem.word, 0.9);
+
+                setTimeout(() => {
+                    startSpeedWordRound(false);
+                }, 1800);
+            }
+        }
+
+        function revealSpeedWordExtraHint() {
+            if (swLocked || !currentSwItem) return;
+            const unrevealed = [];
+            for (let i = 0; i < currentSwItem.word.length; i++) {
+                if (!swRevealedIndices.includes(i)) unrevealed.push(i);
+            }
+            if (unrevealed.length === 0) return;
+
+            const pick = unrevealed[Math.floor(Math.random() * unrevealed.length)];
+            swRevealedIndices.push(pick);
+            swTimeRemaining = Math.max(1, swTimeRemaining - 2);
+            updateSpeedWordTimerUI();
+            renderSpeedWordMask();
+            document.getElementById('sw-input').focus();
+        }
+
+        function skipSpeedWordRound() {
+            if (!currentSwItem) return;
+            if (swMode === 'survival') {
+                handleSpeedWordTimeout();
+                return;
+            }
+            swLocked = true;
+            if (swMode !== 'timed60') stopSpeedWordTimer();
+            swStreak = 0;
+            document.getElementById('sw-streak').textContent = '0';
+            document.getElementById('sw-input').value = '';
+
+            const fb = document.getElementById('sw-feedback');
+            fb.textContent = `Dilewati! Katanya adalah "${currentSwItem.word}".`;
+            fb.className = 'p-2.5 sm:p-3 rounded-2xl text-center font-bold text-xs sm:text-sm bg-amber-100 text-amber-950 border border-amber-300 block';
+
+            setTimeout(() => {
+                if (swMode === 'timed60' && swTimeRemaining <= 0) return;
+                startSpeedWordRound(false);
+            }, 950);
+        }
+
+        let lastToneTime = 0;
         function getSafeToneTime(offset = 0.01) {
             if (typeof Tone === 'undefined') return 0;
             const now = Tone.now() + offset;
-            const safe = now <= lastToneScheduledTime ? lastToneScheduledTime + 0.02 : now;
-            lastToneScheduledTime = safe;
+            const safe = now > lastToneTime ? now : lastToneTime + 0.02;
+            lastToneTime = safe;
             return safe;
         }
 
@@ -4508,9 +4919,10 @@
             } else {
                 stopJumbleMusic();
             }
-            if (tabName !== 'speedword') {
+            if (tabName === 'speedword') {
+                resetSpeedWordSession();
+            } else {
                 stopSpeedWordTimer();
-                document.body.classList.remove('mobile-kb-active');
             }
             if (tabName === 'storytranslate') {
                 initStoryTranslate();
@@ -5578,334 +5990,6 @@
         }
 
         // ==========================================
-        // SPEED WORD MINIGAME (TEBAK KATA CEPAT + TIMER)
-        // ==========================================
-        const customWordDefinitions = {
-            "LUGGAGE": "Koper atau tas bawaan milik tamu yang menginap atau bepergian.",
-            "SUITCASES": "Koper besar beroda yang digunakan untuk membawa pakaian saat traveling.",
-            "TRUNK": "Bagasi bagian belakang pada kendaraan mobil untuk menaruh koper.",
-            "TOWEL": "Kain lembut yang digunakan untuk mengeringkan tubuh setelah mandi atau berenang.",
-            "PILLOW": "Bantal empuk sebagai penyangga kepala saat tidur di kamar.",
-            "BLANKET": "Selimut tebal untuk menghangatkan tubuh saat tidur.",
-            "PASSPORT": "Dokumen resmi identitas perjalanan internasional milik tamu asing.",
-            "ELEVATOR": "Lift otomatis untuk naik dan turun antar lantai gedung hotel.",
-            "RESTROOM": "Kamar kecil atau toilet umum yang tersedia di area publik.",
-            "SARONG": "Kain tradisional Bali yang dililitkan di pinggang saat masuk ke pura.",
-            "SASH": "Selendang kain yang diikatkan di pinggang bersama sarung saat ke pura.",
-            "TEMPLE": "Tempat suci peribadatan umat Hindu di Bali (Pura).",
-            "AMBULANCE": "Kendaraan darurat medis untuk membawa pasien ke rumah sakit.",
-            "PHARMACY": "Apotek tempat membeli obat-obatan dan perlengkapan kesehatan.",
-            "RECEIPT": "Struk atau tanda bukti pembayaran resmi setelah transaksi.",
-            "WARDROBE": "Lemari pakaian besar di dalam kamar tidur.",
-            "BALCONY": "Teras kecil di lantai atas kamar yang menghadap pemandangan luar.",
-            "HEADACHE": "Rasa nyeri atau sakit pada bagian kepala.",
-            "STOMACHACHE": "Rasa sakit atau mulas pada bagian perut.",
-            "FEVER": "Kondisi suhu tubuh yang meningkat tinggi (demam).",
-            "RESCHEDULE": "Mengatur atau menjadwalkan ulang waktu keberangkatan atau kegiatan.",
-            "DELAYED": "Tertunda atau mengalami keterlambatan dari jadwal semula.",
-            "SNORKELING": "Aktivitas berenang di permukaan laut memakai masker dan pipa napas.",
-            "SUNSET": "Momen matahari terbenam di sore hari.",
-            "BREAKFAST": "Hidangan makan pagi yang disajikan untuk tamu.",
-            "COMPLIMENTARY": "Fasilitas atau layanan yang diberikan gratis tanpa biaya tambahan."
-        };
-
-        function buildSpeedWordPool() {
-            const trackFilter = document.getElementById('speedword-track-select')?.value || 'all';
-            const pool = [];
-            const seenWords = new Set();
-
-            modulesData.forEach(m => {
-                if (trackFilter === 'hosp' && m.track !== 'hosp') return;
-                if (trackFilter === 'gen' && m.track === 'hosp') return;
-
-                m.wordBank.forEach(w => {
-                    if (/[+→=:]/.test(w.en) || /[+→=:]/.test(w.id)) return;
-
-                    const enParts = w.en.split('/').map(s => s.replace(/\(.*?\)/g, '').trim()).filter(Boolean);
-                    const idParts = w.id.split('/').map(s => s.replace(/\(.*?\)/g, '').trim()).filter(Boolean);
-                    if (enParts.length === 0 || idParts.length === 0) return;
-
-                    enParts.forEach((rawCandidate, idx) => {
-                        const cleanEn = rawCandidate.replace(/[^A-Za-z]/g, '').toUpperCase();
-                        if (cleanEn.length < 3 || cleanEn.length > 14) return;
-                        if (seenWords.has(cleanEn)) return;
-
-                        const rawMeaning = (idParts[idx] || idParts[0]).split('—')[0].trim();
-                        if (!rawMeaning || rawMeaning.split(/\s+/).length > 6) return;
-
-                        seenWords.add(cleanEn);
-                        const fullDef = customWordDefinitions[cleanEn] || `${rawMeaning} (konteks topik: ${m.shortTitle}).`;
-
-                        pool.push({
-                            word: cleanEn,
-                            definition: fullDef,
-                            shortMeaning: rawMeaning,
-                            category: m.track === 'hosp' ? 'Hospitality Word Bank' : 'General Word Bank',
-                            modCode: m.code
-                        });
-                    });
-                });
-            });
-
-            return shuffleArray(pool);
-        }
-
-        function stopSpeedWordTimer() {
-            if (swTimerInterval) {
-                clearInterval(swTimerInterval);
-                swTimerInterval = null;
-            }
-        }
-
-        function changeSpeedWordTimeLimit(seconds) {
-            swTimeLimit = seconds;
-            swTimeRemaining = seconds;
-            const timeBadge = document.getElementById('sw-time-badge');
-            const timerText = document.getElementById('sw-timer-text');
-            if (timeBadge) timeBadge.textContent = `Timer • ${seconds.toFixed(1)}s`;
-            if (timerText) timerText.textContent = `${seconds.toFixed(1)}s`;
-
-            if (currentSwItem && !swLocked) {
-                startSpeedWordTimer();
-            }
-        }
-
-        function handleMobileSpeedWordFocus(isFocused) {
-            if (window.innerWidth >= 768) return;
-            if (isFocused) {
-                document.body.classList.add('mobile-kb-active');
-                setTimeout(() => {
-                    const arena = document.getElementById('sw-arena-card');
-                    if (arena) {
-                        arena.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                    }
-                }, 120);
-            } else {
-                setTimeout(() => {
-                    if (document.activeElement?.id !== 'sw-input') {
-                        document.body.classList.remove('mobile-kb-active');
-                    }
-                }, 150);
-            }
-        }
-
-        function resetSpeedWordSession() {
-            stopSpeedWordTimer();
-            document.body.classList.remove('mobile-kb-active');
-            swPool = buildSpeedWordPool();
-            currentSwItem = null;
-            swStreak = 0;
-            swScore = 0;
-            swLocked = false;
-
-            document.getElementById('sw-streak').textContent = '0';
-            document.getElementById('sw-score').textContent = '0';
-            const lvlBadge = document.getElementById('sw-level-badge');
-            if (lvlBadge) {
-                lvlBadge.textContent = 'Level 1 • Pemula';
-                lvlBadge.className = 'text-[11px] font-bold uppercase tracking-wider text-emerald-800 bg-emerald-100/80 border border-emerald-300 px-3 py-1 rounded-full';
-            }
-            document.getElementById('sw-timer-text').textContent = `${swTimeLimit.toFixed(1)}s`;
-            document.getElementById('sw-timer-bar').style.width = '100%';
-            document.getElementById('sw-timer-bar').className = 'h-full bg-resort-emerald rounded-full transition-all duration-100';
-
-            document.getElementById('sw-start-overlay').classList.remove('hidden');
-            document.getElementById('sw-play-area').classList.add('hidden');
-            document.getElementById('sw-feedback').classList.add('hidden');
-        }
-
-        function getSpeedWordDifficultyLevel() {
-            if (swStreak < 3) return { level: 1, label: 'Level 1 • Pemula', minLen: 3, maxLen: 6, badgeClass: 'text-emerald-800 bg-emerald-100/80 border-emerald-300' };
-            if (swStreak < 6) return { level: 2, label: 'Level 2 • Dasar', minLen: 5, maxLen: 7, badgeClass: 'text-teal-800 bg-teal-100/80 border-teal-300' };
-            if (swStreak < 9) return { level: 3, label: 'Level 3 • Menengah', minLen: 6, maxLen: 9, badgeClass: 'text-amber-900 bg-amber-100 border-amber-300' };
-            if (swStreak < 12) return { level: 4, label: 'Level 4 • Mahir', minLen: 8, maxLen: 11, badgeClass: 'text-orange-900 bg-orange-100 border-orange-300' };
-            return { level: 5, label: 'Level 5 • Master', minLen: 9, maxLen: 14, badgeClass: 'text-rose-800 bg-rose-100 border-rose-300' };
-        }
-
-        function renderSpeedWordMask() {
-            if (!currentSwItem) return;
-            const chars = currentSwItem.word.split('');
-            const mask = chars.map((ch, idx) => (swRevealedIndices.includes(idx) ? ch : '_')).join(' ');
-            document.getElementById('sw-letter-hint').textContent = `${mask} (${chars.length} huruf)`;
-        }
-
-        function startSpeedWordRound() {
-            if (swPool.length === 0) {
-                swPool = buildSpeedWordPool();
-            }
-            if (swPool.length === 0) return;
-
-            const diff = getSpeedWordDifficultyLevel();
-            let candidateIdx = swPool.findIndex(item => item.word.length >= diff.minLen && item.word.length <= diff.maxLen);
-            if (candidateIdx === -1) {
-                swPool = buildSpeedWordPool();
-                candidateIdx = swPool.findIndex(item => item.word.length >= diff.minLen && item.word.length <= diff.maxLen);
-            }
-            currentSwItem = candidateIdx !== -1 ? swPool.splice(candidateIdx, 1)[0] : swPool.shift();
-
-            swLocked = false;
-            swRevealedIndices = [0];
-
-            const lvlBadge = document.getElementById('sw-level-badge');
-            if (lvlBadge) {
-                lvlBadge.textContent = diff.label;
-                lvlBadge.className = `text-[11px] font-bold uppercase tracking-wider border px-3 py-1 rounded-full ${diff.badgeClass}`;
-            }
-
-            document.getElementById('sw-start-overlay').classList.add('hidden');
-            document.getElementById('sw-play-area').classList.remove('hidden');
-            document.getElementById('sw-feedback').classList.add('hidden');
-
-            document.getElementById('sw-cat-badge').textContent = `${currentSwItem.category} • ${currentSwItem.modCode}`;
-            document.getElementById('sw-definition').textContent = currentSwItem.definition;
-            document.getElementById('sw-first-letter').textContent = currentSwItem.word[0];
-            renderSpeedWordMask();
-
-            const inputEl = document.getElementById('sw-input');
-            inputEl.value = '';
-            inputEl.disabled = false;
-            inputEl.focus();
-
-            startSpeedWordTimer();
-        }
-
-        function startSpeedWordTimer() {
-            stopSpeedWordTimer();
-            swTimeRemaining = swTimeLimit;
-            updateSpeedWordTimerUI();
-
-            swTimerInterval = setInterval(() => {
-                if (swLocked) return;
-                swTimeRemaining = Math.max(0, swTimeRemaining - 0.1);
-                updateSpeedWordTimerUI();
-
-                if (swTimeRemaining <= 0) {
-                    handleSpeedWordTimeout();
-                }
-            }, 100);
-        }
-
-        function updateSpeedWordTimerUI() {
-            const pct = Math.max(0, Math.min(100, (swTimeRemaining / swTimeLimit) * 100));
-            const bar = document.getElementById('sw-timer-bar');
-            const text = document.getElementById('sw-timer-text');
-            if (!bar || !text) return;
-
-            text.textContent = `${swTimeRemaining.toFixed(1)}s`;
-            bar.style.width = `${pct}%`;
-
-            if (pct > 50) {
-                bar.className = 'h-full bg-resort-emerald rounded-full transition-all duration-100';
-                text.className = 'text-sm font-extrabold text-resort-emerald';
-            } else if (pct > 25) {
-                bar.className = 'h-full bg-amber-500 rounded-full transition-all duration-100';
-                text.className = 'text-sm font-extrabold text-amber-600';
-            } else {
-                bar.className = 'h-full bg-rose-600 rounded-full transition-all duration-100';
-                text.className = 'text-sm font-extrabold text-rose-600';
-            }
-        }
-
-        function submitSpeedWordAnswer() {
-            if (swLocked || !currentSwItem) return;
-            const inputEl = document.getElementById('sw-input');
-            const guess = (inputEl.value || '').replace(/[^A-Za-z]/g, '').toUpperCase();
-            if (!guess) return;
-
-            const fb = document.getElementById('sw-feedback');
-
-            if (guess === currentSwItem.word) {
-                swLocked = true;
-                stopSpeedWordTimer();
-                inputEl.disabled = true;
-
-                swStreak += 1;
-                const timeBonus = Math.ceil(swTimeRemaining);
-                const roundPoints = 20 + timeBonus;
-                swScore += roundPoints;
-
-                document.getElementById('sw-streak').textContent = swStreak;
-                document.getElementById('sw-score').textContent = swScore;
-
-                fb.textContent = `Benar! "${currentSwItem.word}" (+${roundPoints} Poin)`;
-                fb.className = 'fixed top-2 left-3 right-3 z-50 shadow-lg pointer-events-none md:static md:z-auto md:shadow-none md:pointer-events-auto md:mb-0 p-2.5 sm:p-3.5 rounded-2xl text-center font-bold text-xs sm:text-sm bg-emerald-100 text-resort-emerald border border-emerald-300 block';
-                playSoundEffect('correct');
-                speakText(currentSwItem.word, 0.95);
-
-                if (swStreak === 5) {
-                    triggerMilestoneIfEligible('speedword_5', true);
-                }
-
-                setTimeout(() => {
-                    startSpeedWordRound();
-                }, 1500);
-            } else {
-                playSoundEffect('wrong');
-                fb.textContent = `Belum tepat, terus coba sebelum waktu habis!`;
-                fb.className = 'fixed top-2 left-3 right-3 z-50 shadow-lg pointer-events-none md:static md:z-auto md:shadow-none md:pointer-events-auto md:mb-0 p-2.5 sm:p-3.5 rounded-2xl text-center font-bold text-xs sm:text-sm bg-rose-100 text-rose-800 border border-rose-300 block';
-                inputEl.classList.add('animate-shake');
-                setTimeout(() => inputEl.classList.remove('animate-shake'), 380);
-                inputEl.select();
-            }
-        }
-
-        function handleSpeedWordTimeout() {
-            swLocked = true;
-            stopSpeedWordTimer();
-            swStreak = 0;
-            document.getElementById('sw-streak').textContent = '0';
-
-            const inputEl = document.getElementById('sw-input');
-            inputEl.value = '';
-            inputEl.disabled = true;
-            document.body.classList.remove('mobile-kb-active');
-
-            const fb = document.getElementById('sw-feedback');
-            fb.textContent = `Waktu habis! Jawaban yang benar adalah "${currentSwItem.word}".`;
-            fb.className = 'fixed top-2 left-3 right-3 z-50 shadow-lg pointer-events-none md:static md:z-auto md:shadow-none md:pointer-events-auto md:mb-0 p-2.5 sm:p-3.5 rounded-2xl text-center font-bold text-xs sm:text-sm bg-rose-100 text-rose-800 border border-rose-300 block';
-            playSoundEffect('wrong');
-            speakText(currentSwItem.word, 0.9);
-
-            setTimeout(() => {
-                startSpeedWordRound();
-            }, 2100);
-        }
-
-        function revealSpeedWordExtraHint() {
-            if (swLocked || !currentSwItem) return;
-            const unrevealed = [];
-            for (let i = 0; i < currentSwItem.word.length; i++) {
-                if (!swRevealedIndices.includes(i)) unrevealed.push(i);
-            }
-            if (unrevealed.length === 0) return;
-
-            const pick = unrevealed[Math.floor(Math.random() * unrevealed.length)];
-            swRevealedIndices.push(pick);
-            swTimeRemaining = Math.max(1, swTimeRemaining - 2);
-            updateSpeedWordTimerUI();
-            renderSpeedWordMask();
-            document.getElementById('sw-input').focus();
-        }
-
-        function skipSpeedWordRound() {
-            if (!currentSwItem) return;
-            swLocked = true;
-            stopSpeedWordTimer();
-            swStreak = 0;
-            document.getElementById('sw-streak').textContent = '0';
-            document.getElementById('sw-input').value = '';
-            document.body.classList.remove('mobile-kb-active');
-
-            const fb = document.getElementById('sw-feedback');
-            fb.textContent = `Dilewati! Katanya adalah "${currentSwItem.word}".`;
-            fb.className = 'fixed top-2 left-3 right-3 z-50 shadow-lg pointer-events-none md:static md:z-auto md:shadow-none md:pointer-events-auto md:mb-0 p-2.5 sm:p-3.5 rounded-2xl text-center font-bold text-xs sm:text-sm bg-amber-100 text-amber-950 border border-amber-300 block';
-
-            setTimeout(() => {
-                startSpeedWordRound();
-            }, 1300);
-        }
-
-        // ==========================================
         // STORY TRANSLATE MINIGAME (AI MEANING CHECK)
         // ==========================================
         function countSentences(text) {
@@ -6782,18 +6866,6 @@
             openTrackPage('hosp');
             filterVocab();
             openWelcomeTrackModal();
-
-            // Penyesuaian otomatis saat viewport berubah karena keyboard mobile muncul/tutup
-            if (window.visualViewport) {
-                window.visualViewport.addEventListener('resize', () => {
-                    if (window.innerWidth < 768 && document.body.classList.contains('mobile-kb-active')) {
-                        const arena = document.getElementById('sw-arena-card');
-                        if (arena) {
-                            arena.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                        }
-                    }
-                });
-            }
         };
     </script>
 </body>
