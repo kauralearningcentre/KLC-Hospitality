@@ -1241,8 +1241,18 @@
         const sessionStartTime = Date.now();
         let activeSecondsSpent = 0;
         let lastActiveTabName = 'Hospitality Module';
+        let currentTrackedModule = '';
+        const moduleSecondsMap = {};
 
         const GSHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbyJR6MpxoLbEx_u9uwEyvnMflBdR2r6V6T82-g6FDxFdH5GNYPVkrQGDbF135HfUjTG/exec";
+
+        function formatModuleHistoryWithDuration() {
+            const entries = Object.entries(moduleSecondsMap);
+            if (entries.length === 0) return '';
+            return entries
+                .map(([modName, secs]) => `${modName} (${formatDurationIndo(secs)})`)
+                .join(', ');
+        }
 
         async function sendSessionToGoogleSheet() {
             if (!GSHEET_WEBHOOK_URL) return;
@@ -1255,7 +1265,9 @@
                 durasiDetik: activeSecondsSpent,
                 durasiTeks: formatDurationIndo(activeSecondsSpent),
                 halamanTerakhir: lastActiveTabName,
-                perangkat: /Mobi|Android|iPhone/i.test(navigator.userAgent) ? 'Mobile HP' : 'Desktop / Laptop'
+                perangkat: /Mobi|Android|iPhone/i.test(navigator.userAgent) ? 'Mobile HP' : 'Desktop / Laptop',
+                modulDibaca: currentTrackedModule,
+                rincianWaktuModul: formatModuleHistoryWithDuration()
             };
 
             try {
@@ -1279,8 +1291,22 @@
             return `${mins}m ${remSec}d`;
         }
 
-        window.updateTrackedTab = function(label) {
+        window.updateTrackedTab = function(label, moduleLabel = null) {
             lastActiveTabName = label;
+            if (moduleLabel !== null) {
+                currentTrackedModule = moduleLabel;
+                if (moduleLabel && !moduleSecondsMap[moduleLabel]) {
+                    moduleSecondsMap[moduleLabel] = 0;
+                }
+            }
+            syncSessionToCloud();
+        };
+
+        window.updateTrackedModule = function(moduleLabel) {
+            currentTrackedModule = moduleLabel || '';
+            if (currentTrackedModule && !moduleSecondsMap[currentTrackedModule]) {
+                moduleSecondsMap[currentTrackedModule] = 0;
+            }
             syncSessionToCloud();
         };
 
@@ -1297,6 +1323,8 @@
                     lastActiveAt: Date.now(),
                     durationSec: activeSecondsSpent,
                     lastPage: lastActiveTabName,
+                    currentModule: currentTrackedModule,
+                    moduleDurations: moduleSecondsMap,
                     device: /Mobi|Android|iPhone/i.test(navigator.userAgent) ? 'Mobile HP' : 'Desktop / Laptop'
                 }, { merge: true });
             } catch (err) {
@@ -1328,6 +1356,9 @@
             setInterval(() => {
                 if (!document.hidden) {
                     activeSecondsSpent += 1;
+                    if (currentTrackedModule) {
+                        moduleSecondsMap[currentTrackedModule] = (moduleSecondsMap[currentTrackedModule] || 0) + 1;
+                    }
                 }
             }, 1000);
 
@@ -3825,8 +3856,9 @@
                 'roleplay': 'Simulasi Roleplay',
                 'help': 'Help & Panduan'
             };
+            const isModuleContext = (tabName === 'module-detail' || tabName === 'handbook');
             if (typeof window.updateTrackedTab === 'function') {
-                window.updateTrackedTab(tabLabels[tabName] || tabName);
+                window.updateTrackedTab(tabLabels[tabName] || tabName, isModuleContext ? null : '');
             }
 
             const navKey = (tabName === 'learn' || tabName === 'module-detail') ? activeMainPage : tabName;
@@ -4034,6 +4066,10 @@
         function openModuleDetail(idx) {
             const mod = modulesData[idx];
             if (!mod) return;
+
+            if (typeof window.updateTrackedModule === 'function') {
+                window.updateTrackedModule(`${mod.code}: ${mod.shortTitle}`);
+            }
 
             activeMainPage = mod.track === 'hosp' ? 'hosp' : 'gen';
             const backLabel = document.getElementById('detail-back-track-label');
@@ -4484,6 +4520,10 @@
 
         function selectHandbookModule(idx) {
             activeHandbookIdx = idx;
+            const mod = modulesData[idx];
+            if (mod && typeof window.updateTrackedModule === 'function') {
+                window.updateTrackedModule(`${mod.code}: ${mod.shortTitle}`);
+            }
             renderHandbook();
         }
 
@@ -5692,6 +5732,12 @@
         // ==========================================
         function startQuiz(idx) {
             activeLesson = modulesData[idx];
+            if (activeLesson && typeof window.updateTrackedTab === 'function') {
+                window.updateTrackedTab(
+                    `Kuis: ${activeLesson.code}`,
+                    `${activeLesson.code}: ${activeLesson.shortTitle}`
+                );
+            }
             currentQuestionIdx = 0;
             correctCount = 0;
             updateStatsUI();
@@ -5706,61 +5752,9 @@
             const modal = document.getElementById('quiz-modal');
             modal.classList.add('hidden');
             modal.classList.remove('flex');
-        }
-
-        function renderQuestion() {
-            const q = activeLesson.quizzes[currentQuestionIdx];
-            isAnswerChecked = false;
-            selectedOptionIdx = null;
-            selectedWords = [];
-
-            const progressPct = (currentQuestionIdx / activeLesson.quizzes.length) * 100;
-            document.getElementById('quiz-progress').style.width = `${progressPct}%`;
-            document.getElementById('quiz-question').textContent = q.question;
-
-            const footer = document.getElementById('quiz-footer');
-            footer.className = "border-t border-stone-200 p-3.5 sm:p-5 bg-white transition-colors duration-300 shrink-0";
-            document.getElementById('feedback-message').classList.add('hidden');
-            
-            const actionBtn = document.getElementById('quiz-action-btn');
-            actionBtn.textContent = "Periksa Jawaban";
-            actionBtn.disabled = true;
-            actionBtn.className = "btn-pill w-full sm:w-auto sm:ml-auto px-8 py-4 sm:py-3.5 rounded-full font-bold text-xs sm:text-sm uppercase tracking-wider text-white bg-stone-300 cursor-not-allowed";
-
-            const optionsEl = document.getElementById('quiz-options');
-            const wordbankEl = document.getElementById('quiz-wordbank-area');
-            const audioBox = document.getElementById('quiz-audio-box');
-            const typeBadge = document.getElementById('quiz-type-badge');
-
-            optionsEl.innerHTML = '';
-            optionsEl.classList.add('hidden');
-            wordbankEl.classList.add('hidden');
-            wordbankEl.classList.remove('flex');
-            audioBox.classList.add('hidden');
-            audioBox.classList.remove('grid');
-
-            if (q.type === 'mcq') {
-                typeBadge.textContent = `${activeLesson.code} • Pilihan Ganda (${currentQuestionIdx + 1}/${activeLesson.quizzes.length})`;
-                optionsEl.classList.remove('hidden');
-                
-                q.options.forEach((opt, idx) => {
-                    const btn = document.createElement('button');
-                    btn.className = "option-btn btn-pill w-full text-left p-4 rounded-2xl border-2 border-stone-200 bg-white hover:border-resort-emerald font-bold text-sm sm:text-base text-resort-charcoal flex items-center gap-3.5 transition";
-                    btn.innerHTML = `
-                        <span class="w-8 h-8 rounded-full border border-stone-300 flex items-center justify-center text-xs font-bold text-stone-600 shrink-0">${String.fromCharCode(65 + idx)}</span>
-                        <span class="leading-snug">${opt}</span>
-                    `;
-                    btn.onclick = () => selectOption(idx, btn);
-                    optionsEl.appendChild(btn);
-                });
-            } else if (q.type === 'wordbank') {
-                typeBadge.textContent = `${activeLesson.code} • Susun Kalimat (${currentQuestionIdx + 1}/${activeLesson.quizzes.length})`;
-                wordbankEl.classList.remove('hidden');
-                wordbankEl.classList.add('flex');
-                audioBox.classList.remove('hidden');
-                audioBox.classList.add('grid');
-                speakText(q.answerText, 0.95);
-                renderWordBank(q);
+            const detailVisible = !document.getElementById('tab-module-detail')?.classList.contains('hidden');
+            if (!detailVisible && typeof window.updateTrackedModule === 'function') {
+                window.updateTrackedModule('');
             }
         }
 
