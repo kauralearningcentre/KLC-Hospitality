@@ -85,6 +85,83 @@
         .rotate-y-180 { transform: rotateY(180deg); }
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Penyesuaian layar mobile saat keyboard virtual muncul di Speed Word */
+        @media (max-width: 767px) {
+            body.mobile-kb-active {
+                padding-bottom: 0.75rem !important;
+            }
+            body.mobile-kb-active header {
+                display: none !important;
+            }
+            body.mobile-kb-active #mobile-bottom-nav {
+                display: none !important;
+            }
+            body.mobile-kb-active main {
+                padding-top: 0.5rem !important;
+            }
+            body.mobile-kb-active #sw-header-intro,
+            body.mobile-kb-active #sw-settings-bar {
+                display: none !important;
+            }
+            body.mobile-kb-active #sw-arena-card {
+                padding: 0.875rem !important;
+                border-radius: 1.25rem !important;
+            }
+            body.mobile-kb-active #sw-top-status {
+                padding-bottom: 0.5rem !important;
+                margin-bottom: 0.5rem !important;
+            }
+            body.mobile-kb-active #sw-timer-wrap {
+                margin-bottom: 0.625rem !important;
+            }
+            body.mobile-kb-active #sw-play-area {
+                gap: 0.625rem !important;
+            }
+            body.mobile-kb-active #sw-question-box {
+                padding: 0.75rem !important;
+                gap: 0.375rem !important;
+            }
+            body.mobile-kb-active #sw-definition {
+                font-size: 0.95rem !important;
+                line-height: 1.35 !important;
+            }
+            body.mobile-kb-active #sw-hint-badges {
+                padding-top: 0.25rem !important;
+                gap: 0.375rem !important;
+            }
+            body.mobile-kb-active #sw-hint-badges > div {
+                padding: 0.3rem 0.65rem !important;
+                border-radius: 0.75rem !important;
+            }
+            body.mobile-kb-active #sw-first-letter {
+                font-size: 1.05rem !important;
+            }
+            body.mobile-kb-active #sw-letter-hint {
+                font-size: 0.8rem !important;
+            }
+            body.mobile-kb-active #sw-input-row {
+                flex-direction: row !important;
+                gap: 0.4rem !important;
+            }
+            body.mobile-kb-active #sw-input {
+                padding: 0.65rem 0.75rem !important;
+                font-size: 0.95rem !important;
+                text-align: left !important;
+                border-radius: 0.875rem !important;
+            }
+            body.mobile-kb-active #sw-submit-btn {
+                padding: 0.65rem 1rem !important;
+                border-radius: 0.875rem !important;
+            }
+            body.mobile-kb-active #sw-bottom-controls {
+                padding-top: 0.5rem !important;
+            }
+            body.mobile-kb-active #sw-bottom-controls button {
+                padding-top: 0.45rem !important;
+                padding-bottom: 0.45rem !important;
+            }
+        }
     </style>
 </head>
 <body class="antialiased selection:bg-resort-emerald selection:text-white pb-28 md:pb-12">
@@ -119,11 +196,13 @@
                 <button onclick="switchTab('vocab')" id="dnav-vocab" class="dnav-btn px-3.5 py-2 rounded-full text-xs font-bold text-stone-700 hover:text-resort-charcoal transition">
                     Word Bank
                 </button>
-                <button onclick="switchTab('jumble')" id="dnav-jumble" class="dnav-btn px-3.5 py-2 rounded-full text-xs font-bold text-stone-700 hover:text-resort-charcoal transition">
-                    Word Jumble
+                <button onclick="switchTab('jumble')" id="dnav-jumble" class="dnav-btn px-3.5 py-2 rounded-full text-xs font-bold text-amber-900 bg-amber-100/80 hover:bg-amber-200/80 transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-gamepad text-resort-gold"></i>
+                    <span>Word Jumble</span>
                 </button>
-                <button onclick="switchTab('speedword')" id="dnav-speedword" class="dnav-btn px-3.5 py-2 rounded-full text-xs font-bold text-stone-700 hover:text-resort-charcoal transition">
-                    Speed Word
+                <button onclick="switchTab('speedword')" id="dnav-speedword" class="dnav-btn px-3.5 py-2 rounded-full text-xs font-bold text-amber-900 bg-amber-100/80 hover:bg-amber-200/80 transition flex items-center gap-1.5 ml-1">
+                    <i class="fa-solid fa-stopwatch text-resort-gold"></i>
+                    <span>Speed Word</span>
                 </button>
                 <button onclick="switchTab('roleplay')" id="dnav-roleplay" class="dnav-btn px-3.5 py-2 rounded-full text-xs font-bold text-stone-700 hover:text-resort-charcoal transition">
                     Roleplay
@@ -133,7 +212,7 @@
     </header>
 
     <!-- MOBILE BOTTOM NAVIGATION -->
-    <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-stone-200 px-1 py-1.5 grid grid-cols-7 gap-0.5 shadow-[0_-4px_20px_rgba(0,0,0,0.06)]">
+    <nav id="mobile-bottom-nav" class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-stone-200 px-1 py-1.5 grid grid-cols-7 gap-0.5 shadow-[0_-4px_20px_rgba(0,0,0,0.06)]">
         <button onclick="openTrackPage('hosp')" id="mnav-hosp" class="mnav-btn flex flex-col items-center justify-center min-h-[50px] gap-1 py-1.5 rounded-xl text-[9px] font-bold text-resort-emerald bg-emerald-50">
             <i class="fa-solid fa-bell-concierge text-sm"></i>
             <span>Hospitality</span>
@@ -150,12 +229,14 @@
             <i class="fa-solid fa-layer-group text-sm"></i>
             <span>Kosakata</span>
         </button>
-        <button onclick="switchTab('jumble')" id="mnav-jumble" class="mnav-btn flex flex-col items-center justify-center min-h-[50px] gap-1 py-1.5 rounded-xl text-[9px] font-bold text-stone-600">
-            <i class="fa-solid fa-shuffle text-sm"></i>
+        <button onclick="switchTab('jumble')" id="mnav-jumble" class="mnav-btn relative flex flex-col items-center justify-center min-h-[50px] gap-1 py-1.5 rounded-xl text-[9px] font-bold text-amber-900 bg-amber-50/90 border border-amber-200/80">
+            <span class="absolute -top-1 right-1 px-1 rounded bg-amber-500 text-white text-[7px] font-extrabold uppercase">Game</span>
+            <i class="fa-solid fa-gamepad text-sm text-resort-gold"></i>
             <span>Jumble</span>
         </button>
-        <button onclick="switchTab('speedword')" id="mnav-speedword" class="mnav-btn flex flex-col items-center justify-center min-h-[50px] gap-1 py-1.5 rounded-xl text-[9px] font-bold text-stone-600">
-            <i class="fa-solid fa-stopwatch text-sm"></i>
+        <button onclick="switchTab('speedword')" id="mnav-speedword" class="mnav-btn relative flex flex-col items-center justify-center min-h-[50px] gap-1 py-1.5 rounded-xl text-[9px] font-bold text-amber-900 bg-amber-50/90 border border-amber-200/80">
+            <span class="absolute -top-1 right-1 px-1 rounded bg-amber-500 text-white text-[7px] font-extrabold uppercase">Game</span>
+            <i class="fa-solid fa-stopwatch text-sm text-resort-gold"></i>
             <span>Speed</span>
         </button>
         <button onclick="switchTab('roleplay')" id="mnav-roleplay" class="mnav-btn flex flex-col items-center justify-center min-h-[50px] gap-1 py-1.5 rounded-xl text-[9px] font-bold text-stone-600">
@@ -202,6 +283,59 @@
                                 Peta Jalur Belajar
                             </button>
                         </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KARTU AKSES CEPAT MINI-GAME (MUDAH DIKENALI DI HALAMAN UTAMA) -->
+            <div class="bg-gradient-to-r from-amber-50 via-white to-emerald-50/70 border-2 border-amber-300/90 rounded-3xl p-4 sm:p-5 mb-6 shadow-xs">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div class="flex items-start sm:items-center gap-3.5">
+                        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-amber-400 text-resort-charcoal flex items-center justify-center text-xl sm:text-2xl shadow-xs shrink-0 border border-amber-500/40">
+                            <i class="fa-solid fa-gamepad"></i>
+                        </div>
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="text-[10px] font-extrabold uppercase tracking-wider bg-amber-500 text-white px-2.5 py-0.5 rounded-full">
+                                    Mini-Game Zone
+                                </span>
+                                <span class="text-xs font-bold text-resort-emerald">Latih Ingatan Sambil Bermain!</span>
+                            </div>
+                            <h2 class="font-serif font-bold text-lg sm:text-xl text-resort-charcoal mt-1">
+                                Mainkan Mini-Game Kosakata Sekarang
+                            </h2>
+                            <p class="text-xs sm:text-sm text-stone-600 mt-0.5">
+                                Uji kecepatan & ketepatan kosakata bahasa Inggrismu lewat dua permainan seru di bawah ini:
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 shrink-0">
+                        <button onclick="switchTab('jumble')" class="btn-pill px-4 py-3 rounded-2xl bg-white hover:bg-amber-50 border-2 border-amber-300 text-left flex items-center gap-3 shadow-2xs transition group">
+                            <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center text-base shrink-0 group-hover:scale-105 transition">
+                                <i class="fa-solid fa-shuffle"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <div class="font-bold text-xs sm:text-sm text-resort-charcoal flex items-center gap-1.5">
+                                    <span>Word Jumble</span>
+                                    <i class="fa-solid fa-arrow-right text-[10px] text-amber-600"></i>
+                                </div>
+                                <p class="text-[11px] text-stone-600 truncate">Susun huruf acak jadi kata</p>
+                            </div>
+                        </button>
+
+                        <button onclick="switchTab('speedword')" class="btn-pill px-4 py-3 rounded-2xl bg-resort-emerald hover:bg-emerald-800 border-2 border-emerald-900 text-left flex items-center gap-3 shadow-xs transition group">
+                            <div class="w-9 h-9 rounded-xl bg-white/15 text-amber-300 flex items-center justify-center text-base shrink-0 group-hover:scale-105 transition">
+                                <i class="fa-solid fa-stopwatch"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <div class="font-bold text-xs sm:text-sm text-white flex items-center gap-1.5">
+                                    <span>Speed Word</span>
+                                    <i class="fa-solid fa-bolt text-[10px] text-amber-300"></i>
+                                </div>
+                                <p class="text-[11px] text-emerald-100 truncate">Tebak kata cepat berbatas waktu</p>
+                            </div>
+                        </button>
                     </div>
                 </div>
             </div>
@@ -509,8 +643,8 @@
                         <!-- Tombol huruf acak di-render oleh JS -->
                     </div>
 
-                    <!-- Status Feedback Mini-Game -->
-                    <div id="jumble-feedback" class="hidden mb-5 p-3.5 rounded-2xl text-center font-bold text-sm"></div>
+                    <!-- Status Feedback Mini-Game (Mengambang tipis di atas pada mobile agar tidak menutupi soal) -->
+                    <div id="jumble-feedback" class="hidden fixed top-3 left-3 right-3 z-50 shadow-lg pointer-events-none md:static md:z-auto md:shadow-none md:pointer-events-auto md:mb-5 p-2.5 sm:p-3.5 rounded-2xl text-center font-bold text-xs sm:text-sm"></div>
 
                     <!-- Tombol Kontrol Permainan -->
                     <div class="grid grid-cols-3 gap-2.5 pt-4 border-t border-stone-200">
@@ -530,7 +664,7 @@
 
         <!-- TAB 3C: SPEED WORD MINIGAME (TEBAK KATA CEPAT + TIMER) -->
         <section id="tab-speedword" class="tab-content hidden">
-            <div class="mb-5">
+            <div id="sw-header-intro" class="mb-5">
                 <span class="text-xs font-bold uppercase tracking-widest text-resort-gold">Mini-Game • Rapid Recall Challenge</span>
                 <h2 class="font-serif font-bold text-2xl sm:text-3xl text-resort-charcoal mt-1">Speed Word: Tebak Kata Cepat</h2>
                 <p class="text-stone-700 text-sm mt-1">Baca definisi lengkap dan huruf pertamanya, lalu ketik kata lengkapnya sebelum waktu habis!</p>
@@ -539,7 +673,7 @@
             <!-- Arena Permainan Speed Word -->
             <div class="max-w-2xl mx-auto">
                 <!-- Pengaturan Waktu & Sumber Kata di Atas Game -->
-                <div class="bg-white border border-stone-200 rounded-2xl p-3 sm:p-4 mb-3.5 shadow-2xs grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div id="sw-settings-bar" class="bg-white border border-stone-200 rounded-2xl p-3 sm:p-4 mb-3.5 shadow-2xs grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     <div>
                         <label for="speedword-time-select" class="block text-[10px] font-bold uppercase tracking-wider text-stone-500 mb-1 ml-1">
                             <i class="fa-solid fa-stopwatch text-resort-emerald mr-1"></i> Rentang Waktu
@@ -564,9 +698,9 @@
                     </div>
                 </div>
 
-                <div class="resort-card rounded-3xl p-5 sm:p-8 relative overflow-hidden">
+                <div id="sw-arena-card" class="resort-card rounded-3xl p-5 sm:p-8 relative overflow-hidden">
                     <!-- Top Bar Status & Skor -->
-                    <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-stone-200">
+                    <div id="sw-top-status" class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-stone-200">
                         <div class="flex items-center gap-1.5">
                             <span id="sw-level-badge" class="text-[11px] font-bold uppercase tracking-wider text-emerald-800 bg-emerald-100/80 border border-emerald-300 px-3 py-1 rounded-full">
                                 Level 1 • Pemula
@@ -589,7 +723,7 @@
                     </div>
 
                     <!-- Timer Bar Visual -->
-                    <div class="mb-6">
+                    <div id="sw-timer-wrap" class="mb-6">
                         <div class="flex items-center justify-between text-xs font-bold mb-1.5">
                             <span class="text-stone-600 flex items-center gap-1.5">
                                 <i class="fa-solid fa-stopwatch text-resort-emerald"></i> Sisa Waktu
@@ -618,15 +752,15 @@
                     </div>
 
                     <!-- Area Bermain Aktif -->
-                    <div id="sw-play-area" class="hidden space-y-5">
+                    <div id="sw-play-area" class="hidden flex flex-col space-y-5">
                         <!-- Kartu Definisi & Petunjuk Huruf Pertama -->
-                        <div class="p-4 sm:p-6 rounded-2xl bg-resort-sand border border-stone-200/90 text-center space-y-3">
+                        <div id="sw-question-box" class="p-4 sm:p-6 rounded-2xl bg-resort-sand border border-stone-200/90 text-center flex flex-col space-y-3">
                             <span class="text-[11px] font-bold uppercase tracking-wider text-stone-500 block">Definisi / Makna Kata:</span>
                             <h3 id="sw-definition" class="font-serif font-bold text-xl sm:text-2xl text-resort-charcoal leading-snug max-w-lg mx-auto">
                                 Barang bawaan atau koper milik tamu saat bepergian (topik: First Impression).
                             </h3>
 
-                            <div class="pt-2 flex flex-wrap items-center justify-center gap-2.5">
+                            <div id="sw-hint-badges" class="pt-2 flex flex-wrap items-center justify-center gap-2.5">
                                 <div class="inline-flex items-center gap-2 bg-white border-2 border-resort-emerald/40 px-4 py-2 rounded-2xl shadow-2xs">
                                     <span class="text-xs font-bold text-stone-500 uppercase">Huruf Awal:</span>
                                     <span id="sw-first-letter" class="font-sans font-extrabold text-xl sm:text-2xl text-resort-emerald">S</span>
@@ -640,22 +774,24 @@
 
                         <!-- Kotak Ketik Jawaban -->
                         <div class="space-y-2.5">
-                            <div class="flex flex-col sm:flex-row gap-2.5">
+                            <div id="sw-input-row" class="flex flex-col sm:flex-row gap-2.5">
                                 <input type="text" id="sw-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+                                    onfocus="handleMobileSpeedWordFocus(true)"
+                                    onblur="handleMobileSpeedWordFocus(false)"
                                     onkeydown="if(event.key === 'Enter') submitSpeedWordAnswer()"
                                     placeholder="Ketik kata lengkap di sini..."
-                                    class="flex-1 px-5 py-3.5 rounded-2xl bg-white border-2 border-stone-300 focus:border-resort-emerald focus:outline-none font-sans font-bold text-base sm:text-lg text-resort-charcoal text-center sm:text-left shadow-2xs">
+                                    class="flex-1 min-w-0 px-5 py-3.5 rounded-2xl bg-white border-2 border-stone-300 focus:border-resort-emerald focus:outline-none font-sans font-bold text-base sm:text-lg text-resort-charcoal text-center sm:text-left shadow-2xs">
                                 <button id="sw-submit-btn" onclick="submitSpeedWordAnswer()" class="btn-pill px-7 py-3.5 rounded-2xl bg-resort-emerald text-white font-bold text-xs sm:text-sm uppercase tracking-wider hover:bg-emerald-800 shadow-xs shrink-0">
                                     Jawab <i class="fa-solid fa-paper-plane ml-1"></i>
                                 </button>
                             </div>
                         </div>
 
-                        <!-- Feedback Hasil Ronde -->
-                        <div id="sw-feedback" class="hidden p-3.5 rounded-2xl text-center font-bold text-sm"></div>
+                        <!-- Feedback Hasil Ronde (Mengambang tipis di atas pada mobile agar tidak menutupi soal/keyboard) -->
+                        <div id="sw-feedback" class="hidden fixed top-2 left-3 right-3 z-50 shadow-lg pointer-events-none md:static md:z-auto md:shadow-none md:pointer-events-auto p-2.5 sm:p-3.5 rounded-2xl text-center font-bold text-xs sm:text-sm"></div>
 
                         <!-- Kontrol Bawah -->
-                        <div class="flex items-center justify-between gap-2 pt-3 border-t border-stone-200">
+                        <div id="sw-bottom-controls" class="flex items-center justify-between gap-2 pt-3 border-t border-stone-200">
                             <button onclick="revealSpeedWordExtraHint()" id="sw-hint-btn" class="btn-pill px-4 py-2.5 rounded-full bg-amber-100 border border-amber-300 text-amber-950 hover:bg-amber-200 font-bold text-xs flex items-center gap-1.5">
                                 <i class="fa-solid fa-lightbulb text-amber-600"></i> Buka 1 Huruf (-2s)
                             </button>
@@ -902,7 +1038,7 @@
                                 <i class="fa-solid fa-graduation-cap"></i>
                             </div>
                             <span class="text-[10px] font-bold uppercase tracking-wider bg-emerald-200/80 text-resort-emerald px-2.5 py-1 rounded-full">
-                                4 Tahap Bertahap
+                                Percakapan Harian
                             </span>
                         </div>
                         <h3 class="font-serif font-bold text-lg sm:text-xl text-resort-charcoal group-hover:text-resort-emerald transition">
@@ -4569,7 +4705,7 @@
                 document.getElementById('jumble-solved').textContent = jumbleSolved;
 
                 fb.textContent = `Tepat sekali! "${currentJumbleItem.word}"`;
-                fb.className = 'mb-5 p-3.5 rounded-2xl text-center font-bold text-sm bg-emerald-100 text-resort-emerald border border-emerald-300 block';
+                fb.className = 'fixed top-3 left-3 right-3 z-50 shadow-lg pointer-events-none md:static md:z-auto md:shadow-none md:pointer-events-auto md:mb-5 p-2.5 sm:p-3.5 rounded-2xl text-center font-bold text-xs sm:text-sm bg-emerald-100 text-resort-emerald border border-emerald-300 block';
                 playSoundEffect('correct');
                 speakText(currentJumbleItem.word, 0.95);
 
@@ -4584,7 +4720,7 @@
                 jumbleCombo = 0;
                 document.getElementById('jumble-combo').textContent = 0;
                 fb.textContent = 'Urutan huruf belum pas, coba susun ulang ya!';
-                fb.className = 'mb-5 p-3.5 rounded-2xl text-center font-bold text-sm bg-rose-100 text-rose-800 border border-rose-300 block';
+                fb.className = 'fixed top-3 left-3 right-3 z-50 shadow-lg pointer-events-none md:static md:z-auto md:shadow-none md:pointer-events-auto md:mb-5 p-2.5 sm:p-3.5 rounded-2xl text-center font-bold text-xs sm:text-sm bg-rose-100 text-rose-800 border border-rose-300 block';
                 playSoundEffect('wrong');
                 slotsEl.classList.add('animate-shake');
                 setTimeout(() => slotsEl.classList.remove('animate-shake'), 400);
@@ -4794,8 +4930,32 @@
             swRoundActive = false;
         }
 
+        function handleMobileSpeedWordFocus(isFocused) {
+            if (window.innerWidth >= 768) {
+                document.body.classList.remove('mobile-kb-active');
+                return;
+            }
+            if (isFocused && swRoundActive) {
+                document.body.classList.add('mobile-kb-active');
+                setTimeout(() => {
+                    const arena = document.getElementById('sw-arena-card');
+                    if (arena) {
+                        arena.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }, 180);
+            } else {
+                setTimeout(() => {
+                    const activeEl = document.activeElement;
+                    if (!activeEl || activeEl.id !== 'sw-input') {
+                        document.body.classList.remove('mobile-kb-active');
+                    }
+                }, 220);
+            }
+        }
+
         function resetSpeedWordSession() {
             stopSpeedWordTimer();
+            document.body.classList.remove('mobile-kb-active');
             swPool = [];
             swCurrentItem = null;
             swScore = 0;
@@ -5145,6 +5305,7 @@
             submitBtn.disabled = false;
             hintBtn.disabled = false;
             inputEl.focus();
+            handleMobileSpeedWordFocus(true);
 
             updateSpeedWordTimerUI();
             swTimerInterval = setInterval(() => {
@@ -5225,7 +5386,7 @@
 
                 const levelUpMsg = leveledUp ? ` • Level Naik ke Level ${swDifficultyLevel}!` : '';
                 fb.textContent = `Benar! "${swCurrentItem.word}" (+${earned} Poin)${levelUpMsg}`;
-                fb.className = 'p-3.5 rounded-2xl text-center font-bold text-sm bg-emerald-100 text-resort-emerald border border-emerald-300 block';
+                fb.className = 'fixed top-2 left-3 right-3 z-50 shadow-lg pointer-events-none md:static md:z-auto md:shadow-none md:pointer-events-auto p-2.5 sm:p-3.5 rounded-2xl text-center font-bold text-xs sm:text-sm bg-emerald-100 text-resort-emerald border border-emerald-300 block';
                 playSoundEffect('correct');
                 speakText(swCurrentItem.word, 0.95);
 
@@ -5239,7 +5400,7 @@
             } else {
                 playSoundEffect('wrong');
                 fb.textContent = `"${guess}" belum tepat, periksa ejaannya dan coba lagi!`;
-                fb.className = 'p-3.5 rounded-2xl text-center font-bold text-sm bg-rose-100 text-rose-800 border border-rose-300 block';
+                fb.className = 'fixed top-2 left-3 right-3 z-50 shadow-lg pointer-events-none md:static md:z-auto md:shadow-none md:pointer-events-auto p-2.5 sm:p-3.5 rounded-2xl text-center font-bold text-xs sm:text-sm bg-rose-100 text-rose-800 border border-rose-300 block';
                 inputEl.classList.add('animate-shake');
                 setTimeout(() => inputEl.classList.remove('animate-shake'), 380);
                 inputEl.select();
@@ -5259,7 +5420,7 @@
 
             const fb = document.getElementById('sw-feedback');
             fb.textContent = `Waktu habis! Jawaban yang benar adalah: "${swCurrentItem.word}"`;
-            fb.className = 'p-3.5 rounded-2xl text-center font-bold text-sm bg-rose-100 text-rose-800 border border-rose-300 block';
+            fb.className = 'fixed top-2 left-3 right-3 z-50 shadow-lg pointer-events-none md:static md:z-auto md:shadow-none md:pointer-events-auto p-2.5 sm:p-3.5 rounded-2xl text-center font-bold text-xs sm:text-sm bg-rose-100 text-rose-800 border border-rose-300 block';
             playSoundEffect('wrong');
             speakText(swCurrentItem.word, 0.9);
 
@@ -5278,7 +5439,7 @@
 
             const fb = document.getElementById('sw-feedback');
             fb.textContent = `Dilewati. Kata yang dimaksud: "${swCurrentItem.word}"`;
-            fb.className = 'p-3.5 rounded-2xl text-center font-bold text-sm bg-amber-100 text-amber-950 border border-amber-300 block';
+            fb.className = 'fixed top-2 left-3 right-3 z-50 shadow-lg pointer-events-none md:static md:z-auto md:shadow-none md:pointer-events-auto p-2.5 sm:p-3.5 rounded-2xl text-center font-bold text-xs sm:text-sm bg-amber-100 text-amber-950 border border-amber-300 block';
             setTimeout(() => {
                 startSpeedWordRound();
             }, 1300);
@@ -5635,6 +5796,18 @@
             openTrackPage('hosp');
             filterVocab();
             openWelcomeTrackModal();
+
+            // Penyesuaian otomatis saat viewport berubah karena keyboard mobile muncul/tutup
+            if (window.visualViewport) {
+                window.visualViewport.addEventListener('resize', () => {
+                    if (window.innerWidth < 768 && document.body.classList.contains('mobile-kb-active')) {
+                        const arena = document.getElementById('sw-arena-card');
+                        if (arena) {
+                            arena.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        }
+                    }
+                });
+            }
         };
     </script>
 </body>
