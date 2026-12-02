@@ -866,7 +866,7 @@
                             </label>
                             <span id="st-word-count" class="text-[11px] font-semibold text-stone-500">0 kata</span>
                         </div>
-                        <textarea id="st-user-input" rows="5" oninput="updateStoryWordCount()"
+                        <textarea id="st-user-input" rows="5" oninput="updateStoryWordCount()" onfocus="handleStoryInputFocus()"
                             placeholder="Ketik terjemahan keseluruhan cerita di atas ke dalam bahasa Indonesia yang alami. Tidak harus kaku kata per kata, yang penting seluruh informasi dan maknanya tersampaikan..."
                             class="w-full p-4 rounded-2xl bg-white border-2 border-stone-300 focus:border-resort-emerald focus:outline-none font-sans text-sm sm:text-base text-resort-charcoal leading-relaxed shadow-2xs"></textarea>
                     </div>
@@ -4271,7 +4271,7 @@
 
         function extractEnglishSpeechText(rawText) {
             if (!rawText) return '';
-            let text = String(rawText).replace(/\[.*?\]/g, ' ').replace(/↔/g, ' to ').replace(/_____/g, ' ');
+            let text = String(rawText).replace(/[\[\]]/g, '').replace(/↔/g, ' to ').replace(/_____/g, ' ');
             const indoMarkers = /\b(apa|arti|frasa|kalimat|bagaimana|cara|untuk|yang|dengan|adalah|dalam|sebutkan|terjemahan|sinonim|istilah|susun|berikut|jika|tamu|berkata|pertanyaan|jawaban|pilihan|manakah|saat|ketika|bukan|sebelumnya|kamar|tamu|pelayan|bapak|ibu|selamat|terima\s+kasih|mohon|maaf|silakan|tolong|saya|anda|kami|mereka|tidak|sudah|belum|akan|sedang|hari|ini|besok|kemarin|pagi|siang|sore|malam)\b/i;
 
             // Jika teks mengandung kalimat Indonesia disertai kutipan bahasa Inggris ("..."), ambil bagian dalam tanda kutip
@@ -6018,10 +6018,14 @@
             if (wcEl) wcEl.textContent = `${words} kata`;
         }
 
-        function speakStoryTranslate(rate = 0.95) {
-            const story = stFilteredList[stCurrentIdx];
-            if (!story) return;
-            speakText(story.en, rate);
+        function handleStoryInputFocus() {
+            if (window.innerWidth >= 768) return;
+            setTimeout(() => {
+                const inputEl = document.getElementById('st-user-input');
+                if (inputEl) {
+                    inputEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            }, 220);
         }
 
         function toggleStoryReference() {
