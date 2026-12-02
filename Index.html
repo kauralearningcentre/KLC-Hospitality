@@ -420,19 +420,27 @@
                     <p class="text-stone-700 text-sm mt-1">Susun huruf acak jadi istilah perhotelan yang benar. Dapat <b>+15 XP</b> tiap kata!</p>
                 </div>
 
-                <!-- Filter Modul Jumble -->
-                <select id="jumble-module-filter" onchange="initWordJumble(true)" class="w-full sm:w-auto px-4 py-3 bg-white border border-stone-300 rounded-2xl font-bold text-xs sm:text-sm text-resort-charcoal focus:outline-none focus:border-resort-emerald shadow-2xs">
-                    <option value="all">Semua Modul (Acak)</option>
-                    <option value="0">Modul Pembuka: Self-Introduction</option>
-                    <option value="1">Modul 1: First Impression</option>
-                    <option value="2">Modul 2: Friendly Small Talk</option>
-                    <option value="3">Modul 3: Directions & Area</option>
-                    <option value="4">Modul 4: Room Amenities</option>
-                    <option value="5">Modul 5: Warnings & Emergency</option>
-                    <option value="6">Modul 6: Bali Culture & Travel</option>
-                    <option value="7">Modul 7: Check-Out & Farewell</option>
-                    <option value="8">Modul 8: Roleplay Words</option>
-                </select>
+                <!-- Filter Modul & Level Jumble -->
+                <div class="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
+                    <select id="jumble-level-filter" onchange="initWordJumble(true)" class="w-full sm:w-auto px-4 py-3 bg-white border border-stone-300 rounded-2xl font-bold text-xs sm:text-sm text-resort-charcoal focus:outline-none focus:border-resort-emerald shadow-2xs">
+                        <option value="progressive">Level: Bertahap (Mudah → Mahir)</option>
+                        <option value="1">Level 1 • Mudah</option>
+                        <option value="2">Level 2 • Menengah</option>
+                        <option value="3">Level 3 • Mahir</option>
+                    </select>
+                    <select id="jumble-module-filter" onchange="initWordJumble(true)" class="w-full sm:w-auto px-4 py-3 bg-white border border-stone-300 rounded-2xl font-bold text-xs sm:text-sm text-resort-charcoal focus:outline-none focus:border-resort-emerald shadow-2xs">
+                        <option value="all">Semua Modul (Acak)</option>
+                        <option value="0">Modul Pembuka: Self-Introduction</option>
+                        <option value="1">Modul 1: First Impression</option>
+                        <option value="2">Modul 2: Friendly Small Talk</option>
+                        <option value="3">Modul 3: Directions & Area</option>
+                        <option value="4">Modul 4: Room Amenities</option>
+                        <option value="5">Modul 5: Warnings & Emergency</option>
+                        <option value="6">Modul 6: Bali Culture & Travel</option>
+                        <option value="7">Modul 7: Check-Out & Farewell</option>
+                        <option value="8">Modul 8: Roleplay Words</option>
+                    </select>
+                </div>
             </div>
 
             <!-- Arena Permainan -->
@@ -478,12 +486,12 @@
                     </div>
 
                     <!-- Slot Jawaban Huruf -->
-                    <div id="jumble-slots" class="min-h-[68px] p-3.5 sm:p-4 rounded-2xl bg-resort-sand border-2 border-dashed border-stone-300 flex flex-wrap items-center justify-center gap-2 mb-6 transition-colors">
+                    <div id="jumble-slots" class="min-h-[68px] p-3 sm:p-4 rounded-2xl bg-resort-sand border-2 border-dashed border-stone-300 flex flex-wrap items-center justify-center gap-y-3 gap-x-2 mb-6 transition-colors">
                         <!-- Slot huruf di-render oleh JS -->
                     </div>
 
                     <!-- Pilihan Huruf Acak -->
-                    <div id="jumble-letters" class="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 mb-6">
+                    <div id="jumble-letters" class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2.5 mb-6">
                         <!-- Tombol huruf acak di-render oleh JS -->
                     </div>
 
@@ -2478,8 +2486,23 @@
         // ==========================================
         // WORD-JUMBLE MINIGAME (SUSUN HURUF ACAK)
         // ==========================================
+        function getJumbleDifficultyLevel(wordCount, letterLen) {
+            if (wordCount === 1 && letterLen <= 6) return 1;
+            if (letterLen <= 10) return 2;
+            return 3;
+        }
+
+        function shuffleArray(arr) {
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
         function buildJumblePool() {
             const modFilter = document.getElementById('jumble-module-filter')?.value || 'all';
+            const levelFilter = document.getElementById('jumble-level-filter')?.value || 'progressive';
             const pool = [];
 
             modulesData.forEach(m => {
@@ -2490,27 +2513,32 @@
                     const lettersOnly = primaryEn.replace(/[^A-Za-z]/g, '');
                     const wordCount = primaryEn.split(/\s+/).length;
                     if (lettersOnly.length >= 3 && lettersOnly.length <= 18) {
+                        const level = getJumbleDifficultyLevel(wordCount, lettersOnly.length);
+                        if (levelFilter !== 'progressive' && level !== parseInt(levelFilter)) return;
+
                         pool.push({
                             word: primaryEn.toUpperCase(),
                             clue: w.id,
                             modCode: m.code,
                             modTitle: m.shortTitle,
                             letterLen: lettersOnly.length,
-                            wordCount: wordCount
+                            wordCount: wordCount,
+                            level: level
                         });
                     }
                 });
             });
 
-            // Urutkan dari yang termudah (1 kata & huruf sedikit) ke yang tersulit (multi-kata & huruf panjang)
-            pool.sort((a, b) => {
-                const scoreA = (a.wordCount - 1) * 6 + a.letterLen;
-                const scoreB = (b.wordCount - 1) * 6 + b.letterLen;
-                if (scoreA !== scoreB) return scoreA - scoreB;
-                return Math.random() - 0.5;
-            });
+            if (levelFilter === 'progressive') {
+                // Acak isi masing-masing level agar setiap refresh kata pertama selalu berganti,
+                // namun tetap berurutan dari Level 1 (Mudah) -> Level 2 -> Level 3
+                const lvl1 = shuffleArray(pool.filter(item => item.level === 1));
+                const lvl2 = shuffleArray(pool.filter(item => item.level === 2));
+                const lvl3 = shuffleArray(pool.filter(item => item.level === 3));
+                return [...lvl1, ...lvl2, ...lvl3];
+            }
 
-            return pool;
+            return shuffleArray(pool);
         }
 
         function initWordJumble(resetPool = false) {
@@ -2519,7 +2547,7 @@
             }
             if (jumblePool.length === 0) return;
 
-            // Ambil item paling depan yang sudah diurutkan dari mudah ke sulit
+            // Ambil item paling depan yang sudah diacak sesuai level
             currentJumbleItem = jumblePool.shift();
 
             const cleanPhrase = currentJumbleItem.word.replace(/[^A-Za-z ]/g, '').replace(/\s+/g, ' ').trim();
@@ -2540,10 +2568,7 @@
             // Acak huruf sampai urutannya tidak persis sama dengan jawaban
             let scrambled = [...letters];
             for (let attempt = 0; attempt < 8; attempt++) {
-                for (let i = scrambled.length - 1; i > 0; i--) {
-                    const j = Math.floor(Math.random() * (i + 1));
-                    [scrambled[i], scrambled[j]] = [scrambled[j], scrambled[i]];
-                }
+                shuffleArray(scrambled);
                 if (scrambled.join('') !== letters.join('')) break;
             }
 
@@ -2560,10 +2585,10 @@
             // Tampilkan badge tingkat kesulitan
             const levelBadge = document.getElementById('jumble-level-badge');
             if (levelBadge) {
-                if (currentJumbleItem.wordCount === 1 && currentJumbleItem.letterLen <= 6) {
+                if (currentJumbleItem.level === 1) {
                     levelBadge.textContent = 'Level 1 • Mudah';
                     levelBadge.className = 'text-[11px] font-bold uppercase tracking-wider text-emerald-800 bg-emerald-100/80 border border-emerald-300 px-2.5 py-1 rounded-full';
-                } else if (currentJumbleItem.letterLen <= 10) {
+                } else if (currentJumbleItem.level === 2) {
                     levelBadge.textContent = 'Level 2 • Menengah';
                     levelBadge.className = 'text-[11px] font-bold uppercase tracking-wider text-amber-900 bg-amber-100 border border-amber-300 px-2.5 py-1 rounded-full';
                 } else {
@@ -2588,32 +2613,57 @@
             const lettersEl = document.getElementById('jumble-letters');
             if (!slotsEl || !lettersEl) return;
 
-            // Render kotak jawaban dengan pemisah spasi antar kata
-            slotsEl.innerHTML = jumbleUserSlots.map((tileObj, slotIdx) => {
-                const isWordEnd = jumbleSlotWordBreaks.includes(slotIdx);
-                const spaceSeparator = isWordEnd
-                    ? `<span class="mx-1.5 sm:mx-2 px-2 py-1 rounded-md bg-stone-200/80 text-stone-500 text-[10px] font-extrabold uppercase tracking-wider select-none">SPASI</span>`
+            // Kelompokkan slot huruf per kata agar setiap kata utuh dalam satu baris (tidak terpotong di HP)
+            const wordGroups = [];
+            let currentWordSlots = [];
+            jumbleUserSlots.forEach((tileObj, slotIdx) => {
+                currentWordSlots.push({ tileObj, slotIdx });
+                if (jumbleSlotWordBreaks.includes(slotIdx)) {
+                    wordGroups.push(currentWordSlots);
+                    currentWordSlots = [];
+                }
+            });
+            if (currentWordSlots.length > 0) {
+                wordGroups.push(currentWordSlots);
+            }
+
+            slotsEl.innerHTML = wordGroups.map((group, gIdx) => {
+                // Ukuran kotak menyesuaikan panjang kata agar muat rapi satu baris di layar HP
+                const isLongWord = group.length >= 9;
+                const sizeClass = isLongWord
+                    ? 'w-7 h-9 sm:w-11 sm:h-12 text-xs sm:text-base rounded-lg sm:rounded-xl'
+                    : 'w-9 h-10 sm:w-12 sm:h-13 text-sm sm:text-lg rounded-xl';
+
+                const tilesHtml = group.map(({ tileObj, slotIdx }) => {
+                    if (tileObj) {
+                        return `
+                            <button onclick="removeJumbleSlot(${slotIdx})" class="btn-pill ${sizeClass} bg-resort-emerald text-white font-sans font-extrabold shadow-xs flex items-center justify-center border border-emerald-900 shrink-0">
+                                ${tileObj.char}
+                            </button>
+                        `;
+                    }
+                    return `
+                        <div class="${sizeClass} bg-white border-2 border-stone-300 flex items-center justify-center text-stone-300 font-bold shrink-0">
+                            •
+                        </div>
+                    `;
+                }).join('');
+
+                const spacePill = gIdx < wordGroups.length - 1
+                    ? `<span class="ml-1.5 sm:ml-2 px-1.5 py-0.5 rounded bg-stone-200/90 text-stone-500 text-[9px] font-extrabold uppercase tracking-wider select-none shrink-0">SPASI</span>`
                     : '';
 
-                if (tileObj) {
-                    return `
-                        <button onclick="removeJumbleSlot(${slotIdx})" class="btn-pill w-10 h-11 sm:w-12 sm:h-13 rounded-xl bg-resort-emerald text-white font-sans font-extrabold text-base sm:text-lg shadow-xs flex items-center justify-center border border-emerald-900">
-                            ${tileObj.char}
-                        </button>
-                        ${spaceSeparator}
-                    `;
-                }
                 return `
-                    <div class="w-10 h-11 sm:w-12 sm:h-13 rounded-xl bg-white border-2 border-stone-300 flex items-center justify-center text-stone-300 font-bold text-sm">
-                        •
+                    <div class="inline-flex items-center justify-center flex-nowrap gap-1 sm:gap-1.5 max-w-full">
+                        ${tilesHtml}
+                        ${spacePill}
                     </div>
-                    ${spaceSeparator}
                 `;
             }).join('');
 
             // Render huruf acak di bawah
             lettersEl.innerHTML = jumbleScrambledTiles.map((tile, idx) => `
-                <button onclick="pickJumbleTile(${idx})" ${tile.used || jumbleLocked ? 'disabled' : ''} class="btn-pill w-11 h-12 sm:w-13 sm:h-14 rounded-2xl font-sans font-extrabold text-lg sm:text-xl flex items-center justify-center transition ${tile.used ? 'bg-stone-200 text-stone-400 border border-stone-200 cursor-not-allowed opacity-40' : 'bg-white border-2 border-stone-300 text-resort-charcoal hover:border-resort-emerald hover:bg-emerald-50 shadow-2xs'}">
+                <button onclick="pickJumbleTile(${idx})" ${tile.used || jumbleLocked ? 'disabled' : ''} class="btn-pill w-10 h-11 sm:w-13 sm:h-14 rounded-2xl font-sans font-extrabold text-base sm:text-xl flex items-center justify-center transition ${tile.used ? 'bg-stone-200 text-stone-400 border border-stone-200 cursor-not-allowed opacity-40' : 'bg-white border-2 border-stone-300 text-resort-charcoal hover:border-resort-emerald hover:bg-emerald-50 shadow-2xs'}">
                     ${tile.char}
                 </button>
             `).join('');
