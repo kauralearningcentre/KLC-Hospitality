@@ -569,12 +569,12 @@
             </div>
         </section>
 
-        <!-- TAB 3C: SPEED WORD MINIGAME (TEBAK KATA CEPAT + TIMER) -->
+        <!-- TAB 3C: SPEED WORD MINIGAME (TEBAK KATA CEPAT + TIMER + LIVE TYPING BOXES) -->
         <section id="tab-speedword" class="tab-content hidden">
             <div id="sw-header-intro" class="mb-5">
                 <span class="text-xs font-bold uppercase tracking-widest text-resort-gold">Mini-Game • Rapid Recall Challenge</span>
                 <h2 class="font-serif font-bold text-2xl sm:text-3xl text-resort-charcoal mt-1">Speed Word: Tebak Kata Cepat</h2>
-                <p class="text-stone-700 text-sm mt-1">Baca definisi lengkap dan huruf pertamanya, lalu ketik kata lengkapnya sebelum waktu habis!</p>
+                <p class="text-stone-700 text-sm mt-1">Baca definisi singkat dan huruf pertamanya, lalu ketik kata lengkapnya sebelum waktu habis!</p>
             </div>
 
             <!-- Arena Permainan Speed Word -->
@@ -623,9 +623,9 @@
                                 Level 1 • Pemula
                             </span>
                             <span id="sw-time-badge" class="text-[11px] font-bold uppercase tracking-wider text-amber-900 bg-amber-100 border border-amber-300 px-3 py-1 rounded-full">
-                                Timed • 60.0s
+                                Timed • 60s
                             </span>
-                            <span id="sw-cat-badge" class="hidden sm:inline-block text-[11px] font-bold uppercase tracking-wider text-resort-emerald bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">
+                            <span id="sw-cat-badge" class="hidden md:inline-block text-[11px] font-bold uppercase tracking-wider text-resort-emerald bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">
                                 Word Bank
                             </span>
                         </div>
@@ -636,11 +636,14 @@
                             <span class="inline-flex items-center gap-1 text-xs font-bold text-resort-emerald bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">
                                 <i class="fa-solid fa-star"></i> Skor: <b id="sw-score">0</b>
                             </span>
+                            <span class="hidden sm:inline-flex items-center gap-1 text-xs font-bold text-stone-700 bg-stone-100 border border-stone-300 px-3 py-1 rounded-full">
+                                <i class="fa-solid fa-trophy text-resort-gold"></i> Rekor: <b id="sw-best-score">0</b>
+                            </span>
                         </div>
                     </div>
 
                     <!-- Timer Bar Visual -->
-                    <div id="sw-timer-wrap" class="mb-6">
+                    <div id="sw-timer-wrap" class="mb-5">
                         <div class="flex items-center justify-between text-xs font-bold mb-1.5">
                             <span class="text-stone-600 flex items-center gap-1.5">
                                 <i class="fa-solid fa-stopwatch text-resort-emerald"></i> Sisa Waktu
@@ -652,7 +655,7 @@
                         </div>
                     </div>
 
-                    <!-- Layar Awal / Definisi & Huruf Awal -->
+                    <!-- Layar Awal -->
                     <div id="sw-start-overlay" class="text-center py-6 space-y-4">
                         <div class="w-16 h-16 mx-auto rounded-full bg-emerald-50 border border-emerald-200 text-resort-emerald flex items-center justify-center text-2xl">
                             <i class="fa-solid fa-bolt"></i>
@@ -660,7 +663,7 @@
                         <div>
                             <h3 class="font-serif font-bold text-xl sm:text-2xl text-resort-charcoal">First-Letter Speed Word Game</h3>
                             <p class="text-xs sm:text-sm text-stone-600 mt-1.5 max-w-md mx-auto leading-relaxed">
-                                Tebak kata bahasa Inggris dari <b>huruf pertamanya</b> dan <b>deskripsi singkat</b> (contoh: <b>S</b> — buah tropis manis yang sering dimakan di pantai Bali). Ketik secepat mungkin sebelum waktu habis!
+                                Tebak kata bahasa Inggris dari <b>huruf pertamanya</b> dan <b>deskripsi singkat</b> sebelum waktu habis! Ketik kata lengkapnya untuk langsung lanjut ke kata berikutnya.
                             </p>
                         </div>
                         <button onclick="startSpeedWordRound(true)" class="btn-pill px-8 py-3.5 rounded-full bg-resort-emerald text-white font-bold text-xs sm:text-sm uppercase tracking-wider hover:bg-emerald-800 shadow-sm inline-flex items-center gap-2">
@@ -668,33 +671,73 @@
                         </button>
                     </div>
 
+                    <!-- Layar Ringkasan Hasil Ronde -->
+                    <div id="sw-summary-overlay" class="hidden text-center py-4 space-y-5">
+                        <div class="w-16 h-16 mx-auto rounded-full bg-amber-100 border border-amber-300 text-amber-600 flex items-center justify-center text-3xl shadow-2xs">
+                            <i class="fa-solid fa-trophy"></i>
+                        </div>
+                        <div>
+                            <span id="sw-summary-badge" class="inline-block text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-emerald-100 text-resort-emerald border border-emerald-300">
+                                Ronde Selesai!
+                            </span>
+                            <h3 id="sw-summary-title" class="font-serif font-bold text-xl sm:text-2xl text-resort-charcoal mt-2">
+                                Hasil Permainan Speed Word
+                            </h3>
+                            <p id="sw-summary-lastword" class="text-xs sm:text-sm text-stone-600 mt-1"></p>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-2.5 max-w-md mx-auto">
+                            <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200">
+                                <span class="text-[10px] font-bold uppercase text-emerald-800 block">Skor Akhir</span>
+                                <span id="sw-sum-score" class="font-serif font-extrabold text-2xl text-resort-emerald mt-0.5 block">0</span>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200">
+                                <span class="text-[10px] font-bold uppercase text-amber-800 block">Max Streak</span>
+                                <span id="sw-sum-streak" class="font-serif font-extrabold text-2xl text-amber-700 mt-0.5 block">0</span>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-resort-sand border border-stone-200">
+                                <span class="text-[10px] font-bold uppercase text-stone-600 block">Rekor Terbaik</span>
+                                <span id="sw-sum-best" class="font-serif font-extrabold text-2xl text-resort-charcoal mt-0.5 block">0</span>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-center gap-2.5 pt-2">
+                            <button onclick="startSpeedWordRound(true)" class="btn-pill px-7 py-3.5 rounded-full bg-resort-emerald text-white font-bold text-xs sm:text-sm uppercase tracking-wider hover:bg-emerald-800 shadow-sm inline-flex items-center gap-2">
+                                <i class="fa-solid fa-rotate-right"></i> Main Lagi
+                            </button>
+                            <button onclick="resetSpeedWordSession()" class="btn-pill px-5 py-3.5 rounded-full bg-white border border-stone-300 text-stone-700 font-bold text-xs sm:text-sm hover:bg-stone-100">
+                                Ganti Mode
+                            </button>
+                        </div>
+                    </div>
+
                     <!-- Area Bermain Aktif -->
                     <div id="sw-play-area" class="hidden flex flex-col space-y-4">
-                        <!-- Kartu Definisi & Petunjuk Huruf Pertama -->
-                        <div id="sw-question-box" class="p-4 sm:p-6 rounded-2xl bg-resort-sand border border-stone-200/90 text-center flex flex-col space-y-3">
-                            <span class="text-[11px] font-bold uppercase tracking-wider text-stone-500 block">Huruf Awal & Deskripsi Singkat:</span>
+                        <!-- Kartu Definisi & Kotak Huruf Real-Time -->
+                        <div id="sw-question-box" class="p-4 sm:p-6 rounded-2xl bg-resort-sand border border-stone-200/90 text-center flex flex-col space-y-3.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-stone-500">Huruf Awal & Deskripsi Singkat:</span>
+                                <span id="sw-word-len-badge" class="text-[11px] font-bold text-resort-emerald bg-white border border-stone-200 px-2.5 py-0.5 rounded-full">7 Huruf</span>
+                            </div>
                             <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-3 max-w-xl mx-auto">
-                                <span id="sw-first-letter" class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-resort-emerald text-amber-300 font-sans font-extrabold text-2xl flex items-center justify-center shadow-xs shrink-0">S</span>
+                                <span id="sw-first-letter" class="w-12 h-12 rounded-2xl bg-resort-emerald text-amber-300 font-sans font-extrabold text-2xl flex items-center justify-center shadow-xs shrink-0">L</span>
                                 <h3 id="sw-definition" class="font-serif font-bold text-lg sm:text-xl text-resort-charcoal leading-snug text-center sm:text-left">
                                     Koper atau tas bawaan milik tamu yang menginap atau bepergian.
                                 </h3>
                             </div>
 
-                            <div id="sw-hint-badges" class="pt-1 flex flex-wrap items-center justify-center gap-2">
-                                <div class="inline-flex items-center gap-2 bg-white border border-stone-300 px-3.5 py-1.5 rounded-full">
-                                    <span class="text-[11px] font-bold text-stone-500 uppercase">Pola Huruf:</span>
-                                    <span id="sw-letter-hint" class="font-mono font-bold text-xs sm:text-sm text-resort-charcoal tracking-widest">S _ _ _ _ _</span>
-                                </div>
-                            </div>
+                            <!-- Kotak Huruf Visual Real-Time -->
+                            <div id="sw-letter-boxes" class="pt-1 flex flex-wrap items-center justify-center gap-1.5"></div>
                         </div>
 
-                        <!-- Kotak Ketik Jawaban -->
+                        <!-- Kotak Ketik Jawaban (Auto-Submit saat Kata Lengkap Benar) -->
                         <div class="space-y-2">
                             <div id="sw-input-row" class="flex flex-col sm:flex-row gap-2.5">
                                 <input type="text" id="sw-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+                                    oninput="handleSpeedWordTyping()"
                                     onkeydown="if(event.key === 'Enter') submitSpeedWordAnswer()"
                                     placeholder="Ketik kata lengkap di sini..."
-                                    class="flex-1 min-w-0 px-5 py-3.5 rounded-2xl bg-white border-2 border-stone-300 focus:border-resort-emerald focus:outline-none font-sans font-bold text-base sm:text-lg text-resort-charcoal text-center sm:text-left shadow-2xs">
+                                    class="flex-1 min-w-0 px-5 py-3.5 rounded-2xl bg-white border-2 border-stone-300 focus:border-resort-emerald focus:outline-none font-sans font-bold text-base sm:text-lg text-resort-charcoal text-center sm:text-left shadow-2xs uppercase tracking-wider">
                                 <button id="sw-submit-btn" onclick="submitSpeedWordAnswer()" class="btn-pill px-7 py-3.5 rounded-2xl bg-resort-emerald text-white font-bold text-xs sm:text-sm uppercase tracking-wider hover:bg-emerald-800 shadow-xs shrink-0">
                                     Jawab <i class="fa-solid fa-paper-plane ml-1"></i>
                                 </button>
@@ -1030,7 +1073,7 @@
                             <div>
                                 <h3 class="font-bold text-sm sm:text-base text-amber-950"><i class="fa-solid fa-stopwatch text-resort-gold mr-1.5"></i> Speed Word</h3>
                                 <p class="text-xs sm:text-sm text-stone-700 mt-1 leading-relaxed">
-                                    Tebak kata cepat dari <b>definisi</b> & <b>huruf pertama</b> sebelum waktu habis (timer bisa diatur 10–45 detik, level otomatis naik saat benar beruntun).
+                                    Tebak kata cepat dari <b>deskripsi</b> & <b>huruf pertama</b> dengan kotak huruf interaktif real-time sebelum waktu habis!
                                 </p>
                             </div>
                             <button onclick="switchTab('speedword')" class="btn-pill self-start px-4 py-2.5 rounded-full bg-resort-emerald text-white text-xs font-bold hover:bg-emerald-800 transition">
@@ -1074,7 +1117,7 @@
                             <h3 class="font-serif font-bold text-lg sm:text-xl text-resort-charcoal">Notifikasi Penyemangat Otomatis ✨</h3>
                         </div>
                         <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">
-                            Setiap kali kamu menuntaskan beberapa modul atau berhasil menjawab beberapa kata beruntun di mini-game, akan muncul <b>kartu notifikasi kecil di pojok bawah</b> sebagai apresiasi dan penyemangat buatmu. Kartu ini bakal hilang otomatis dalam beberapa detik, jadi nggak akan mengganggu layar saat kamu lagi asyik bermain atau belajar.
+                            Setiap kali kamu menuntaskan beberapa modul atau berhasil menjawab beberapa kata beruntun di mini-game, akan muncul <b>kartu notifikasi kecil di pojok atas</b> sebagai apresiasi dan penyemangat buatmu. Kartu ini bakal hilang otomatis dalam beberapa detik, jadi nggak akan mengganggu layar saat kamu lagi asyik bermain atau belajar.
                         </p>
                     </div>
                 </div>
@@ -3984,7 +4027,8 @@
         let userState = {
             completedModules: [],
             unlockedMilestones: [],
-            passedStories: []
+            passedStories: [],
+            swBestScore: 0
         };
         let activeMainPage = 'hosp';
         let activeTrackFilter = 'hosp';
@@ -4028,6 +4072,7 @@
         let swPool = [];
         let currentSwItem = null;
         let swStreak = 0;
+        let swMaxStreak = 0;
         let swScore = 0;
         let swMode = 'timed60';
         let swTimeLimit = 60;
@@ -4169,7 +4214,7 @@
         }
 
         // ==========================================
-        // SPEED WORD MINIGAME (FIRST-LETTER SPEED WORD GAME)
+        // SPEED WORD MINIGAME (FIRST-LETTER + LIVE TYPING BOXES + SUMMARY)
         // ==========================================
         const customWordDefinitions = {
             "LUGGAGE": "Koper atau tas bawaan milik tamu yang menginap atau bepergian.",
@@ -4343,7 +4388,7 @@
             if (timerText) timerText.textContent = `${seconds.toFixed(1)}s`;
 
             if (currentSwItem && !swLocked) {
-                startSpeedWordTimer();
+                startSpeedWordTimer(true);
             }
         }
 
@@ -4351,16 +4396,12 @@
             const timeBadge = document.getElementById('sw-time-badge');
             if (!timeBadge) return;
             if (swMode === 'survival') {
-                timeBadge.textContent = `Survival • ${swTimeLimit.toFixed(0)}s/kata`;
+                timeBadge.textContent = `Survival • ${swTimeLimit}s/kata`;
             } else if (swMode === 'timed60') {
-                timeBadge.textContent = `Timed Round • ${swTimeLimit.toFixed(0)}s`;
+                timeBadge.textContent = `Timed • ${swTimeLimit}s`;
             } else {
-                timeBadge.textContent = `Per Kata • ${swTimeLimit.toFixed(0)}s`;
+                timeBadge.textContent = `Per Kata • ${swTimeLimit}s`;
             }
-        }
-
-        function handleMobileSpeedWordFocus(isFocused) {
-            // Dinonaktifkan agar tampilan Speed Word tetap stabil
         }
 
         function resetSpeedWordSession() {
@@ -4368,12 +4409,15 @@
             swPool = buildSpeedWordPool();
             currentSwItem = null;
             swStreak = 0;
+            swMaxStreak = 0;
             swScore = 0;
             swLocked = false;
             swTimeRemaining = swTimeLimit;
 
             document.getElementById('sw-streak').textContent = '0';
             document.getElementById('sw-score').textContent = '0';
+            const bestEl = document.getElementById('sw-best-score');
+            if (bestEl) bestEl.textContent = userState.swBestScore || 0;
             updateSpeedWordModeBadge();
 
             const lvlBadge = document.getElementById('sw-level-badge');
@@ -4386,8 +4430,31 @@
             document.getElementById('sw-timer-bar').className = 'h-full bg-resort-emerald rounded-full transition-all duration-100';
 
             document.getElementById('sw-start-overlay').classList.remove('hidden');
+            document.getElementById('sw-summary-overlay').classList.add('hidden');
             document.getElementById('sw-play-area').classList.add('hidden');
             document.getElementById('sw-feedback').classList.add('hidden');
+        }
+
+        function showSpeedWordSummary(badgeText, titleText, lastWordInfo) {
+            stopSpeedWordTimer();
+            if (swScore > (userState.swBestScore || 0)) {
+                userState.swBestScore = swScore;
+                saveState();
+            }
+
+            const bestEl = document.getElementById('sw-best-score');
+            if (bestEl) bestEl.textContent = userState.swBestScore || 0;
+
+            document.getElementById('sw-summary-badge').textContent = badgeText;
+            document.getElementById('sw-summary-title').textContent = titleText;
+            document.getElementById('sw-summary-lastword').textContent = lastWordInfo;
+            document.getElementById('sw-sum-score').textContent = swScore;
+            document.getElementById('sw-sum-streak').textContent = swMaxStreak;
+            document.getElementById('sw-sum-best').textContent = userState.swBestScore || 0;
+
+            document.getElementById('sw-start-overlay').classList.add('hidden');
+            document.getElementById('sw-play-area').classList.add('hidden');
+            document.getElementById('sw-summary-overlay').classList.remove('hidden');
         }
 
         function getSpeedWordDifficultyLevel() {
@@ -4401,17 +4468,53 @@
         function renderSpeedWordMask() {
             if (!currentSwItem) return;
             const chars = currentSwItem.word.split('');
-            const mask = chars.map((ch, idx) => (swRevealedIndices.includes(idx) ? ch : '_')).join(' ');
-            document.getElementById('sw-letter-hint').textContent = `${mask} (${chars.length} huruf)`;
+            const typedRaw = (document.getElementById('sw-input')?.value || '').replace(/[^A-Za-z]/g, '').toUpperCase();
+            const boxesEl = document.getElementById('sw-letter-boxes');
+            const lenBadge = document.getElementById('sw-word-len-badge');
+            if (lenBadge) lenBadge.textContent = `${chars.length} Huruf`;
+            if (!boxesEl) return;
+
+            const isLong = chars.length >= 10;
+            const sizeCls = isLong
+                ? 'w-6 h-8 sm:w-8 sm:h-9 text-xs sm:text-sm rounded-lg'
+                : 'w-7 h-9 sm:w-9 sm:h-11 text-sm sm:text-base rounded-xl';
+
+            boxesEl.innerHTML = chars.map((ch, idx) => {
+                const isRevealed = swRevealedIndices.includes(idx);
+                const typedChar = typedRaw[idx] || '';
+                const displayChar = typedChar || (isRevealed ? ch : '');
+
+                if (typedChar) {
+                    return `<span class="${sizeCls} bg-resort-emerald text-white font-mono font-extrabold flex items-center justify-center border border-emerald-900 shadow-2xs">${displayChar}</span>`;
+                }
+                if (isRevealed) {
+                    return `<span class="${sizeCls} bg-amber-100 text-amber-950 font-mono font-extrabold flex items-center justify-center border border-amber-300">${displayChar}</span>`;
+                }
+                return `<span class="${sizeCls} bg-white text-stone-300 font-mono font-bold flex items-center justify-center border-2 border-stone-300">•</span>`;
+            }).join('');
+        }
+
+        function handleSpeedWordTyping() {
+            renderSpeedWordMask();
+            if (swLocked || !currentSwItem) return;
+            const inputEl = document.getElementById('sw-input');
+            const guess = (inputEl.value || '').replace(/[^A-Za-z]/g, '').toUpperCase();
+            // Auto-submit instan jika ketikan sudah sama persis dengan kata target
+            if (guess === currentSwItem.word) {
+                submitSpeedWordAnswer();
+            }
         }
 
         function startSpeedWordRound(isNewSession = false) {
             if (isNewSession) {
                 swStreak = 0;
+                swMaxStreak = 0;
                 swScore = 0;
                 swTimeRemaining = swTimeLimit;
                 document.getElementById('sw-streak').textContent = '0';
                 document.getElementById('sw-score').textContent = '0';
+                const bestEl = document.getElementById('sw-best-score');
+                if (bestEl) bestEl.textContent = userState.swBestScore || 0;
             }
 
             if (swPool.length === 0) {
@@ -4437,17 +4540,18 @@
             }
 
             document.getElementById('sw-start-overlay').classList.add('hidden');
+            document.getElementById('sw-summary-overlay').classList.add('hidden');
             document.getElementById('sw-play-area').classList.remove('hidden');
             document.getElementById('sw-feedback').classList.add('hidden');
 
             document.getElementById('sw-cat-badge').textContent = `${currentSwItem.category} • ${currentSwItem.modCode}`;
             document.getElementById('sw-definition').textContent = currentSwItem.definition;
             document.getElementById('sw-first-letter').textContent = currentSwItem.word[0];
-            renderSpeedWordMask();
 
             const inputEl = document.getElementById('sw-input');
             inputEl.value = '';
             inputEl.disabled = false;
+            renderSpeedWordMask();
             inputEl.focus();
 
             if (isNewSession || swMode !== 'timed60' || !swTimerInterval) {
@@ -4508,8 +4612,16 @@
                 inputEl.disabled = true;
 
                 swStreak += 1;
+                if (swStreak > swMaxStreak) swMaxStreak = swStreak;
                 const roundPoints = swMode === 'timed60' ? 1 : (20 + Math.ceil(swTimeRemaining));
                 swScore += roundPoints;
+
+                if (swScore > (userState.swBestScore || 0)) {
+                    userState.swBestScore = swScore;
+                    saveState();
+                    const bestEl = document.getElementById('sw-best-score');
+                    if (bestEl) bestEl.textContent = userState.swBestScore;
+                }
 
                 document.getElementById('sw-streak').textContent = swStreak;
                 document.getElementById('sw-score').textContent = swScore;
@@ -4526,7 +4638,7 @@
                 setTimeout(() => {
                     if (swMode === 'timed60' && swTimeRemaining <= 0) return;
                     startSpeedWordRound(false);
-                }, 850);
+                }, 700);
             } else if (swMode === 'survival') {
                 // Survival Mode: selesai saat 1 tebakan salah
                 swLocked = true;
@@ -4535,18 +4647,15 @@
                 playSoundEffect('wrong');
                 speakText(currentSwItem.word, 0.9);
 
-                const finalScore = swScore;
+                const missedWord = currentSwItem.word;
                 swStreak = 0;
-                swScore = 0;
                 document.getElementById('sw-streak').textContent = '0';
-                document.getElementById('sw-score').textContent = '0';
 
-                fb.textContent = `Survival Selesai! Jawabannya "${currentSwItem.word}". Total Skor: ${finalScore} Poin.`;
-                fb.className = 'p-3 rounded-2xl text-center font-bold text-xs sm:text-sm bg-rose-100 text-rose-800 border border-rose-300 block';
-
-                setTimeout(() => {
-                    resetSpeedWordSession();
-                }, 2300);
+                showSpeedWordSummary(
+                    'Survival Berakhir',
+                    'Satu Tebakan Salah!',
+                    `Kata yang dicari adalah "${missedWord}".`
+                );
             } else {
                 playSoundEffect('wrong');
                 fb.textContent = `Belum tepat, terus coba sebelum waktu habis!`;
@@ -4568,33 +4677,21 @@
             const fb = document.getElementById('sw-feedback');
 
             if (swMode === 'timed60') {
-                const finalScore = swScore;
-                swStreak = 0;
-                swScore = 0;
-                document.getElementById('sw-streak').textContent = '0';
-                document.getElementById('sw-score').textContent = '0';
-
-                fb.textContent = `Waktu Ronde Habis! Kata terakhir: "${currentSwItem.word}". Total Skor: ${finalScore} Kata!`;
-                fb.className = 'p-3 rounded-2xl text-center font-bold text-xs sm:text-sm bg-amber-100 text-amber-950 border border-amber-300 block';
+                const lastWord = currentSwItem.word;
                 playSoundEffect('complete');
-
-                setTimeout(() => {
-                    resetSpeedWordSession();
-                }, 2400);
+                showSpeedWordSummary(
+                    'Waktu Ronde Habis!',
+                    'Hasil Timed Round',
+                    `Kata terakhir yang muncul: "${lastWord}".`
+                );
             } else if (swMode === 'survival') {
-                const finalScore = swScore;
-                swStreak = 0;
-                swScore = 0;
-                document.getElementById('sw-streak').textContent = '0';
-                document.getElementById('sw-score').textContent = '0';
-
-                fb.textContent = `Waktu Habis! Survival Selesai. Jawabannya "${currentSwItem.word}". Total Skor: ${finalScore} Poin.`;
-                fb.className = 'p-3 rounded-2xl text-center font-bold text-xs sm:text-sm bg-rose-100 text-rose-800 border border-rose-300 block';
+                const lastWord = currentSwItem.word;
                 playSoundEffect('wrong');
-
-                setTimeout(() => {
-                    resetSpeedWordSession();
-                }, 2400);
+                showSpeedWordSummary(
+                    'Waktu Habis!',
+                    'Survival Berakhir',
+                    `Kata yang dicari adalah "${lastWord}".`
+                );
             } else {
                 swStreak = 0;
                 document.getElementById('sw-streak').textContent = '0';
@@ -5997,6 +6094,11 @@
             return matches ? matches.length : 1;
         }
 
+        function speakStoryTranslate(rate) {
+            const story = stFilteredList[stCurrentIdx];
+            if (story) speakText(story.en, rate);
+        }
+
         function initStoryTranslate() {
             const passedEl = document.getElementById('st-passed');
             const streakEl = document.getElementById('st-streak');
@@ -6316,142 +6418,171 @@
                 evalResult = localFallbackStoryEvaluation(story, userTranslation);
             }
 
-            const finalScore = Math.max(0, Math.min(100, Math.round(evalResult.score)));
-            const isPassed = finalScore >= 80;
-
             stIsEvaluating = false;
             if (checkBtn) {
                 checkBtn.disabled = false;
                 checkBtn.innerHTML = `<i class="fa-solid fa-wand-magic-sparkles text-amber-300"></i> <span>Periksa Makna</span>`;
             }
 
-            renderStoryTranslateResult(story, finalScore, isPassed, evalResult.feedback, evalResult.missingPoints);
+            displayStoryEvaluationResult(story, evalResult);
         }
 
-        function renderStoryTranslateResult(story, score, isPassed, feedback, missingPoints) {
-            const box = document.getElementById('st-result-box');
-            const icon = document.getElementById('st-result-icon');
-            const statusEl = document.getElementById('st-result-status');
-            const headlineEl = document.getElementById('st-result-headline');
-            const pctEl = document.getElementById('st-score-pct');
-            const fbEl = document.getElementById('st-ai-feedback');
-            const missWrap = document.getElementById('st-missing-points-wrap');
-            const missEl = document.getElementById('st-missing-points');
+        function displayStoryEvaluationResult(story, res) {
+            const score = Math.min(100, Math.max(0, Math.round(res.score)));
+            const passed = score >= 80;
 
-            box.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'bg-amber-50', 'border-amber-300');
+            const resultBox = document.getElementById('st-result-box');
+            const resultIcon = document.getElementById('st-result-icon');
+            const resultStatus = document.getElementById('st-result-status');
+            const resultHeadline = document.getElementById('st-result-headline');
+            const scorePct = document.getElementById('st-score-pct');
+            const aiFeedback = document.getElementById('st-ai-feedback');
+            const missingWrap = document.getElementById('st-missing-points-wrap');
+            const missingText = document.getElementById('st-missing-points');
 
-            pctEl.textContent = `${score}%`;
-            fbEl.textContent = feedback || '';
+            if (resultBox) resultBox.classList.remove('hidden');
 
-            if (isPassed) {
-                box.classList.add('bg-emerald-50', 'border-emerald-300');
-                icon.className = 'w-10 h-10 rounded-full bg-resort-emerald text-white flex items-center justify-center text-lg shrink-0';
-                icon.innerHTML = `<i class="fa-solid fa-check"></i>`;
-                statusEl.className = 'text-[11px] font-extrabold uppercase tracking-wider text-resort-emerald block';
-                statusEl.textContent = 'Lulus • Makna Utuh (80%–100%)';
-                headlineEl.className = 'font-serif font-bold text-base sm:text-lg text-resort-charcoal';
-                headlineEl.textContent = 'Terjemahanmu Sangat Tepat & Alami!';
-                pctEl.className = 'font-serif font-extrabold text-xl sm:text-2xl text-resort-emerald';
-
+            if (passed) {
                 stStreak += 1;
-                if (!Array.isArray(userState.passedStories)) userState.passedStories = [];
+                if (!userState.passedStories) userState.passedStories = [];
                 if (!userState.passedStories.includes(story.id)) {
                     userState.passedStories.push(story.id);
                     saveState();
+                    filterStoryTranslateList(false, false);
                 }
 
+                const passedCount = userState.passedStories.length;
+                document.getElementById('st-passed').textContent = passedCount;
                 document.getElementById('st-streak').textContent = stStreak;
-                document.getElementById('st-passed').textContent = userState.passedStories.length;
-                filterStoryTranslateList(false, false);
 
+                if (resultBox) resultBox.className = 'rounded-2xl p-4 sm:p-5 border-2 border-emerald-300 bg-emerald-50/70 space-y-3';
+                if (resultIcon) {
+                    resultIcon.className = 'w-10 h-10 rounded-full bg-resort-emerald text-amber-300 flex items-center justify-center text-lg shrink-0';
+                    resultIcon.innerHTML = '<i class="fa-solid fa-circle-check"></i>';
+                }
+                if (resultStatus) {
+                    resultStatus.className = 'text-[11px] font-extrabold uppercase tracking-wider text-resort-emerald block';
+                    resultStatus.textContent = 'Lulus • Makna Tersampaikan';
+                }
+                if (resultHeadline) {
+                    resultHeadline.className = 'font-serif font-bold text-base sm:text-lg text-resort-charcoal';
+                    resultHeadline.textContent = score >= 92 ? 'Terjemahan Sangat Akurat!' : 'Bagus! Makna Utama Tepat!';
+                }
+                if (scorePct) {
+                    scorePct.className = 'font-serif font-extrabold text-xl sm:text-2xl text-resort-emerald';
+                    scorePct.textContent = `${score}%`;
+                }
                 playSoundEffect('correct');
-                if (stStreak > 0 && stStreak % 3 === 0) {
-                    triggerMilestoneIfEligible('story_3', true, true);
+
+                if (passedCount === 3) {
+                    triggerMilestoneIfEligible('story_3', true);
                 }
             } else {
-                box.classList.add('bg-amber-50', 'border-amber-300');
-                icon.className = 'w-10 h-10 rounded-full bg-amber-500 text-white flex items-center justify-center text-lg shrink-0';
-                icon.innerHTML = `<i class="fa-solid fa-rotate-right"></i>`;
-                statusEl.className = 'text-[11px] font-extrabold uppercase tracking-wider text-amber-800 block';
-                statusEl.textContent = 'Belum Mencapai 80% • Yuk Sempurnakan';
-                headlineEl.className = 'font-serif font-bold text-base sm:text-lg text-resort-charcoal';
-                headlineEl.textContent = 'Makna Cerita Masih Bisa Dilengkapi';
-                pctEl.className = 'font-serif font-extrabold text-xl sm:text-2xl text-amber-700';
-
                 stStreak = 0;
                 document.getElementById('st-streak').textContent = '0';
+
+                if (resultBox) resultBox.className = 'rounded-2xl p-4 sm:p-5 border-2 border-amber-300 bg-amber-50/70 space-y-3';
+                if (resultIcon) {
+                    resultIcon.className = 'w-10 h-10 rounded-full bg-amber-500 text-white flex items-center justify-center text-lg shrink-0';
+                    resultIcon.innerHTML = '<i class="fa-solid fa-circle-exclamation"></i>';
+                }
+                if (resultStatus) {
+                    resultStatus.className = 'text-[11px] font-extrabold uppercase tracking-wider text-amber-800 block';
+                    resultStatus.textContent = 'Belum Lulus • Minimal 80%';
+                }
+                if (resultHeadline) {
+                    resultHeadline.className = 'font-serif font-bold text-base sm:text-lg text-resort-charcoal';
+                    resultHeadline.textContent = 'Hampir Tepat! Lengkapi Beberapa Bagian';
+                }
+                if (scorePct) {
+                    scorePct.className = 'font-serif font-extrabold text-xl sm:text-2xl text-amber-700';
+                    scorePct.textContent = `${score}%`;
+                }
                 playSoundEffect('wrong');
             }
 
-            if (missingPoints && missingPoints.trim().length > 0) {
-                missWrap.classList.remove('hidden');
-                missEl.textContent = missingPoints;
-            } else {
-                missWrap.classList.add('hidden');
+            if (aiFeedback) aiFeedback.textContent = res.feedback || '';
+            if (res.missingPoints && !passed) {
+                if (missingWrap) missingWrap.classList.remove('hidden');
+                if (missingText) missingText.textContent = res.missingPoints;
+            } else if (missingWrap) {
+                missingWrap.classList.add('hidden');
             }
 
-            openStoryEvalModal(score, isPassed, feedback, missingPoints);
+            openStoryEvalModal(score, passed, res.feedback, res.missingPoints);
         }
 
-        let stLastModalPassed = false;
-        function openStoryEvalModal(score, isPassed, feedback, missingPoints) {
+        function openStoryEvalModal(score, passed, feedback, missingPoints) {
             const modal = document.getElementById('st-eval-modal');
             if (!modal) return;
 
-            stLastModalPassed = isPassed;
-            const icon = document.getElementById('st-modal-icon');
-            const badge = document.getElementById('st-modal-badge');
-            const title = document.getElementById('st-modal-title');
-            const grade = document.getElementById('st-modal-grade');
+            const iconEl = document.getElementById('st-modal-icon');
+            const badgeEl = document.getElementById('st-modal-badge');
+            const titleEl = document.getElementById('st-modal-title');
+            const gradeEl = document.getElementById('st-modal-grade');
             const scoreEl = document.getElementById('st-modal-score');
-            const bar = document.getElementById('st-modal-bar');
+            const barEl = document.getElementById('st-modal-bar');
             const fbEl = document.getElementById('st-modal-feedback');
             const missWrap = document.getElementById('st-modal-missing-wrap');
             const missEl = document.getElementById('st-modal-missing');
             const primaryBtn = document.getElementById('st-modal-primary-btn');
 
-            scoreEl.textContent = `${score}%`;
-            bar.style.width = `${score}%`;
-            fbEl.textContent = feedback || '';
+            if (scoreEl) scoreEl.textContent = `${score}%`;
+            if (fbEl) fbEl.textContent = feedback || '';
 
-            let gradeLabel = '';
-            if (score >= 95) gradeLabel = 'Sempurna • Makna 100% Utuh';
-            else if (score >= 85) gradeLabel = 'Sangat Baik • Alami & Akurat';
-            else if (score >= 80) gradeLabel = 'Baik • Lulus Standar Makna';
-            else if (score >= 60) gradeLabel = 'Cukup • Sebagian Makna Terlewat';
-            else gradeLabel = 'Perlu Latihan • Banyak Bagian Belum Tepat';
-
-            grade.textContent = gradeLabel;
-
-            if (isPassed) {
-                icon.className = 'w-16 h-16 mx-auto rounded-full bg-emerald-100 text-resort-emerald flex items-center justify-center text-3xl mb-3 shadow-xs';
-                icon.innerHTML = `<i class="fa-solid fa-trophy"></i>`;
-                badge.className = 'inline-block text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-emerald-100 text-resort-emerald border border-emerald-300';
-                badge.textContent = 'Lulus Penilaian AI';
-                title.textContent = 'Kualitas Terjemahan Sangat Baik!';
-                grade.className = 'font-serif font-bold text-base sm:text-lg text-resort-emerald';
-                scoreEl.className = 'font-serif font-extrabold text-2xl sm:text-3xl text-resort-emerald';
-                bar.className = 'h-full bg-resort-emerald rounded-full transition-all duration-500';
-                primaryBtn.textContent = 'Cerita Berikutnya →';
-                primaryBtn.className = 'btn-pill py-3 px-4 rounded-full bg-resort-emerald text-white hover:bg-emerald-800 font-bold text-xs sm:text-sm shadow-xs';
+            if (passed) {
+                if (iconEl) {
+                    iconEl.className = 'w-16 h-16 mx-auto rounded-full bg-emerald-100 text-resort-emerald border border-emerald-300 flex items-center justify-center text-3xl mb-3 shadow-xs';
+                    iconEl.innerHTML = '<i class="fa-solid fa-award"></i>';
+                }
+                if (badgeEl) {
+                    badgeEl.className = 'inline-block text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-emerald-100 text-resort-emerald border border-emerald-300';
+                    badgeEl.textContent = 'Lulus Tantangan Cerita';
+                }
+                if (titleEl) titleEl.textContent = score >= 92 ? 'Terjemahan Sangat Akurat!' : 'Makna Cerita Tersampaikan!';
+                if (gradeEl) {
+                    gradeEl.className = 'font-serif font-bold text-lg text-resort-emerald';
+                    gradeEl.textContent = score >= 92 ? 'Istimewa (Makna Utuh)' : 'Baik (Lulus Standar)';
+                }
+                if (scoreEl) scoreEl.className = 'font-serif font-extrabold text-2xl sm:text-3xl text-resort-emerald';
+                if (barEl) {
+                    barEl.className = 'h-full bg-resort-emerald rounded-full transition-all duration-500';
+                    barEl.style.width = `${score}%`;
+                }
+                if (missWrap) missWrap.classList.add('hidden');
+                if (primaryBtn) {
+                    primaryBtn.textContent = 'Cerita Berikutnya →';
+                    primaryBtn.dataset.action = 'next';
+                }
             } else {
-                icon.className = 'w-16 h-16 mx-auto rounded-full bg-amber-100 text-amber-600 flex items-center justify-center text-3xl mb-3 shadow-xs';
-                icon.innerHTML = `<i class="fa-solid fa-pen-ruler"></i>`;
-                badge.className = 'inline-block text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300';
-                badge.textContent = 'Skor Di Bawah 80%';
-                title.textContent = 'Terjemahan Perlu Disempurnakan';
-                grade.className = 'font-serif font-bold text-base sm:text-lg text-amber-800';
-                scoreEl.className = 'font-serif font-extrabold text-2xl sm:text-3xl text-amber-700';
-                bar.className = 'h-full bg-amber-500 rounded-full transition-all duration-500';
-                primaryBtn.textContent = 'Perbaiki Terjemahan';
-                primaryBtn.className = 'btn-pill py-3 px-4 rounded-full bg-amber-500 text-white hover:bg-amber-600 font-bold text-xs sm:text-sm shadow-xs';
-            }
-
-            if (missingPoints && missingPoints.trim().length > 0) {
-                missWrap.classList.remove('hidden');
-                missEl.textContent = missingPoints;
-            } else {
-                missWrap.classList.add('hidden');
+                if (iconEl) {
+                    iconEl.className = 'w-16 h-16 mx-auto rounded-full bg-amber-100 text-amber-600 border border-amber-300 flex items-center justify-center text-3xl mb-3 shadow-xs';
+                    iconEl.innerHTML = '<i class="fa-solid fa-pen-nib"></i>';
+                }
+                if (badgeEl) {
+                    badgeEl.className = 'inline-block text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300';
+                    badgeEl.textContent = 'Perlu Penyempurnaan';
+                }
+                if (titleEl) titleEl.textContent = 'Hampir Berhasil!';
+                if (gradeEl) {
+                    gradeEl.className = 'font-serif font-bold text-lg text-amber-700';
+                    gradeEl.textContent = 'Belum Mencapai 80%';
+                }
+                if (scoreEl) scoreEl.className = 'font-serif font-extrabold text-2xl sm:text-3xl text-amber-700';
+                if (barEl) {
+                    barEl.className = 'h-full bg-amber-500 rounded-full transition-all duration-500';
+                    barEl.style.width = `${score}%`;
+                }
+                if (missingPoints) {
+                    if (missWrap) missWrap.classList.remove('hidden');
+                    if (missEl) missEl.textContent = missingPoints;
+                } else if (missWrap) {
+                    missWrap.classList.add('hidden');
+                }
+                if (primaryBtn) {
+                    primaryBtn.textContent = 'Perbaiki Terjemahan';
+                    primaryBtn.dataset.action = 'retry';
+                }
             }
 
             modal.classList.remove('hidden');
@@ -6466,389 +6597,415 @@
         }
 
         function handleStoryModalPrimaryAction() {
+            const primaryBtn = document.getElementById('st-modal-primary-btn');
+            const action = primaryBtn?.dataset?.action || 'retry';
             closeStoryEvalModal();
-            if (stLastModalPassed) {
+            if (action === 'next') {
                 nextStoryTranslate();
             } else {
-                const inputEl = document.getElementById('st-user-input');
-                if (inputEl) inputEl.focus();
+                document.getElementById('st-user-input')?.focus();
             }
         }
 
         // ==========================================
-        // ROLEPLAY CHALLENGES
+        // ROLEPLAY LAPANGAN (15 SKENARIO INTERAKTIF)
         // ==========================================
-        function toggleRoleplayCard(uid) {
-            const body = document.getElementById(`body-${uid}`);
-            const icon = document.getElementById(`icon-${uid}`);
-            if (!body || !icon) return;
-
-            const isHidden = body.classList.contains('hidden');
-            if (isHidden) {
-                body.classList.remove('hidden');
-                icon.classList.add('rotate-180', 'bg-resort-emerald', 'text-white', 'border-resort-emerald');
-                icon.classList.remove('bg-white', 'text-resort-emerald', 'border-stone-300');
-            } else {
-                body.classList.add('hidden');
-                icon.classList.remove('rotate-180', 'bg-resort-emerald', 'text-white', 'border-resort-emerald');
-                icon.classList.add('bg-white', 'text-resort-emerald', 'border-stone-300');
-            }
-        }
-
-        function playFullRoleplay(rpIdx) {
-            const rp = roleplayChallenges[rpIdx];
-            if (!rp || !('speechSynthesis' in window)) return;
-            window.speechSynthesis.cancel();
-            showToast('Memutar dialog lengkap (Suara Pria & Wanita)...');
-
-            const voices = window.speechSynthesis.getVoices().filter(v => v.lang && v.lang.toLowerCase().startsWith('en'));
-            const maleHints = /(david|mark|daniel|alex|james|george|rishi|aaron|fred|tom|male|guy|ryan|christopher|eric|steffan)/i;
-            const femaleHints = /(zira|samantha|victoria|karen|moira|tessa|fiona|veena|aria|jenny|michelle|emma|female|woman|girl|susan|hazel|libby|sonia)/i;
-            const maleVoice = voices.find(v => maleHints.test(v.name) && !femaleHints.test(v.name)) || voices[0] || null;
-            const femaleVoice = voices.find(v => femaleHints.test(v.name) && !maleHints.test(v.name)) || voices[0] || null;
-
-            rp.dialogue.forEach((line, i) => {
-                const gender = line.speakerGender || ((line.role === 'Staff' || line.role === 'Speaker A') ? 'female' : 'male');
-                const utterance = new SpeechSynthesisUtterance(line.en);
-                utterance.lang = 'en-US';
-                utterance.rate = 0.92;
-                utterance.voice = gender === 'male' ? maleVoice : femaleVoice;
-                utterance.pitch = gender === 'male' ? 0.9 : 1.08;
-                window.speechSynthesis.speak(utterance);
-            });
-        }
+        let activeRoleplayQueue = [];
+        let isRoleplayPlayingAll = false;
 
         function renderRoleplay() {
             const container = document.getElementById('roleplay-container');
-            container.innerHTML = roleplayChallenges.map((rp, rpIdx) => `
-                <div class="resort-card rounded-3xl overflow-hidden flex flex-col">
-                    <button onclick="toggleRoleplayCard('tab-${rp.id}')" class="w-full text-left p-5 sm:p-6 flex items-center justify-between gap-3 hover:bg-stone-50 transition">
-                        <div class="min-w-0">
-                            <span class="text-xs font-bold uppercase tracking-wider text-resort-gold block">${rp.tag}</span>
-                            <h3 class="font-serif font-bold text-lg sm:text-xl text-resort-charcoal mt-1 leading-snug">${rp.title}</h3>
-                            <p class="text-xs sm:text-sm text-stone-600 mt-1">${rp.desc}</p>
-                        </div>
-                        <div id="icon-tab-${rp.id}" class="w-10 h-10 rounded-full bg-white border border-stone-300 text-resort-emerald flex items-center justify-center shrink-0 transition-transform duration-200">
-                            <i class="fa-solid fa-chevron-down text-xs"></i>
-                        </div>
-                    </button>
+            if (!container) return;
 
-                    <div id="body-tab-${rp.id}" class="hidden p-4 sm:p-6 pt-3 border-t border-stone-200 space-y-3 bg-resort-sand/30">
-                        <div class="flex justify-end">
-                            <button onclick="playFullRoleplay(${rpIdx})" class="btn-pill px-4 py-2 rounded-full bg-resort-emerald text-white text-xs font-bold flex items-center gap-1.5 hover:bg-emerald-800 shadow-2xs">
-                                <i class="fa-solid fa-circle-play"></i> Putar Semua Dialog
+            container.innerHTML = roleplayChallenges.map((rp, rpIdx) => `
+                <div class="resort-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between gap-3 cursor-pointer" onclick="toggleRoleplayCard('${rp.id}')">
+                            <div>
+                                <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-resort-gold bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-full">
+                                    ${rp.tag}
+                                </span>
+                                <h3 class="font-serif font-bold text-lg sm:text-xl text-resort-charcoal mt-2 leading-snug">
+                                    ${rpIdx + 1}. ${rp.title}
+                                </h3>
+                                <p class="text-xs sm:text-sm text-stone-600 mt-1 leading-relaxed">
+                                    ${rp.desc}
+                                </p>
+                            </div>
+                            <button id="rp-toggle-btn-${rp.id}" class="w-9 h-9 rounded-full bg-resort-sand border border-stone-300 text-resort-emerald flex items-center justify-center shrink-0 mt-1 transition">
+                                <i class="fa-solid fa-chevron-down text-xs"></i>
                             </button>
                         </div>
-                        ${rp.dialogue.map(line => {
-                            const isPrimary = line.role === 'Staff' || line.role === 'Speaker A';
-                            return `
-                                <div class="p-4 rounded-2xl ${isPrimary ? 'bg-emerald-50/90 border border-emerald-200' : 'bg-white border border-stone-200'} space-y-2">
-                                    <div class="flex items-center justify-between gap-2">
-                                        <span class="text-xs font-bold uppercase tracking-wider ${isPrimary ? 'text-resort-emerald' : 'text-amber-800'}">
-                                            ${line.role}
-                                        </span>
-                                        <div class="flex items-center gap-1.5">
-                                            <button onclick="speakText('${line.en.replace(/'/g, "\\'")}', 0.95)" class="btn-pill px-3 py-1.5 rounded-full bg-white border border-stone-300 text-resort-emerald hover:bg-resort-emerald hover:text-white text-xs font-bold transition">
-                                                <i class="fa-solid fa-volume-high mr-1"></i>Normal
-                                            </button>
-                                            <button onclick="speakText('${line.en.replace(/'/g, "\\'")}', 0.65)" class="btn-pill px-3 py-1.5 rounded-full bg-amber-100 border border-amber-300 text-amber-950 hover:bg-amber-200 text-xs font-bold transition">
-                                                🐢 Pelan
-                                            </button>
+
+                        <div id="rp-body-${rp.id}" class="hidden mt-4 pt-4 border-t border-stone-200 space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2 pb-1">
+                                <span class="text-[11px] font-bold text-stone-500 uppercase tracking-wider">
+                                    <i class="fa-solid fa-comments text-resort-emerald mr-1"></i> ${rp.dialogue.length} Baris Percakapan
+                                </span>
+                                <button onclick="playAllRoleplayDialogue('${rp.id}')" class="btn-pill px-3.5 py-1.5 rounded-full bg-resort-emerald text-white text-xs font-bold flex items-center gap-1.5 hover:bg-emerald-800 shadow-2xs">
+                                    <i class="fa-solid fa-play"></i> Putar Semua Dialog
+                                </button>
+                            </div>
+
+                            <div class="space-y-2.5">
+                                ${rp.dialogue.map((line, lIdx) => {
+                                    const isStaff = line.role === 'Staff';
+                                    const gender = line.speakerGender || (isStaff ? 'female' : 'male');
+                                    return `
+                                        <div class="p-3.5 rounded-2xl ${isStaff ? 'bg-emerald-50/80 border border-emerald-200/80' : 'bg-resort-sand border border-stone-200/90'} space-y-1.5">
+                                            <div class="flex items-center justify-between gap-2">
+                                                <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md ${isStaff ? 'bg-resort-emerald text-white' : 'bg-amber-200 text-amber-950'}">
+                                                    ${line.role} (${gender === 'female' ? 'Wanita' : 'Pria'})
+                                                </span>
+                                                <div class="flex items-center gap-1.5">
+                                                    <button onclick="speakText('${line.en.replace(/'/g, "\\'")}', 0.95, '${gender}')" class="btn-pill px-2.5 py-1 rounded-full bg-white border border-stone-300 text-resort-emerald hover:bg-resort-emerald hover:text-white text-[11px] font-bold transition">
+                                                        <i class="fa-solid fa-volume-high"></i> Normal
+                                                    </button>
+                                                    <button onclick="speakText('${line.en.replace(/'/g, "\\'")}', 0.65, '${gender}')" class="btn-pill px-2.5 py-1 rounded-full bg-amber-100 border border-amber-300 text-amber-950 hover:bg-amber-200 text-[11px] font-bold transition">
+                                                        🐢
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            <p class="font-sans font-bold text-sm sm:text-base text-resort-charcoal leading-snug">
+                                                "${line.en}"
+                                            </p>
+                                            <p class="text-xs text-stone-600 leading-relaxed">
+                                                ${line.id}
+                                            </p>
                                         </div>
-                                    </div>
-                                    <p class="font-sans font-bold text-base text-resort-charcoal leading-relaxed">"${line.en}"</p>
-                                    <p class="text-sm font-medium text-stone-700 leading-relaxed">${line.id}</p>
-                                </div>
-                            `;
-                        }).join('')}
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
                     </div>
                 </div>
             `).join('');
         }
 
-        // ==========================================
-        // ENGINE KUIS INTERAKTIF
-        // ==========================================
-        function startQuiz(idx) {
-            activeLesson = modulesData[idx];
-            if (activeLesson && typeof window.updateTrackedTab === 'function') {
-                window.updateTrackedTab(
-                    `Kuis: ${activeLesson.code}`,
-                    `${activeLesson.code}: ${activeLesson.shortTitle}`
-                );
+        function toggleRoleplayCard(rpId) {
+            const body = document.getElementById(`rp-body-${rpId}`);
+            const btn = document.getElementById(`rp-toggle-btn-${rpId}`);
+            if (!body) return;
+            const isHidden = body.classList.contains('hidden');
+            if (isHidden) {
+                body.classList.remove('hidden');
+                if (btn) btn.innerHTML = '<i class="fa-solid fa-chevron-up text-xs"></i>';
+            } else {
+                body.classList.add('hidden');
+                if (btn) btn.innerHTML = '<i class="fa-solid fa-chevron-down text-xs"></i>';
             }
+        }
+
+        function playAllRoleplayDialogue(rpId) {
+            const rp = roleplayChallenges.find(item => item.id === rpId);
+            if (!rp || !('speechSynthesis' in window)) return;
+
+            window.speechSynthesis.cancel();
+            isRoleplayPlayingAll = true;
+            let idx = 0;
+
+            function speakNextLine() {
+                if (!isRoleplayPlayingAll || idx >= rp.dialogue.length) {
+                    isRoleplayPlayingAll = false;
+                    return;
+                }
+                const line = rp.dialogue[idx];
+                const isStaff = line.role === 'Staff';
+                const gender = line.speakerGender || (isStaff ? 'female' : 'male');
+
+                const utterance = new SpeechSynthesisUtterance(line.en);
+                utterance.lang = 'en-US';
+                utterance.rate = 0.94;
+                utterance.pitch = gender === 'female' ? 1.06 : 0.92;
+
+                const voices = window.speechSynthesis.getVoices().filter(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+                const maleHints = /(david|mark|daniel|alex|james|george|rishi|aaron|fred|tom|male|guy|ryan)/i;
+                const femaleHints = /(zira|samantha|victoria|karen|moira|tessa|fiona|veena|aria|jenny|michelle|emma|female)/i;
+                if (voices.length > 0) {
+                    const matched = gender === 'female'
+                        ? voices.find(v => femaleHints.test(v.name) && !maleHints.test(v.name))
+                        : voices.find(v => maleHints.test(v.name) && !femaleHints.test(v.name));
+                    if (matched) utterance.voice = matched;
+                }
+
+                utterance.onend = () => {
+                    idx++;
+                    setTimeout(speakNextLine, 350);
+                };
+                utterance.onerror = () => {
+                    isRoleplayPlayingAll = false;
+                };
+                window.speechSynthesis.speak(utterance);
+            }
+
+            speakNextLine();
+        }
+
+        // ==========================================
+        // SISTEM KUIS INTERAKTIF MODUL
+        // ==========================================
+        function startQuiz(modIdx) {
+            const mod = modulesData[modIdx];
+            if (!mod || !mod.quizzes || mod.quizzes.length === 0) return;
+
+            activeLesson = mod;
             currentQuestionIdx = 0;
+            selectedOptionIdx = null;
+            selectedWords = [];
+            isAnswerChecked = false;
             correctCount = 0;
-            updateStatsUI();
+
+            if (typeof window.updateTrackedTab === 'function') {
+                window.updateTrackedTab(`Kuis: ${mod.code}`, `${mod.code}: ${mod.shortTitle}`);
+            }
 
             const modal = document.getElementById('quiz-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            renderQuestion();
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+            renderQuizQuestion();
         }
 
         function closeQuiz() {
             const modal = document.getElementById('quiz-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-            const detailVisible = !document.getElementById('tab-module-detail')?.classList.contains('hidden');
-            if (!detailVisible && typeof window.updateTrackedModule === 'function') {
-                window.updateTrackedModule('');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
             }
+            activeLesson = null;
         }
 
-        function renderQuestion() {
+        function renderQuizQuestion() {
+            if (!activeLesson) return;
             const q = activeLesson.quizzes[currentQuestionIdx];
-            isAnswerChecked = false;
-            selectedOptionIdx = null;
-            selectedWords = [];
+            const total = activeLesson.quizzes.length;
+            const pct = Math.round((currentQuestionIdx / total) * 100);
 
-            const progressPct = (currentQuestionIdx / activeLesson.quizzes.length) * 100;
-            document.getElementById('quiz-progress').style.width = `${progressPct}%`;
+            document.getElementById('quiz-progress').style.width = `${pct}%`;
+            document.getElementById('quiz-type-badge').textContent = `Soal ${currentQuestionIdx + 1} dari ${total} • ${q.type === 'mcq' ? 'Pilihan Ganda' : 'Susun Kalimat'}`;
             document.getElementById('quiz-question').textContent = q.question;
 
-            const footer = document.getElementById('quiz-footer');
-            footer.className = "border-t border-stone-200 p-3.5 sm:p-5 bg-white transition-colors duration-300 shrink-0";
-            document.getElementById('feedback-message').classList.add('hidden');
-
-            const actionBtn = document.getElementById('quiz-action-btn');
-            actionBtn.textContent = "Periksa Jawaban";
-            actionBtn.disabled = true;
-            actionBtn.className = "btn-pill w-full sm:w-auto sm:ml-auto px-8 py-4 sm:py-3.5 rounded-full font-bold text-xs sm:text-sm uppercase tracking-wider text-white bg-stone-300 cursor-not-allowed";
-
-            const optionsEl = document.getElementById('quiz-options');
-            const wordbankEl = document.getElementById('quiz-wordbank-area');
             const audioBox = document.getElementById('quiz-audio-box');
-            const typeBadge = document.getElementById('quiz-type-badge');
+            const optionsEl = document.getElementById('quiz-options');
+            const wbArea = document.getElementById('quiz-wordbank-area');
+            const footer = document.getElementById('quiz-footer');
+            const fbMsg = document.getElementById('feedback-message');
+            const actionBtn = document.getElementById('quiz-action-btn');
 
-            optionsEl.innerHTML = '';
-            optionsEl.classList.add('hidden');
-            wordbankEl.classList.add('hidden');
-            wordbankEl.classList.remove('flex');
-            audioBox.classList.add('hidden');
-            audioBox.classList.remove('grid');
+            selectedOptionIdx = null;
+            selectedWords = [];
+            isAnswerChecked = false;
 
-            if (q.type === 'mcq') {
-                typeBadge.textContent = `${activeLesson.code} • Pilihan Ganda (${currentQuestionIdx + 1}/${activeLesson.quizzes.length})`;
-                optionsEl.classList.remove('hidden');
+            if (footer) footer.className = 'border-t border-stone-200 p-3.5 sm:p-5 bg-white transition-colors duration-300 shrink-0';
+            if (fbMsg) fbMsg.classList.add('hidden');
+            if (actionBtn) {
+                actionBtn.disabled = true;
+                actionBtn.textContent = 'Periksa Jawaban';
+                actionBtn.className = 'btn-pill w-full sm:w-auto sm:ml-auto px-8 py-4 sm:py-3.5 rounded-full font-bold text-xs sm:text-sm uppercase tracking-wider text-white bg-stone-300 cursor-not-allowed transition-all';
+            }
 
-                // Bacakan hanya bagian bahasa Inggris dari pertanyaan (jika ada frasa Inggris dalam tanda kutip)
-                speakText(q.question, 0.95);
-
-                q.options.forEach((opt, idx) => {
-                    const btn = document.createElement('button');
-                    btn.className = "option-btn btn-pill w-full text-left p-4 rounded-2xl border-2 border-stone-200 bg-white hover:border-resort-emerald font-bold text-sm sm:text-base text-resort-charcoal flex items-center gap-3.5 transition";
-                    btn.innerHTML = `
-                        <span class="w-8 h-8 rounded-full border border-stone-300 flex items-center justify-center text-xs font-bold text-stone-600 shrink-0">${String.fromCharCode(65 + idx)}</span>
-                        <span class="leading-snug">${opt}</span>
-                    `;
-                    btn.onclick = () => selectOption(idx, btn);
-                    optionsEl.appendChild(btn);
-                });
-            } else if (q.type === 'wordbank') {
-                typeBadge.textContent = `${activeLesson.code} • Susun Kalimat (${currentQuestionIdx + 1}/${activeLesson.quizzes.length})`;
-                wordbankEl.classList.remove('hidden');
-                wordbankEl.classList.add('flex');
+            const speechCandidate = extractEnglishSpeechText(q.question);
+            if (speechCandidate && audioBox) {
                 audioBox.classList.remove('hidden');
                 audioBox.classList.add('grid');
-                speakText(q.answerText, 0.95);
-                renderWordBank(q);
+            } else if (audioBox) {
+                audioBox.classList.add('hidden');
+                audioBox.classList.remove('grid');
+            }
+
+            if (q.type === 'mcq') {
+                optionsEl.classList.remove('hidden');
+                wbArea.classList.add('hidden');
+                wbArea.classList.remove('flex');
+
+                optionsEl.innerHTML = q.options.map((opt, idx) => `
+                    <button onclick="selectMcqOption(${idx})" id="mcq-opt-${idx}" class="mcq-opt-btn w-full text-left p-4 rounded-2xl border-2 border-stone-200 bg-resort-sand/60 hover:border-resort-emerald font-sans font-bold text-sm sm:text-base text-resort-charcoal transition flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-full bg-white border border-stone-300 text-xs font-extrabold flex items-center justify-center shrink-0">${String.fromCharCode(65 + idx)}</span>
+                        <span>${opt}</span>
+                    </button>
+                `).join('');
+            } else {
+                optionsEl.classList.add('hidden');
+                wbArea.classList.remove('hidden');
+                wbArea.classList.add('flex');
+
+                const shuffled = shuffleArray(q.words.map((w, i) => ({ id: i, text: w, used: false })));
+                window._activeWordChoices = shuffled;
+                renderQuizWordBank();
             }
         }
 
-        function speakCurrentPrompt(rate = 0.95) {
+        function speakCurrentPrompt(rate) {
+            if (!activeLesson) return;
             const q = activeLesson.quizzes[currentQuestionIdx];
-            if (q.answerText) {
-                speakText(q.answerText, rate);
-            } else if (q.type === 'mcq' && q.options && typeof q.answer === 'number') {
-                speakText(q.options[q.answer], rate);
-            }
+            if (q) speakText(q.question, rate);
         }
 
-        function selectOption(idx, btnElement) {
+        function selectMcqOption(idx) {
             if (isAnswerChecked) return;
             selectedOptionIdx = idx;
 
-            const q = activeLesson?.quizzes?.[currentQuestionIdx];
-            if (q && q.options && q.options[idx]) {
-                // Bacakan opsi hanya jika berbahasa Inggris (speakText otomatis memfilter bahasa Indonesia)
-                speakText(q.options[idx], 0.95);
-            }
-
-            document.querySelectorAll('.option-btn').forEach(b => {
-                b.classList.remove('border-resort-emerald', 'bg-emerald-50/70');
-                b.classList.add('border-stone-200', 'bg-white');
+            document.querySelectorAll('.mcq-opt-btn').forEach((btn, i) => {
+                if (i === idx) {
+                    btn.className = 'mcq-opt-btn w-full text-left p-4 rounded-2xl border-2 border-resort-emerald bg-emerald-50 font-sans font-bold text-sm sm:text-base text-resort-emerald transition flex items-center gap-3 shadow-2xs';
+                } else {
+                    btn.className = 'mcq-opt-btn w-full text-left p-4 rounded-2xl border-2 border-stone-200 bg-resort-sand/60 hover:border-resort-emerald font-sans font-bold text-sm sm:text-base text-resort-charcoal transition flex items-center gap-3';
+                }
             });
 
-            btnElement.classList.remove('border-stone-200', 'bg-white');
-            btnElement.classList.add('border-resort-emerald', 'bg-emerald-50/70');
-
-            enableActionButton();
+            enableQuizActionBtn();
         }
 
-        function renderWordBank(q) {
-            const answerContainer = document.getElementById('wordbank-answer');
-            const choicesContainer = document.getElementById('wordbank-choices');
-            answerContainer.innerHTML = '';
-            choicesContainer.innerHTML = '';
+        function renderQuizWordBank() {
+            const ansEl = document.getElementById('wordbank-answer');
+            const choicesEl = document.getElementById('wordbank-choices');
+            const choices = window._activeWordChoices || [];
 
-            if (selectedWords.length === 0) {
-                answerContainer.innerHTML = `<span class="text-xs sm:text-sm text-stone-500 font-medium">Ketuk potongan kata di bawah sesuai urutan kalimat...</span>`;
+            ansEl.innerHTML = selectedWords.length === 0
+                ? `<span class="text-xs font-semibold text-stone-400">Ketuk kata-kata di bawah untuk menyusun kalimat...</span>`
+                : selectedWords.map((item, idx) => `
+                    <button onclick="removeQuizWord(${idx})" class="btn-pill px-3.5 py-2 rounded-xl bg-resort-emerald text-white font-sans font-bold text-sm shadow-2xs">
+                        ${item.text}
+                    </button>
+                `).join('');
+
+            choicesEl.innerHTML = choices.map((item, idx) => `
+                <button onclick="pickQuizWord(${idx})" ${item.used ? 'disabled' : ''} class="btn-pill px-4 py-2.5 rounded-xl font-sans font-bold text-sm border-2 transition ${item.used ? 'bg-stone-200 text-stone-400 border-stone-200 opacity-40 cursor-not-allowed' : 'bg-white border-stone-300 text-resort-charcoal hover:border-resort-emerald'}">
+                    ${item.text}
+                </button>
+            `).join('');
+
+            if (selectedWords.length > 0) {
+                enableQuizActionBtn();
+            } else {
+                const actionBtn = document.getElementById('quiz-action-btn');
+                if (actionBtn && !isAnswerChecked) {
+                    actionBtn.disabled = true;
+                    actionBtn.className = 'btn-pill w-full sm:w-auto sm:ml-auto px-8 py-4 sm:py-3.5 rounded-full font-bold text-xs sm:text-sm uppercase tracking-wider text-white bg-stone-300 cursor-not-allowed transition-all';
+                }
             }
-
-            selectedWords.forEach((wordObj, idx) => {
-                const chip = document.createElement('button');
-                chip.className = "btn-pill bg-resort-emerald text-white font-bold text-sm px-4 py-2.5 rounded-full shadow-2xs";
-                chip.textContent = wordObj.text;
-                chip.onclick = () => {
-                    if (isAnswerChecked) return;
-                    selectedWords.splice(idx, 1);
-                    renderWordBank(q);
-                    if (selectedWords.length === 0) disableActionButton();
-                };
-                answerContainer.appendChild(chip);
-            });
-
-            if (!q._shuffled) {
-                q._shuffled = q.words.map((w, i) => ({ id: i, text: w })).sort(() => Math.random() - 0.5);
-            }
-
-            q._shuffled.forEach(wordObj => {
-                const isUsed = selectedWords.some(sw => sw.id === wordObj.id);
-                const chip = document.createElement('button');
-                chip.className = `btn-pill font-bold text-sm px-4 py-2.5 rounded-full border transition ${isUsed ? 'bg-stone-200 text-stone-400 border-stone-200 cursor-default' : 'bg-white border-stone-300 text-resort-charcoal hover:border-resort-emerald'}`;
-                chip.textContent = wordObj.text;
-                chip.disabled = isUsed;
-                chip.onclick = () => {
-                    if (isAnswerChecked || isUsed) return;
-                    selectedWords.push(wordObj);
-                    renderWordBank(q);
-                    enableActionButton();
-                };
-                choicesContainer.appendChild(chip);
-            });
         }
 
-        function enableActionButton() {
-            const btn = document.getElementById('quiz-action-btn');
-            btn.disabled = false;
-            btn.className = "btn-pill w-full sm:w-auto sm:ml-auto px-8 py-4 sm:py-3.5 rounded-full font-bold text-xs sm:text-sm uppercase tracking-wider text-white bg-resort-emerald hover:bg-emerald-800 cursor-pointer shadow-sm";
+        function pickQuizWord(choiceIdx) {
+            if (isAnswerChecked) return;
+            const item = window._activeWordChoices[choiceIdx];
+            if (!item || item.used) return;
+            item.used = true;
+            selectedWords.push(item);
+            renderQuizWordBank();
         }
 
-        function disableActionButton() {
-            const btn = document.getElementById('quiz-action-btn');
-            btn.disabled = true;
-            btn.className = "btn-pill w-full sm:w-auto sm:ml-auto px-8 py-4 sm:py-3.5 rounded-full font-bold text-xs sm:text-sm uppercase tracking-wider text-white bg-stone-300 cursor-not-allowed";
+        function removeQuizWord(ansIdx) {
+            if (isAnswerChecked) return;
+            const item = selectedWords[ansIdx];
+            if (!item) return;
+            item.used = false;
+            selectedWords.splice(ansIdx, 1);
+            renderQuizWordBank();
+        }
+
+        function enableQuizActionBtn() {
+            const actionBtn = document.getElementById('quiz-action-btn');
+            if (!actionBtn) return;
+            actionBtn.disabled = false;
+            actionBtn.className = 'btn-pill w-full sm:w-auto sm:ml-auto px-8 py-4 sm:py-3.5 rounded-full font-bold text-xs sm:text-sm uppercase tracking-wider text-white bg-resort-emerald hover:bg-emerald-800 shadow-sm transition-all';
         }
 
         function handleQuizAction() {
-            if (!isAnswerChecked) {
-                checkAnswer();
-            } else {
-                nextQuestion();
-            }
-        }
-
-        function checkAnswer() {
-            isAnswerChecked = true;
+            if (!activeLesson) return;
             const q = activeLesson.quizzes[currentQuestionIdx];
-            let isCorrect = false;
-            let correctTextDisplay = "";
 
-            if (q.type === 'mcq') {
-                isCorrect = (selectedOptionIdx === q.answer);
-                correctTextDisplay = q.options[q.answer];
-            } else if (q.type === 'wordbank') {
-                const userSentence = selectedWords.map(w => w.text).join(' ');
-                isCorrect = (userSentence === q.answerText);
-                correctTextDisplay = q.answerText;
-            }
+            if (!isAnswerChecked) {
+                isAnswerChecked = true;
+                let isCorrect = false;
+                let correctDisplay = '';
 
-            const footer = document.getElementById('quiz-footer');
-            const fbMsg = document.getElementById('feedback-message');
-            const fbIcon = document.getElementById('feedback-icon');
-            const fbTitle = document.getElementById('feedback-title');
-            const fbSub = document.getElementById('feedback-sub');
-            const actionBtn = document.getElementById('quiz-action-btn');
-
-            fbMsg.classList.remove('hidden');
-            actionBtn.textContent = "Lanjutkan";
-
-            if (isCorrect) {
-                correctCount++;
-                playSoundEffect('correct');
-                // Jika jawaban benar berbahasa Indonesia, bacakan versi bahasa Inggris dari soal/frasanya
-                speakText(correctTextDisplay, 0.95);
-                if (!window.speechSynthesis.speaking) {
-                    speakText(q.question, 0.95);
+                if (q.type === 'mcq') {
+                    isCorrect = selectedOptionIdx === q.answer;
+                    correctDisplay = q.options[q.answer];
+                } else {
+                    const formed = selectedWords.map(w => w.text).join(' ').trim();
+                    isCorrect = formed.toLowerCase() === q.answerText.toLowerCase();
+                    correctDisplay = q.answerText;
                 }
-                footer.className = "border-t border-emerald-200 p-3.5 sm:p-5 bg-emerald-50 transition-colors duration-300 shrink-0";
-                fbIcon.className = "w-10 h-10 rounded-full bg-resort-emerald text-white flex items-center justify-center text-lg shrink-0";
-                fbIcon.innerHTML = `<i class="fa-solid fa-check"></i>`;
-                fbTitle.className = "font-bold text-sm sm:text-base text-resort-emerald";
-                fbTitle.textContent = "Tepat Sekali!";
-                fbSub.className = "text-xs sm:text-sm font-medium text-emerald-900";
-                fbSub.textContent = "Struktur kalimat dan kosakata sudah benar.";
-                actionBtn.className = "btn-pill w-full sm:w-auto sm:ml-auto px-8 py-4 sm:py-3.5 rounded-full font-bold text-xs sm:text-sm uppercase tracking-wider text-white bg-resort-emerald hover:bg-emerald-800 cursor-pointer";
+
+                const footer = document.getElementById('quiz-footer');
+                const fbMsg = document.getElementById('feedback-message');
+                const fbIcon = document.getElementById('feedback-icon');
+                const fbTitle = document.getElementById('feedback-title');
+                const fbSub = document.getElementById('feedback-sub');
+                const actionBtn = document.getElementById('quiz-action-btn');
+
+                fbMsg.classList.remove('hidden');
+                fbMsg.classList.add('flex');
+
+                if (isCorrect) {
+                    correctCount++;
+                    playSoundEffect('correct');
+                    speakText(correctDisplay, 0.95);
+                    footer.className = 'border-t border-emerald-300 p-3.5 sm:p-5 bg-emerald-50 transition-colors duration-300 shrink-0';
+                    fbIcon.className = 'w-10 h-10 rounded-full bg-resort-emerald text-white flex items-center justify-center text-lg shrink-0';
+                    fbIcon.innerHTML = '<i class="fa-solid fa-check"></i>';
+                    fbTitle.className = 'font-bold text-sm sm:text-base text-resort-emerald';
+                    fbTitle.textContent = 'Jawaban Tepat!';
+                    fbSub.className = 'text-xs sm:text-sm font-medium text-emerald-900 leading-snug';
+                    fbSub.textContent = correctDisplay;
+                } else {
+                    playSoundEffect('wrong');
+                    footer.className = 'border-t border-rose-300 p-3.5 sm:p-5 bg-rose-50 transition-colors duration-300 shrink-0';
+                    fbIcon.className = 'w-10 h-10 rounded-full bg-rose-600 text-white flex items-center justify-center text-lg shrink-0';
+                    fbIcon.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+                    fbTitle.className = 'font-bold text-sm sm:text-base text-rose-800';
+                    fbTitle.textContent = 'Jawaban yang Benar:';
+                    fbSub.className = 'text-xs sm:text-sm font-bold text-rose-900 leading-snug';
+                    fbSub.textContent = correctDisplay;
+                }
+
+                actionBtn.textContent = currentQuestionIdx < activeLesson.quizzes.length - 1 ? 'Lanjut Soal Berikutnya' : 'Lihat Hasil Modul';
             } else {
-                playSoundEffect('wrong');
-                // Tetap bacakan versi bahasa Inggrisnya saat salah agar pengguna mendengar pelafalan yang benar
-                speakText(correctTextDisplay, 0.95);
-                if (!window.speechSynthesis.speaking) {
-                    speakText(q.question, 0.95);
+                if (currentQuestionIdx < activeLesson.quizzes.length - 1) {
+                    currentQuestionIdx++;
+                    renderQuizQuestion();
+                } else {
+                    completeLessonQuiz();
                 }
-
-                footer.className = "border-t border-rose-200 p-3.5 sm:p-5 bg-rose-50 transition-colors duration-300 shrink-0";
-                fbIcon.className = "w-10 h-10 rounded-full bg-rose-600 text-white flex items-center justify-center text-lg shrink-0";
-                fbIcon.innerHTML = `<i class="fa-solid fa-xmark"></i>`;
-                fbTitle.className = "font-bold text-sm sm:text-base text-rose-800";
-                fbTitle.textContent = "Kurang Tepat";
-                fbSub.className = "text-xs sm:text-sm font-semibold text-rose-900";
-                fbSub.textContent = `Jawaban benar: "${correctTextDisplay}"`;
-                actionBtn.className = "btn-pill w-full sm:w-auto sm:ml-auto px-8 py-4 sm:py-3.5 rounded-full font-bold text-xs sm:text-sm uppercase tracking-wider text-white bg-rose-600 hover:bg-rose-700 cursor-pointer";
-
-                document.getElementById('quiz-body').classList.add('animate-shake');
-                setTimeout(() => document.getElementById('quiz-body').classList.remove('animate-shake'), 400);
             }
         }
 
-        function nextQuestion() {
-            currentQuestionIdx++;
-            if (currentQuestionIdx < activeLesson.quizzes.length) {
-                renderQuestion();
-            } else {
-                showLessonComplete();
-            }
-        }
-
-        function showLessonComplete() {
-            closeQuiz();
-            playSoundEffect('complete');
+        function completeLessonQuiz() {
+            const total = activeLesson.quizzes.length;
+            const accuracy = Math.round((correctCount / total) * 100);
 
             if (!userState.completedModules.includes(activeLesson.id)) {
                 userState.completedModules.push(activeLesson.id);
-            }
-            saveState();
-
-            const totalDone = userState.completedModules.length;
-            if ([1, 3, 5, 9, 15, 25].includes(totalDone)) {
-                triggerMilestoneIfEligible(`mod_${totalDone}`, false);
+                saveState();
             }
 
-            const accuracy = Math.round((correctCount / activeLesson.quizzes.length) * 100);
-            document.getElementById('complete-subtitle').textContent = `Kamu telah menyelesaikan ${activeLesson.code}: ${activeLesson.title}.`;
+            const doneCount = userState.completedModules.length;
+            [1, 3, 5, 9, 15, 25].forEach(threshold => {
+                if (doneCount === threshold) {
+                    triggerMilestoneIfEligible(`mod_${threshold}`, false);
+                }
+            });
+
+            document.getElementById('quiz-modal').classList.add('hidden');
+            document.getElementById('quiz-modal').classList.remove('flex');
+
+            document.getElementById('complete-subtitle').textContent = `Luar biasa! Kamu telah menuntaskan ${activeLesson.code}: ${activeLesson.title}.`;
             document.getElementById('complete-accuracy').textContent = `${accuracy}%`;
 
-            const modal = document.getElementById('complete-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
+            const compModal = document.getElementById('complete-modal');
+            compModal.classList.remove('hidden');
+            compModal.classList.add('flex');
+            playSoundEffect('complete');
         }
 
         function finishLesson() {
-            const modal = document.getElementById('complete-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-            openTrackPage(activeMainPage);
+            const compModal = document.getElementById('complete-modal');
+            compModal.classList.add('hidden');
+            compModal.classList.remove('flex');
+            renderLearningPath();
 
             if (pendingMilestone) {
                 const toShow = pendingMilestone;
@@ -6858,15 +7015,19 @@
         }
 
         // ==========================================
-        // WINDOW ONLOAD
+        // BOOTSTRAP APLIKASI SAAT HALAMAN DIMUAT
         // ==========================================
-        window.onload = function () {
+        window.addEventListener('DOMContentLoaded', () => {
             loadState();
             populateModuleDropdowns();
             openTrackPage('hosp');
             filterVocab();
-            openWelcomeTrackModal();
-        };
+
+            if (!localStorage.getItem('kaura_welcome_seen')) {
+                localStorage.setItem('kaura_welcome_seen', '1');
+                openWelcomeTrackModal();
+            }
+        });
     </script>
 </body>
 </html>
