@@ -1930,6 +1930,12 @@
                 }
             }, 10000);
 
+            document.addEventListener('visibilitychange', () => {
+                if (document.hidden) {
+                    syncSessionToCloud();
+                }
+            });
+
             window.addEventListener('beforeunload', () => {
                 syncSessionToCloud();
             });
@@ -1947,7 +1953,7 @@
             lvl1: { badge: "Tahap 1", title: "English Kickstart: Fondasi Bicara", subtitle: "Modul 01 s/d 11 • Membangun kepercayaan diri menyapa, mengenalkan diri, mendeskripsikan benda & bertanya dasar." },
             lvl2: { badge: "Tahap 2", title: "Everyday Talk: Obrolan Praktis Harian", subtitle: "Modul 12 s/d 21 • Siap ngobrol lancar soal waktu, kuliner, belanja, petunjuk arah, kesehatan & etika budaya." },
             lvl3: { badge: "Tahap 3", title: "Stories, Plans & Comparisons", subtitle: "Modul 22 s/d 29 • Menyusun rencana masa depan, bercerita kejadian lampau, membandingkan & memberi saran." },
-            lvl4: { badge: "Tahap 4", title: "Pro Fluency & Survival Boosters", subtitle: "Modul 30 s/d 33 • Kosakata wajib lapangan, trik menyelamatkan obrolan darurat & bicara natural ala penutur asli." }
+            lvl4: { badge: "Tahap 4", title: "Pro Fluency & Survival Boosters", subtitle: "Modul 30 s/d 36 • Kosakata inti, angka & mata uang, etika telepon/pesan, menyampaikan pendapat & bicara natural." }
         };
 
         const modulesData = [
@@ -2712,7 +2718,9 @@
                 wordBank: [
                     { en: "A (konsonan)", id: "Sebuah (bunyi konsonan: a towel, a car, a university)" },
                     { en: "An (vokal)", id: "Sebuah (bunyi vokal a,i,u,e,o: an apple, an umbrella, an hour)" },
-                    { en: "The (spesifik)", id: "Itu / tersebut (benda sudah jelas: the lobby, the sun)" }
+                    { en: "The (spesifik)", id: "Itu / tersebut (benda sudah jelas: the lobby, the sun)" },
+                    { en: "An organic farm", id: "Sebuah kebun organik (bunyi vokal)" },
+                    { en: "The ocean view", id: "Pemandangan laut (sudah jelas yang dimaksud)" }
                 ],
                 sentenceBuilder: [
                     {
@@ -2731,21 +2739,30 @@
                 ],
                 keyPhrases: [
                     { situation: "Umum ke Spesifik", en: "I see a taxi outside. The taxi is blue.", id: "Saya lihat sebuah taksi di luar. Taksi itu berwarna biru." },
-                    { situation: "Bunyi Vokal", en: "Please take an umbrella, it is raining.", id: "Silakan ambil payung, sedang hujan." }
+                    { situation: "Bunyi Vokal", en: "Please take an umbrella, it is raining in Manggis.", id: "Silakan ambil payung, sedang hujan di Manggis." },
+                    { situation: "Tempat Spesifik di Retreat", en: "Breakfast is served at the restaurant overlooking the valley.", id: "Sarapan disajikan di restoran yang menghadap lembah." },
+                    { situation: "Menawarkan Buah Lokal", en: "Would you like an orange or a banana from our village garden?", id: "Apakah Anda mau jeruk atau pisang dari kebun desa kami?" }
                 ],
                 quickResponses: [
                     {
-                        guest: "Pertanyaan: \"How far is the airport from here?\"",
-                        staff: "It is about an hour by car.",
-                        id: "Sekitar satu jam perjalanan dengan mobil.",
+                        guest: "Pertanyaan: \"How far is the airport from Manggis?\"",
+                        staff: "It is about an hour and a half by car.",
+                        id: "Sekitar satu setengah jam perjalanan dengan mobil.",
                         formula: [{ text: "It is about an hour", fixed: true }, { text: "[by car / on foot]", fixed: false }],
-                        tip: "Kata 'hour' dibaca 'auer' (bunyi vokal), jadi pakai 'an hour'."
+                        tip: "Gunakan 'an hour' karena diawali bunyi vokal."
+                    },
+                    {
+                        guest: "Pertanyaan: \"Where can we see the sunrise?\"",
+                        staff: "You can walk to the east terrace to see the sun rise over the sea.",
+                        id: "Anda bisa berjalan ke teras timur untuk melihat matahari terbit di atas laut.",
+                        formula: [{ text: "You can go to the", fixed: true }, { text: "[Lokasi Spesifik]", fixed: false }],
+                        tip: "Gunakan 'the' untuk benda alam yang hanya ada satu seperti 'the sun' dan 'the sea'."
                     }
                 ],
                 quizzes: [
                     { type: "mcq", question: "The airport is about _____ hour from here.", options: ["a", "an", "the"], answer: 1 },
-                    { type: "mcq", question: "My uncle is _____ university professor.", options: ["a", "an", "the"], answer: 0 },
-                    { type: "mcq", question: "Look at _____ sun! It is so bright today.", options: ["the", "a", "an"], answer: 0 },
+                    { type: "mcq", question: "We visited _____ organic farm in Manggis yesterday.", options: ["a", "an", "the"], answer: 1 },
+                    { type: "mcq", audio: true, audioText: "Look at the sun! It is so bright over the ocean today.", question: "Dengarkan audio: Kata sandang apa yang dipakai sebelum kata 'sun' dan 'ocean'?", options: ["the", "a", "an"], answer: 0 },
                     { type: "wordbank", question: "Susun kalimat dengan kata sandang 'an':", words: ["Please", "take", "an", "umbrella,", "it", "is", "raining."], answerText: "Please take an umbrella, it is raining." }
                 ]
             },
@@ -2755,12 +2772,13 @@
                 icon: "fa-palette",
                 goal: "Mendeskripsikan sifat benda/orang dengan urutan kata yang benar (Kata Sifat selalu di depan Kata Benda).",
                 wordBank: [
-                    { en: "Big / Large", id: "Besar / Luas" },
+                    { en: "Big / Large / Spacious", id: "Besar / Luas" },
                     { en: "Small / Tiny", id: "Kecil / Mungil" },
                     { en: "Clean / Dirty", id: "Bersih / Kotor" },
-                    { en: "Hot / Cold", id: "Panas / Dingin" },
+                    { en: "Hot / Cold / Warm", id: "Panas / Dingin / Hangat" },
                     { en: "Expensive / Cheap", id: "Mahal / Murah" },
-                    { en: "Friendly / Polite", id: "Ramah / Sopan" }
+                    { en: "Friendly / Polite", id: "Ramah / Sopan" },
+                    { en: "Peaceful / Quiet", id: "Damai / Tenang" }
                 ],
                 sentenceBuilder: [
                     {
@@ -2779,9 +2797,10 @@
                     }
                 ],
                 keyPhrases: [
-                    { situation: "Sifat + Benda (1)", en: "A clean room.", id: "Kamar yang bersih." },
-                    { situation: "Sifat + Benda (2)", en: "A friendly staff.", id: "Staf yang ramah." },
-                    { situation: "Ukuran + Warna + Benda", en: "A small black bag.", id: "Sebuah tas hitam kecil." }
+                    { situation: "Sifat + Benda (1)", en: "A clean and peaceful pavilion.", id: "Paviliun yang bersih dan tenang." },
+                    { situation: "Sifat + Benda (2)", en: "Friendly local villagers.", id: "Warga desa setempat yang ramah." },
+                    { situation: "Ukuran + Warna + Benda", en: "A small black leather bag.", id: "Sebuah tas kulit hitam kecil." },
+                    { situation: "Menggambarkan Kuliner", en: "Fresh tropical fruit and warm ginger tea.", id: "Buah tropis segar dan teh jahe hangat." }
                 ],
                 quickResponses: [
                     {
@@ -2790,12 +2809,19 @@
                         id: "Tas hitam kecil dengan gantungan merah.",
                         formula: [{ text: "It is a", fixed: true }, { text: "[Ukuran + Warna + Benda]", fixed: false }],
                         tip: "Sebutkan ukuran dulu, baru warna, lalu nama bendanya."
+                    },
+                    {
+                        guest: "Tamu memuji suasana: \"This village is so quiet!\"",
+                        staff: "Yes, Manggis is a very peaceful and green village.",
+                        id: "Ya, Manggis adalah desa yang sangat damai dan hijau.",
+                        formula: [{ text: "It is a very", fixed: true }, { text: "[Kata Sifat 1 + and + Kata Sifat 2]", fixed: false }, { text: "place.", fixed: true }],
+                        tip: "Gabungkan dua kata sifat positif dengan 'and'."
                     }
                 ],
                 quizzes: [
                     { type: "mcq", question: "Terjemahan yang benar untuk \"handuk putih yang bersih\" adalah...", options: ["Towel white clean", "Clean white towel", "White towel clean"], answer: 1 },
                     { type: "mcq", question: "Lawan kata (Opposite) dari \"Expensive\" adalah...", options: ["Cheap", "Clean", "Small"], answer: 0 },
-                    { type: "mcq", question: "Terjemahan yang benar untuk \"sebuah mobil hitam besar\" adalah...", options: ["A big black car", "A black car big", "A car big black"], answer: 0 },
+                    { type: "mcq", question: "Manakah kalimat yang susunannya BENAR?", options: ["We serve fresh organic vegetables.", "We serve vegetables organic fresh.", "We serve organic vegetables fresh."], answer: 0 },
                     { type: "wordbank", question: "Susun frasa deskripsi benda berikut:", words: ["It", "is", "a", "small", "black", "bag."], answerText: "It is a small black bag." }
                 ]
             },
@@ -2810,7 +2836,8 @@
                     { en: "When / What time", id: "Kapan / Jam berapa" },
                     { en: "Where", id: "Di mana / Ke mana (tempat)" },
                     { en: "Why", id: "Mengapa (dijawab dengan Because...)" },
-                    { en: "How much / How many", id: "Berapa harga / Berapa jumlah" }
+                    { en: "How much / How many", id: "Berapa harga / Berapa jumlah" },
+                    { en: "How long / How far", id: "Berapa lama / Berapa jauh" }
                 ],
                 sentenceBuilder: [
                     {
@@ -2828,22 +2855,29 @@
                 keyPhrases: [
                     { situation: "Menanyakan lokasi", en: "Where did you last see your phone?", id: "Di mana terakhir kali Anda melihat ponsel Anda?" },
                     { situation: "Menanyakan waktu", en: "When are you checking out?", id: "Kapan Anda akan check-out?" },
-                    { situation: "Menanyakan harga", en: "How much is this?", id: "Berapa harganya ini?" },
-                    { situation: "Menanyakan cara/arah", en: "How do I get there?", id: "Bagaimana cara ke sana?" }
+                    { situation: "Menanyakan harga di pasar", en: "How much is a kilo of mangosteen?", id: "Berapa harga satu kilo buah manggis?" },
+                    { situation: "Menanyakan durasi perjalanan", en: "How long does it take to walk to the village temple?", id: "Berapa lama waktu berjalan kaki ke pura desa?" }
                 ],
                 quickResponses: [
                     {
-                        guest: "Pertanyaan: \"Why is the road closed?\"",
-                        staff: "Because there is a traditional ceremony right now.",
-                        id: "Karena sedang ada upacara adat sekarang.",
+                        guest: "Pertanyaan: \"Why is the village road closed this morning?\"",
+                        staff: "Because there is a traditional Balinese ceremony right now.",
+                        id: "Karena sedang ada upacara adat Bali sekarang.",
                         formula: [{ text: "Because", fixed: true }, { text: "[Alasan / Penyebab]", fixed: false }],
                         tip: "Pertanyaan 'Why' selalu dijawab dengan kata 'Because...'."
+                    },
+                    {
+                        guest: "Pertanyaan: \"How far is Virgin Beach from here?\"",
+                        staff: "It is only 15 minutes away by scooter or car.",
+                        id: "Hanya sekitar 15 menit dari sini naik motor atau mobil.",
+                        formula: [{ text: "It is about", fixed: true }, { text: "[Durasi / Jarak]", fixed: false }, { text: "from here.", fixed: true }],
+                        tip: "Jawab pertanyaan 'How far' dengan estimasi waktu tempuh yang mudah dibayangkan tamu."
                     }
                 ],
                 quizzes: [
                     { type: "mcq", question: "_____ is the swimming pool? — It is next to the restaurant.", options: ["When", "Where", "Who"], answer: 1 },
-                    { type: "mcq", question: "_____ is your manager? — Mr. John is our manager.", options: ["Who", "What", "Where"], answer: 0 },
-                    { type: "mcq", question: "_____ does this cup of coffee cost? — It is $5.", options: ["How much", "How many", "How long"], answer: 0 },
+                    { type: "mcq", question: "_____ does it take to reach Padang Bai harbor? — About 20 minutes.", options: ["How long", "How many", "Who"], answer: 0 },
+                    { type: "mcq", audio: true, audioText: "How much is a bottle of coconut water at the local market?", question: "Dengarkan audio: Apa yang sedang ditanyakan pembicara?", options: ["Harga air kelapa", "Lokasi pasar lokal", "Jam buka pasar"], answer: 0 },
                     { type: "wordbank", question: "Susun pertanyaan menanyakan waktu check-out:", words: ["When", "are", "you", "checking", "out?"], answerText: "When are you checking out?" }
                 ]
             },
@@ -2853,10 +2887,11 @@
                 icon: "fa-hand-holding-heart",
                 goal: "Menyatakan kemampuan, meminta izin/bantuan secara sopan, serta memberikan instruksi atau larangan singkat.",
                 wordBank: [
-                    { en: "Can", id: "Bisa / dapat / boleh (+ kata kerja dasar V1)" },
-                    { en: "Cannot", id: "Tidak bisa / tidak boleh" },
+                    { en: "Can / May", id: "Bisa / boleh (+ kata kerja dasar V1)" },
+                    { en: "Cannot / May not", id: "Tidak bisa / tidak boleh" },
                     { en: "Please", id: "Tolong / silakan (memperhalus perintah)" },
-                    { en: "Please do not", id: "Mohon jangan (larangan sopan)" }
+                    { en: "Please do not", id: "Mohon jangan (larangan sopan)" },
+                    { en: "Take off your shoes", id: "Lepas alas kaki Anda" }
                 ],
                 sentenceBuilder: [
                     {
@@ -2872,9 +2907,9 @@
                 ],
                 keyPhrases: [
                     { situation: "Menawarkan bantuan", en: "Can I help you with your luggage?", id: "Bisa saya bantu dengan koper Anda?" },
-                    { situation: "Instruksi sopan (1)", en: "Please have a seat.", id: "Silakan duduk." },
-                    { situation: "Instruksi sopan (2)", en: "Fill out this form.", id: "Isi formulir ini." },
-                    { situation: "Larangan sopan", en: "Please do not park in this area.", id: "Mohon jangan parkir di area ini." }
+                    { situation: "Instruksi sopan di lobi", en: "Please have a seat and enjoy your welcome drink.", id: "Silakan duduk dan nikmati minuman selamat datang Anda." },
+                    { situation: "Aturan masuk rumah / pura", en: "Please take off your shoes before entering.", id: "Mohon lepas alas kaki Anda sebelum masuk." },
+                    { situation: "Larangan sopan", en: "Please do not feed the monkeys near the hill.", id: "Mohon jangan memberi makan monyet di dekat bukit." }
                 ],
                 quickResponses: [
                     {
@@ -2883,12 +2918,19 @@
                         id: "Maaf, Anda tidak boleh merokok di sini. Silakan gunakan area taman.",
                         formula: [{ text: "I am sorry, you cannot", fixed: true }, { text: "[Tindakan]", fixed: false }],
                         tip: "Awali penolakan dengan 'I am sorry' agar tetap sopan."
+                    },
+                    {
+                        guest: "Tamu bertanya: \"May I take photos inside the village temple?\"",
+                        staff: "Yes, you may take photos from the outer courtyard, please do not disturb the prayer.",
+                        id: "Ya, Anda boleh mengambil foto dari halaman luar, mohon tidak mengganggu jalannya persembahyangan.",
+                        formula: [{ text: "Yes, you may", fixed: true }, { text: "[Tindakan]", fixed: false }, { text: ", please do not", fixed: true }, { text: "[Batasan]", fixed: false }],
+                        tip: "Berikan izin disertai batasan sopan agar etika lokal tetap terjaga."
                     }
                 ],
                 quizzes: [
                     { type: "mcq", question: "I am sorry, you _____ bring durian into the hotel room.", options: ["can", "cannot", "please"], answer: 1 },
-                    { type: "mcq", question: "_____ I use your pen for a moment?", options: ["Can", "Do not", "Are not"], answer: 0 },
-                    { type: "mcq", question: "Please _____ smoke in the non-smoking area.", options: ["do not", "can", "not"], answer: 0 },
+                    { type: "mcq", question: "_____ I borrow a sarong for the temple visit?", options: ["May", "Do not", "Are not"], answer: 0 },
+                    { type: "mcq", question: "Please _____ step on the Canang Sari offerings on the ground.", options: ["do not", "can", "are"], answer: 0 },
                     { type: "wordbank", question: "Susun tawaran bantuan sopan berikut:", words: ["Can", "I", "help", "you", "with", "your", "luggage?"], answerText: "Can I help you with your luggage?" }
                 ]
             },
@@ -2898,9 +2940,10 @@
                 icon: "fa-location-dot",
                 goal: "Memahami aturan dasar penggunaan in, on, at untuk menunjukkan posisi benda dan keterangan waktu.",
                 wordBank: [
-                    { en: "In (tempat/waktu luas)", id: "Di dalam ruangan/kota (in Bali) & bulan/tahun (in July)" },
+                    { en: "In (tempat/waktu luas)", id: "Di dalam ruangan/kota (in Manggis, in Bali) & bulan/tahun (in July)" },
                     { en: "On (permukaan/hari)", id: "Di atas permukaan/jalan (on the table) & hari/tanggal (on Monday)" },
-                    { en: "At (titik/jam spesifik)", id: "Titik lokasi (at the lobby) & jam tepat (at 7 AM)" }
+                    { en: "At (titik/jam spesifik)", id: "Titik lokasi (at the lobby) & jam tepat (at 7 AM)" },
+                    { en: "In the morning / afternoon", id: "Pada pagi / siang hari (pengecualian waktu pakai 'in')" }
                 ],
                 sentenceBuilder: [
                     {
@@ -2919,24 +2962,31 @@
                     }
                 ],
                 keyPhrases: [
-                    { situation: "Preposisi IN (tempat luas)", en: "My parents are staying in Bali.", id: "Orang tua saya sedang tinggal di Bali." },
-                    { situation: "Preposisi ON (permukaan)", en: "Your room key is on the table.", id: "Kunci kamar Anda ada di atas meja." },
-                    { situation: "Preposisi AT (titik lokasi)", en: "The taxi is waiting at the main gate.", id: "Taksi sedang menunggu di gerbang utama." },
-                    { situation: "Preposisi ON & AT (hari & jam)", en: "We will arrive on Friday at 2 PM.", id: "Kami akan tiba pada hari Jumat jam 2 siang." }
+                    { situation: "Preposisi IN (wilayah)", en: "Kaura is located in Manggis, East Bali.", id: "Kaura berlokasi di Manggis, Bali Timur." },
+                    { situation: "Preposisi ON (permukaan)", en: "Your room key and welcome letter are on the table.", id: "Kunci kamar dan surat selamat datang Anda ada di atas meja." },
+                    { situation: "Preposisi AT (titik lokasi)", en: "The driver is waiting at the main entrance.", id: "Sopir sedang menunggu di pintu masuk utama." },
+                    { situation: "Preposisi ON & AT (hari & jam)", en: "Our village cooking class starts on Wednesday at 10 AM.", id: "Kelas memasak desa kami mulai pada hari Rabu jam 10 pagi." }
                 ],
                 quickResponses: [
                     {
-                        guest: "Pertanyaan: \"Where is our driver waiting?\"",
+                        guest: "Pertanyaan: \"Where is our tour driver waiting?\"",
                         staff: "He is waiting at the lobby right now.",
                         id: "Beliau sedang menunggu di lobi sekarang.",
                         formula: [{ text: "He is waiting at", fixed: true }, { text: "[Titik Lokasi]", fixed: false }],
                         tip: "Gunakan 'at' untuk titik temu seperti 'at the lobby' atau 'at the gate'."
+                    },
+                    {
+                        guest: "Pertanyaan: \"When is the traditional market open?\"",
+                        staff: "It is busiest in the morning, especially on Sundays.",
+                        id: "Pasar paling ramai di pagi hari, terutama pada hari Minggu.",
+                        formula: [{ text: "It is open in the", fixed: true }, { text: "[morning / afternoon]", fixed: false }, { text: "on", fixed: true }, { text: "[Hari]", fixed: false }],
+                        tip: "Ingat: 'in the morning', tetapi 'on Sunday'."
                     }
                 ],
                 quizzes: [
                     { type: "mcq", question: "Your breakfast starts _____ 7:00 AM _____ the restaurant.", options: ["in / on", "at / in", "on / at"], answer: 1 },
-                    { type: "mcq", question: "My birthday is _____ May 15th.", options: ["on", "in", "at"], answer: 0 },
-                    { type: "mcq", question: "She is currently staying _____ Indonesia.", options: ["in", "on", "at"], answer: 0 },
+                    { type: "mcq", question: "The cooking class is _____ Monday morning.", options: ["on", "in", "at"], answer: 0 },
+                    { type: "mcq", audio: true, audioText: "We arrived in Bali in August and stayed at a quiet retreat.", question: "Dengarkan audio: Preposisi apa yang dipakai sebelum 'August'?", options: ["in", "on", "at"], answer: 0 },
                     { type: "wordbank", question: "Susun kalimat informasi jadwal kedatangan berikut:", words: ["We", "will", "arrive", "on", "Friday", "at", "2", "PM."], answerText: "We will arrive on Friday at 2 PM." }
                 ]
             },
@@ -2982,12 +3032,19 @@
                         id: "Sarapan dimulai pada jam 7 tepat pagi hari.",
                         formula: [{ text: "It starts at", fixed: true }, { text: "[Jam]", fixed: false }],
                         tip: "Selalu pakai preposisi 'at' sebelum menyebutkan jam."
+                    },
+                    {
+                        guest: "Pertanyaan: \"What time is check-out?\"",
+                        staff: "Standard check-out time is at 12 noon.",
+                        id: "Waktu check-out standar adalah jam 12 siang.",
+                        formula: [{ text: "Check-out time is at", fixed: true }, { text: "[Jam]", fixed: false }],
+                        tip: "Gunakan '12 noon' untuk jam 12 siang dan '12 midnight' untuk jam 12 malam."
                     }
                 ],
                 quizzes: [
                     { type: "mcq", question: "Jam 09:15 dalam bahasa Inggris dibaca...", options: ["Quarter past nine", "Quarter to nine", "Half past nine"], answer: 0 },
                     { type: "mcq", question: "Jam 10:45 dalam bahasa Inggris dibaca...", options: ["Quarter to eleven", "Quarter past ten", "Half past ten"], answer: 0 },
-                    { type: "mcq", question: "I usually eat lunch at 12:30. In English it is...", options: ["Half past twelve", "Half to twelve", "Quarter past twelve"], answer: 0 },
+                    { type: "mcq", audio: true, audioText: "Your airport transfer will pick you up at half past eight.", question: "Dengarkan audio: Jam berapa mobil antar-jemput akan datang?", options: ["08:30", "08:15", "07:30"], answer: 0 },
                     { type: "wordbank", question: "Susun kalimat jadwal kerja pagi berikut:", words: ["My", "morning", "shift", "starts", "at", "7", "o'clock."], answerText: "My morning shift starts at 7 o'clock." }
                 ]
             },
@@ -2999,7 +3056,7 @@
                 wordBank: [
                     { en: "Right now / At the moment", id: "Sekarang ini / Pada saat ini" },
                     { en: "Currently", id: "Saat ini" },
-                    { en: "Cleaning", id: "Sedang membersihkan" },
+                    { en: "Cleaning / Preparing", id: "Sedang membersihkan / Sedang menyiapkan" },
                     { en: "Checking", id: "Sedang memeriksa" },
                     { en: "Waiting", id: "Sedang menunggu" },
                     { en: "Coming", id: "Sedang datang / menuju" }
@@ -3019,24 +3076,31 @@
                     }
                 ],
                 keyPhrases: [
-                    { situation: "Aktivitas staf (right now)", en: "Our staff is cleaning your room right now.", id: "Staf kami sedang membersihkan kamar Anda sekarang." },
+                    { situation: "Aktivitas staf (right now)", en: "Our staff is cleaning your pavilion right now.", id: "Staf kami sedang membersihkan paviliun Anda sekarang." },
                     { situation: "Info kedatangan (now)", en: "Your driver is coming to the lobby now.", id: "Sopir Anda sedang menuju ke lobi sekarang." },
                     { situation: "Menanyakan aktivitas (at the moment)", en: "What are you doing at the moment?", id: "Apa yang sedang kamu lakukan saat ini?" },
-                    { situation: "Sedang menunggu (currently)", en: "We are currently waiting at the gate.", id: "Kami saat ini sedang menunggu di gerbang." }
+                    { situation: "Info dapur (currently)", en: "The chef is currently preparing your fresh lunch.", id: "Koki saat ini sedang menyiapkan makan siang segar Anda." }
                 ],
                 quickResponses: [
                     {
-                        guest: "Pertanyaan: \"Is our room ready yet?\"",
+                        guest: "Pertanyaan: \"Is our pavilion ready yet?\"",
                         staff: "Our housekeeping team is finishing it right now. Just 5 more minutes.",
                         id: "Tim housekeeping kami sedang menyelesaikannya sekarang. Tinggal 5 menit lagi.",
                         formula: [{ text: "Our team is", fixed: true }, { text: "[Verb-ing]", fixed: false }, { text: "right now.", fixed: true }],
                         tip: "Memberi info progres secara real-time membuat tamu lebih sabar menunggu."
+                    },
+                    {
+                        guest: "Pertanyaan: \"Why is the water pressure low?\"",
+                        staff: "Our engineering team is checking the water pump at the moment.",
+                        id: "Tim teknisi kami sedang memeriksa pompa air saat ini.",
+                        formula: [{ text: "Our team is checking", fixed: true }, { text: "[Nama Alat]", fixed: false }, { text: "at the moment.", fixed: true }],
+                        tip: "Gunakan 'is checking' untuk menunjukkan tim sudah langsung bekerja."
                     }
                 ],
                 quizzes: [
                     { type: "mcq", question: "Please be quiet, the baby _____ right now.", options: ["sleeps", "is sleeping", "sleeping"], answer: 1 },
-                    { type: "mcq", question: "They _____ playing football at the beach at the moment.", options: ["are", "is", "am"], answer: 0 },
-                    { type: "mcq", question: "Look! The chef _____ preparing a special dish.", options: ["is", "are", "am"], answer: 0 },
+                    { type: "mcq", question: "They _____ having breakfast at the restaurant at the moment.", options: ["are", "is", "am"], answer: 0 },
+                    { type: "mcq", question: "Look! The chef _____ preparing fresh satay lilit.", options: ["is", "are", "am"], answer: 0 },
                     { type: "wordbank", question: "Susun kalimat informasi kedatangan sopir berikut:", words: ["Your", "driver", "is", "coming", "to", "the", "lobby", "now."], answerText: "Your driver is coming to the lobby now." }
                 ]
             },
@@ -3050,7 +3114,8 @@
                     { en: "Spicy / Sweet / Salty / Delicious", id: "Pedas / Manis / Asin / Lezat" },
                     { en: "Dine in", id: "Makan di tempat" },
                     { en: "Take away / To go", id: "Bungkus bawa pulang" },
-                    { en: "Allergic to / Vegetarian / No ice", id: "Alergi terhadap / Vegetarian / Tanpa es" }
+                    { en: "Allergic to / Vegetarian / No ice", id: "Alergi terhadap / Vegetarian / Tanpa es" },
+                    { en: "Nut allergy / Gluten-free", id: "Alergi kacang / Bebas gluten" }
                 ],
                 sentenceBuilder: [
                     {
@@ -3067,8 +3132,8 @@
                 ],
                 keyPhrases: [
                     { situation: "Memesan makanan tanpa pedas", en: "I would like to order fried rice, not spicy please.", id: "Saya mau pesan nasi goreng, tolong tidak pedas." },
-                    { situation: "Memilih makan di tempat", en: "For dine in, please.", id: "Untuk makan di tempat, tolong." },
-                    { situation: "Memesan minuman tanpa es", en: "One orange juice with no ice, please.", id: "Satu jus jeruk tanpa es, tolong." },
+                    { situation: "Menyampaikan alergi kacang", en: "I am allergic to peanuts. Does this dish have peanut sauce?", id: "Saya alergi kacang. Apakah hidangan ini memakai saus kacang?" },
+                    { situation: "Memesan minuman lokal", en: "One fresh young coconut and ginger tea, please.", id: "Satu kelapa muda segar dan teh jahe, tolong." },
                     { situation: "Meminta tagihan restoran", en: "Excuse me, could we have the bill, please?", id: "Permisi, boleh kami minta tagihannya?" }
                 ],
                 quickResponses: [
@@ -3078,12 +3143,19 @@
                         id: "Makan di tempat, tolong. Dan boleh kami minta dua gelas air?",
                         formula: [{ text: "Dine in / Take away, please.", fixed: true }],
                         tip: "Jawab singkat lalu tambahkan permintaan tambahan jika ada."
+                    },
+                    {
+                        guest: "Tamu bertanya: \"Is Balinese Sambal Matah very spicy?\"",
+                        staff: "It is mildly spicy and very fresh, made with shallots and lemongrass.",
+                        id: "Pedasnya sedang dan sangat segar, dibuat dari bawang merah dan serai.",
+                        formula: [{ text: "It is", fixed: true }, { text: "[mildly spicy / sweet / savory]", fixed: false }, { text: "and fresh.", fixed: true }],
+                        tip: "Jelaskan tingkat rasa dan bahan utamanya agar tamu mudah memilih."
                     }
                 ],
                 quizzes: [
                     { type: "mcq", question: "Jika ingin membungkus makanan untuk dibawa pulang, istilah yang dipakai adalah...", options: ["Dine in", "Take away / To go", "Check out"], answer: 1 },
-                    { type: "mcq", question: "Ungkapan paling sopan untuk memesan makanan di restoran adalah...", options: ["I would like to order...", "Give me...", "I want..."], answer: 0 },
-                    { type: "mcq", question: "Jika seseorang tidak makan daging sama sekali, ia disebut...", options: ["Vegetarian", "Allergic", "Chef"], answer: 0 },
+                    { type: "mcq", question: "Bagaimana cara menyampaikan alergi kacang dengan jelas?", options: ["I am allergic to peanuts.", "I am spicy peanuts.", "I have menu peanuts."], answer: 0 },
+                    { type: "mcq", audio: true, audioText: "Could I have a glass of fresh orange juice with no ice, please?", question: "Dengarkan audio: Minuman apa yang dipesan?", options: ["Jus jeruk tanpa es", "Teh hangat dengan gula", "Kopi hitam dingin"], answer: 0 },
                     { type: "wordbank", question: "Susun kalimat sopan meminta tagihan restoran:", words: ["Excuse", "me,", "could", "we", "have", "the", "bill,", "please?"], answerText: "Excuse me, could we have the bill, please?" }
                 ]
             },
@@ -3096,7 +3168,8 @@
                     { en: "Shirt / T-shirt / Pants / Dress", id: "Kemeja / Kaos / Celana panjang / Gaun" },
                     { en: "Size / Fitting room", id: "Ukuran (S, M, L) / Kamar pas" },
                     { en: "Price / Discount / Receipt", id: "Harga / Diskon / Struk belanja" },
-                    { en: "Cash / Credit card / QR code", id: "Tunai / Kartu kredit / Pembayaran QR" }
+                    { en: "Cash / Credit card / QR code", id: "Tunai / Kartu kredit / Pembayaran QR" },
+                    { en: "Fixed price / Bargain", id: "Harga pas / Tawar-menawar" }
                 ],
                 sentenceBuilder: [
                     {
@@ -3112,11 +3185,10 @@
                     }
                 ],
                 keyPhrases: [
-                    { situation: "Menanyakan harga baju", en: "How much is this shirt?", id: "Berapa harga kemeja ini?" },
-                    { situation: "Menanyakan ukuran pakaian", en: "Do you have it in size L?", id: "Apakah ada ukuran L?" },
-                    { situation: "Meminta izin mencoba baju", en: "Can I try this on?", id: "Boleh saya coba ini?" },
-                    { situation: "Menanyakan kamar pas", en: "Where is the fitting room?", id: "Di mana kamar pasnya?" },
-                    { situation: "Menanyakan metode bayar", en: "Can I pay by credit card or cash?", id: "Bisakah saya bayar dengan kartu kredit atau tunai?" }
+                    { situation: "Menanyakan harga baju", en: "How much is this white linen shirt?", id: "Berapa harga kemeja linen putih ini?" },
+                    { situation: "Menanyakan ukuran pakaian", en: "Do you have this sarong in a larger size?", id: "Apakah ada kain sarung ini dalam ukuran lebih besar?" },
+                    { situation: "Meminta izin mencoba baju", en: "Can I try this on? Where is the fitting room?", id: "Boleh saya coba ini? Di mana kamar pasnya?" },
+                    { situation: "Menanyakan metode bayar", en: "Can I pay by credit card, QR code, or cash?", id: "Bisakah saya bayar dengan kartu kredit, QR, atau tunai?" }
                 ],
                 quickResponses: [
                     {
@@ -3125,6 +3197,13 @@
                         id: "Kamar pasnya ada di bagian belakang, di sebelah kanan Anda.",
                         formula: [{ text: "The fitting room is", fixed: true }, { text: "[Lokasi]", fixed: false }],
                         tip: "Tunjukkan arah menuju kamar pas dengan jelas."
+                    },
+                    {
+                        guest: "Pertanyaan: \"Do you accept credit cards here?\"",
+                        staff: "Yes, we accept Visa, Mastercard, and local cash.",
+                        id: "Ya, kami menerima Visa, Mastercard, dan uang tunai lokal.",
+                        formula: [{ text: "Yes, we accept", fixed: true }, { text: "[Metode Pembayaran]", fixed: false }],
+                        tip: "Beri tahu metode pembayaran yang tersedia dengan jelas."
                     }
                 ],
                 quizzes: [
@@ -3146,7 +3225,7 @@
                     { en: "Traffic light", id: "Lampu merah / lalu lintas" },
                     { en: "Across from / Opposite", id: "Di seberang" },
                     { en: "Between / On the corner", id: "Di antara / Di pojok" },
-                    { en: "Taxi / Scooter / Bus / Airport", id: "Taksi / Motor matic / Bus / Bandara" }
+                    { en: "Taxi / Scooter / Harbor / Airport", id: "Taksi / Motor matic / Pelabuhan / Bandara" }
                 ],
                 sentenceBuilder: [
                     {
@@ -3164,7 +3243,9 @@
                 ],
                 keyPhrases: [
                     { situation: "Memberi arah", en: "Go straight, then turn left at the traffic light.", id: "Jalan lurus, lalu belok kiri di lampu merah." },
-                    { situation: "Menunjukkan posisi", en: "The bank is across from the supermarket.", id: "Bank berada di seberang supermarket." }
+                    { situation: "Menunjukkan posisi", en: "The bank is across from the traditional market.", id: "Bank berada di seberang pasar tradisional." },
+                    { situation: "Arah ke pelabuhan", en: "Follow the main road south for 15 minutes to reach Padang Bai harbor.", id: "Ikuti jalan utama ke arah selatan selama 15 menit untuk sampai ke pelabuhan Padang Bai." },
+                    { situation: "Patokan di antara dua tempat", en: "The pharmacy is between the bakery and the mini market.", id: "Apotek berada di antara toko roti dan minimarket." }
                 ],
                 quickResponses: [
                     {
@@ -3173,12 +3254,19 @@
                         id: "Jalan lurus ke depan, lokasinya di seberang supermarket.",
                         formula: [{ text: "It is across from", fixed: true }, { text: "[Patokan Tempat]", fixed: false }],
                         tip: "'Across from' artinya berada tepat di seberang jalan."
+                    },
+                    {
+                        guest: "Pertanyaan: \"How can we get to Candidasa from here?\"",
+                        staff: "It is just 10 minutes east along the main coastal road.",
+                        id: "Hanya 10 menit ke arah timur menyusuri jalan utama pesisir.",
+                        formula: [{ text: "It is about", fixed: true }, { text: "[Waktu]", fixed: false }, { text: "along the main road.", fixed: true }],
+                        tip: "Berikan arah jalan utama beserta estimasi waktunya."
                     }
                 ],
                 quizzes: [
                     { type: "mcq", question: "Kata yang berarti \"di seberang\" adalah...", options: ["Next to", "Across from / Opposite", "Behind"], answer: 1 },
                     { type: "mcq", question: "\"Turn left\" dalam petunjuk arah berarti...", options: ["Belok kiri", "Belok kanan", "Jalan lurus"], answer: 0 },
-                    { type: "mcq", question: "Persimpangan lampu lalu lintas di jalan raya disebut...", options: ["Traffic light", "Bus stop", "Scooter"], answer: 0 },
+                    { type: "mcq", audio: true, audioText: "The clinic is on the corner, right next to the pharmacy.", question: "Dengarkan audio: Di mana posisi klinik tersebut?", options: ["Di pojok jalan sebelah apotek", "Di belakang pasar", "Di dalam bandara"], answer: 0 },
                     { type: "wordbank", question: "Susun petunjuk arah jalan berikut:", words: ["Go", "straight,", "then", "turn", "left", "at", "the", "traffic", "light."], answerText: "Go straight, then turn left at the traffic light." }
                 ]
             },
@@ -3192,7 +3280,8 @@
                     { en: "Humid / Hot / Chilly / Freezing", id: "Lembap / Panas / Sejuk dingin / Sangat dingin" },
                     { en: "Dry season / Rainy season", id: "Musim kemarau / Musim hujan" },
                     { en: "Summer / Autumn (Fall)", id: "Musim panas / Musim gugur" },
-                    { en: "Winter / Spring", id: "Musim dingin / Musim semi" }
+                    { en: "Winter / Spring", id: "Musim dingin / Musim semi" },
+                    { en: "Ocean breeze / Tropical shower", id: "Angin laut sejuk / Hujan tropis singkat" }
                 ],
                 sentenceBuilder: [
                     {
@@ -3208,9 +3297,10 @@
                     }
                 ],
                 keyPhrases: [
-                    { situation: "Basa-basi cuaca (1)", en: "It is very sunny today!", id: "Hari ini cerah sekali!" },
-                    { situation: "Basa-basi cuaca (2)", en: "Perfect for the beach.", id: "Cocok untuk ke pantai." },
-                    { situation: "Info musim Bali", en: "In Bali, the dry season is from April to October.", id: "Di Bali, musim kemarau dari April sampai Oktober." }
+                    { situation: "Basa-basi cuaca (1)", en: "It is very sunny today! Perfect for swimming at Virgin Beach.", id: "Hari ini cerah sekali! Cocok untuk berenang di Virgin Beach." },
+                    { situation: "Cuaca sore di perbukitan", en: "There is a nice cool breeze in Manggis this evening.", id: "Ada angin sejuk yang nyaman di Manggis malam ini." },
+                    { situation: "Info musim Bali", en: "In Bali, the dry season is from April to October.", id: "Di Bali, musim kemarau dari April sampai Oktober." },
+                    { situation: "Info musim hujan", en: "During the rainy season, we usually get short tropical showers in the afternoon.", id: "Selama musim hujan, biasanya turun hujan tropis singkat pada sore hari." }
                 ],
                 quickResponses: [
                     {
@@ -3219,6 +3309,13 @@
                         id: "Musim kemarau dari April sampai Oktober punya cuaca cerah terbaik.",
                         formula: [{ text: "The dry season is from", fixed: true }, { text: "[Bulan]", fixed: false }, { text: "to", fixed: true }, { text: "[Bulan]", fixed: false }],
                         tip: "Beri tahu bulan musim kemarau agar tamu bisa merencanakan liburan."
+                    },
+                    {
+                        guest: "Pertanyaan: \"Does it rain all day during the rainy season?\"",
+                        staff: "Usually no, mornings are often clear and rain falls briefly in the afternoon.",
+                        id: "Biasanya tidak, pagi hari sering cerah dan hujan turun sebentar di sore hari.",
+                        formula: [{ text: "Mornings are often", fixed: true }, { text: "[clear / sunny]", fixed: false }, { text: "and rain falls in the afternoon.", fixed: true }],
+                        tip: "Tenangkan tamu bahwa pagi hari tetap bisa dipakai beraktivitas luar ruangan."
                     }
                 ],
                 quizzes: [
@@ -3238,7 +3335,7 @@
                     { en: "Swimming / Snorkeling", id: "Berenang / Snorkeling" },
                     { en: "Hiking / Fishing", id: "Mendaki / Memancing" },
                     { en: "Listening to music / Watching movies", id: "Mendengarkan musik / Menonton film" },
-                    { en: "Cooking", id: "Memasak" }
+                    { en: "Cooking / Gardening", id: "Memasak / Berkebun" }
                 ],
                 sentenceBuilder: [
                     {
@@ -3255,17 +3352,24 @@
                 ],
                 keyPhrases: [
                     { situation: "Menanyakan hobi", en: "What do you like doing in your free time?", id: "Apa yang suka kamu lakukan di waktu luang?" },
-                    { situation: "Menyebutkan hobi olahraga", en: "I enjoy swimming and snorkeling.", id: "Saya suka berenang dan snorkeling." },
-                    { situation: "Aktivitas akhir pekan", en: "On weekends, I love hiking and cooking.", id: "Pada akhir pekan, saya suka mendaki dan memasak." },
-                    { situation: "Hobi santai di rumah", en: "I like listening to music and watching movies.", id: "Saya suka mendengarkan musik dan menonton film." }
+                    { situation: "Menyebutkan hobi laut", en: "I enjoy swimming and snorkeling at Blue Lagoon.", id: "Saya suka berenang dan snorkeling di Blue Lagoon." },
+                    { situation: "Aktivitas akhir pekan", en: "On weekends, I love hiking in the hills and cooking.", id: "Pada akhir pekan, saya suka mendaki bukit dan memasak." },
+                    { situation: "Hobi santai di rumah", en: "I like gardening and listening to music.", id: "Saya suka berkebun dan mendengarkan musik." }
                 ],
                 quickResponses: [
                     {
                         guest: "Pertanyaan: \"What do you like doing on weekends?\"",
-                        staff: "On weekends, I love hiking and cooking traditional food.",
-                        id: "Pada akhir pekan, saya suka mendaki dan memasak makanan tradisional.",
+                        staff: "On weekends, I love hiking and cooking traditional Balinese food.",
+                        id: "Pada akhir pekan, saya suka mendaki dan memasak makanan tradisional Bali.",
                         formula: [{ text: "On weekends, I love", fixed: true }, { text: "[Aktivitas -ing]", fixed: false }],
                         tip: "Gunakan pola 'I love + -ing' untuk hobi favoritmu."
+                    },
+                    {
+                        guest: "Tamu bertanya: \"Do you enjoy fishing?\"",
+                        staff: "Yes, I enjoy fishing early in the morning near the coast.",
+                        id: "Ya, saya suka memancing pagi-pagi sekali di dekat pesisir.",
+                        formula: [{ text: "Yes, I enjoy", fixed: true }, { text: "[Aktivitas -ing]", fixed: false }],
+                        tip: "Gunakan bentuk '-ing' setelah kata 'enjoy'."
                     }
                 ],
                 quizzes: [
@@ -3283,7 +3387,7 @@
                 wordBank: [
                     { en: "Head / Stomach / Throat / Back / Tooth", id: "Kepala / Perut / Tenggorokan / Punggung / Gigi" },
                     { en: "Headache / Stomachache", id: "Sakit kepala / Sakit perut" },
-                    { en: "Fever / Flu", id: "Demam / Flu" },
+                    { en: "Fever / Flu / Sunburn", id: "Demam / Flu / Kulit terbakar matahari" },
                     { en: "Dizzy / Nauseous", id: "Pusing / Mual" },
                     { en: "Hurt / Injured", id: "Sakit-terluka / Cedera" },
                     { en: "Medicine / Pharmacy / Clinic / Doctor", id: "Obat / Apotek / Klinik / Dokter" }
@@ -3295,7 +3399,7 @@
                             { text: "I have a", fixed: true },
                             { text: "[headache / stomachache / fever]", fixed: false }
                         ],
-                        tip: "Akhiran '-ache' (dibaca 'eik') berarti rasa nyeri/sakit pada bagian tubuh tersebut.",
+                        tip: "Akhiran '-ache' berarti rasa nyeri/sakit pada bagian tubuh tersebut.",
                         exampleEn: "I have a stomachache. I need a pharmacy.",
                         exampleId: "Saya sakit perut. Saya butuh apotek."
                     }
@@ -3309,17 +3413,24 @@
                 ],
                 quickResponses: [
                     {
-                        guest: "Keluhan: \"I feel very dizzy and nauseous.\"",
-                        staff: "I am sorry to hear that. Would you like me to call a doctor for you?",
-                        id: "Mohon maaf mendengarnya. Apakah Anda mau saya panggilkan dokter?",
+                        guest: "Keluhan: \"I feel very dizzy and nauseous after hiking.\"",
+                        staff: "I am sorry to hear that. Please sit down and let me call a doctor for you.",
+                        id: "Mohon maaf mendengarnya. Silakan duduk dan biar saya panggilkan dokter untuk Anda.",
                         formula: [{ text: "Would you like me to call", fixed: true }, { text: "[a doctor / an ambulance]", fixed: false }, { text: "?", fixed: true }],
                         tip: "Tawarkan bantuan medis segera saat seseorang terlihat pusing atau mual."
+                    },
+                    {
+                        guest: "Tamu bertanya: \"Do you have anything for sunburn?\"",
+                        staff: "Yes, we have soothing aloe vera gel, or I can get medicine from the pharmacy.",
+                        id: "Ya, kami punya gel lidah buaya penyejuk, atau saya bisa ambilkan obat dari apotek.",
+                        formula: [{ text: "We have", fixed: true }, { text: "[Obat / Perawatan]", fixed: false }, { text: "for that.", fixed: true }],
+                        tip: "Berikan pertolongan pertama ringan atau tawarkan membelikan obat di apotek."
                     }
                 ],
                 quizzes: [
                     { type: "mcq", question: "Jika tamu mengalami sakit perut akibat makanan/air, kalimatnya adalah...", options: ["I have a stomachache.", "I have a headache.", "My leg hurts."], answer: 0 },
                     { type: "mcq", question: "Sakit kepala dalam bahasa Inggris disebut...", options: ["Headache", "Toothache", "Backache"], answer: 0 },
-                    { type: "mcq", question: "Tempat untuk membeli obat-obatan dinamakan...", options: ["Pharmacy", "Library", "Bakery"], answer: 0 },
+                    { type: "mcq", audio: true, audioText: "I feel a bit dizzy, could you bring me a glass of water?", question: "Dengarkan audio: Apa keluhan yang dirasakan pembicara?", options: ["Merasa pusing", "Sakit gigi", "Tangan terkilir"], answer: 0 },
                     { type: "wordbank", question: "Susun pertanyaan menanyakan kondisi kesehatan:", words: ["Are", "you", "feeling", "okay?", "Where", "does", "it", "hurt?"], answerText: "Are you feeling okay? Where does it hurt?" }
                 ]
             },
@@ -3330,7 +3441,7 @@
                 goal: "Mengenal nama ruangan dan perabotan di dalam rumah atau kamar penginapan.",
                 wordBank: [
                     { en: "Living room / Bedroom / Bathroom / Kitchen", id: "Ruang tamu / Kamar tidur / Kamar mandi / Dapur" },
-                    { en: "Balcony / Garden / Garage", id: "Balkon / Taman / Garasi" },
+                    { en: "Balcony / Veranda / Garden", id: "Balkon / Beranda / Taman" },
                     { en: "Bed / Wardrobe (Closet)", id: "Tempat tidur / Lemari pakaian" },
                     { en: "Mirror / Curtain", id: "Cermin / Tirai" },
                     { en: "Sofa / Table / Chair / Lamp", id: "Sofa / Meja / Kursi / Lampu" },
@@ -3351,9 +3462,10 @@
                     }
                 ],
                 keyPhrases: [
-                    { situation: "Menjelaskan fasilitas ruangan", en: "The room has a private balcony and a mini fridge.", id: "Kamar ini punya balkon pribadi dan kulkas mini." },
-                    { situation: "Menunjukkan letak selimut", en: "The extra blanket is inside the wardrobe.", id: "Selimut tambahan ada di dalam lemari pakaian." },
-                    { situation: "Menyebutkan perabotan ruang tamu", en: "There is a comfortable sofa and a table in the living room.", id: "Ada sofa nyaman dan meja di ruang tamu." }
+                    { situation: "Menjelaskan fasilitas ruangan", en: "The pavilion has a private veranda and a mini fridge.", id: "Paviliun ini punya beranda pribadi dan kulkas mini." },
+                    { situation: "Menunjukkan letak selimut", en: "The extra blanket and pillows are inside the wardrobe.", id: "Selimut dan bantal tambahan ada di dalam lemari pakaian." },
+                    { situation: "Menyebutkan perabotan ruang tamu", en: "There is a comfortable sofa and a wooden table in the living room.", id: "Ada sofa nyaman dan meja kayu di ruang tamu." },
+                    { situation: "Menjelaskan kamar mandi", en: "The bathroom has a large mirror and a hot shower.", id: "Kamar mandi dilengkapi cermin besar dan pancuran air hangat." }
                 ],
                 quickResponses: [
                     {
@@ -3362,6 +3474,13 @@
                         id: "Selimut tambahan ada di dalam lemari pakaian di kamar tidur Anda.",
                         formula: [{ text: "It is inside the", fixed: true }, { text: "[Perabotan]", fixed: false }],
                         tip: "Sebutkan nama perabotan secara spesifik agar mudah ditemukan."
+                    },
+                    {
+                        guest: "Pertanyaan: \"Where can I keep my fresh fruit cold?\"",
+                        staff: "You can put it inside the mini fridge next to the wardrobe.",
+                        id: "Anda bisa menaruhnya di dalam kulkas mini di sebelah lemari.",
+                        formula: [{ text: "You can put it inside the", fixed: true }, { text: "[mini fridge / wardrobe]", fixed: false }],
+                        tip: "Gunakan 'next to' untuk menjelaskan posisi kulkas."
                     }
                 ],
                 quizzes: [
@@ -3380,7 +3499,8 @@
                     { en: "Small talk", id: "Obrolan ringan pembuka suasana (cuaca, liburan)" },
                     { en: "Personal space / Privacy", id: "Menghindari tanya usia, gaji, status menikah" },
                     { en: "Tipping / Gratuity", id: "Uang tip sebagai tanda terima kasih pelayanan" },
-                    { en: "Please / Thank you / Excuse me / I am sorry", id: "4 kata ajaib kesopanan wajib" }
+                    { en: "Please / Thank you / Excuse me / I am sorry", id: "4 kata ajaib kesopanan wajib" },
+                    { en: "Appreciate / Kindness", id: "Menghargai / Kebaikan hati" }
                 ],
                 sentenceBuilder: [
                     {
@@ -3395,8 +3515,10 @@
                     }
                 ],
                 keyPhrases: [
-                    { situation: "Basa-basi ramah", en: "How was your sleep? How is your stay so far?", id: "Bagaimana tidurnya? Bagaimana menginapnya sejauh ini?" },
-                    { situation: "Menerima tip dengan sopan", en: "Thank you very much! I really appreciate it.", id: "Terima kasih banyak! Saya sangat menghargainya." }
+                    { situation: "Basa-basi ramah", en: "How was your sleep? How is your stay in Manggis so far?", id: "Bagaimana tidurnya? Bagaimana menginapnya di Manggis sejauh ini?" },
+                    { situation: "Menerima tip dengan sopan", en: "Thank you very much! I really appreciate your kindness.", id: "Terima kasih banyak! Saya sangat menghargai kebaikan Anda." },
+                    { situation: "Topik aman saat mengobrol", en: "Have you tried any local Balinese dishes yet?", id: "Apakah Anda sudah mencoba hidangan lokal Bali?" },
+                    { situation: "Menghormati privasi tamu", en: "Enjoy your quiet afternoon! Let us know if you need anything.", id: "Selamat menikmati sore yang tenang! Beri tahu kami jika butuh apa pun." }
                 ],
                 quickResponses: [
                     {
@@ -3405,6 +3527,13 @@
                         id: "Terima kasih banyak! Saya sangat menghargai kebaikan Anda.",
                         formula: [{ text: "Thank you very much! I really appreciate", fixed: true }, { text: "[it / your kindness]", fixed: false }],
                         tip: "Hindari menanyakan hal pribadi (usia/gaji) saat mengobrol santai."
+                    },
+                    {
+                        guest: "Tamu memuji keramahan tim: \"Everyone here is so welcoming!\"",
+                        staff: "Thank you! It is our pleasure to take care of you.",
+                        id: "Terima kasih! Suatu kehormatan bagi kami untuk melayani Anda.",
+                        formula: [{ text: "Thank you! It is our pleasure to", fixed: true }, { text: "[take care of you / assist you]", fixed: false }],
+                        tip: "'It is our pleasure' adalah balasan paling elegan atas pujian tamu."
                     }
                 ],
                 quizzes: [
@@ -3424,7 +3553,8 @@
                 wordBank: [
                     { en: "Be going to", id: "Rencana yang sudah diniatkan sebelumnya" },
                     { en: "Will", id: "Keputusan spontan saat itu juga atau janji" },
-                    { en: "Tomorrow / Next week / Tonight / Soon", id: "Besok / Minggu depan / Malam ini / Segera" }
+                    { en: "Tomorrow / Next week / Tonight / Soon", id: "Besok / Minggu depan / Malam ini / Segera" },
+                    { en: "I promise / I will make sure", id: "Saya berjanji / Saya akan pastikan" }
                 ],
                 sentenceBuilder: [
                     {
@@ -3442,21 +3572,30 @@
                 ],
                 keyPhrases: [
                     { situation: "Keputusan spontan", en: "Your bag looks heavy. I will help you carry it!", id: "Tas Anda terlihat berat. Saya bantu bawakan!" },
-                    { situation: "Rencana matang", en: "We are going to have dinner at Jimbaran tonight.", id: "Kami berencana makan malam di Jimbaran malam ini." }
+                    { situation: "Rencana matang", en: "We are going to have dinner at Pratiwi Restaurant tonight.", id: "Kami berencana makan malam di Restoran Pratiwi malam ini." },
+                    { situation: "Janji pelayanan", en: "I will inform our kitchen team right away.", id: "Saya akan segera memberi tahu tim dapur kami." },
+                    { situation: "Rencana wisata besok", en: "They are going to visit Tirta Gangga tomorrow morning.", id: "Mereka berencana mengunjungi Tirta Gangga besok pagi." }
                 ],
                 quickResponses: [
                     {
-                        guest: "Situasi: \"The phone is ringing.\"",
+                        guest: "Situasi: \"The lobby phone is ringing.\"",
                         staff: "Okay, I will answer it right away.",
                         id: "Baik, saya akan mengangkatnya sekarang juga.",
                         formula: [{ text: "I will", fixed: true }, { text: "[Tindakan Spontan]", fixed: false }],
                         tip: "Karena spontan merespons telepon berdering, gunakan 'will'."
+                    },
+                    {
+                        guest: "Pertanyaan: \"What are your plans for next weekend?\"",
+                        staff: "I am going to visit my family in Karangasem.",
+                        id: "Saya berencana mengunjungi keluarga saya di Karangasem.",
+                        formula: [{ text: "I am going to", fixed: true }, { text: "[Rencana]", fixed: false }],
+                        tip: "Gunakan 'am going to' karena rencana akhir pekan sudah dipikirkan sebelumnya."
                     }
                 ],
                 quizzes: [
                     { type: "mcq", question: "\"The phone is ringing.\" — \"Okay, I _____ answer it.\"", options: ["will", "am going to", "answered"], answer: 0 },
-                    { type: "mcq", question: "We _____ visit Bali next month. We already bought the tickets.", options: ["are going to", "will", "visited"], answer: 0 },
-                    { type: "mcq", question: "I promise I _____ call you as soon as I arrive.", options: ["will", "am going to", "was"], answer: 0 },
+                    { type: "mcq", question: "We _____ visit Tirta Gangga tomorrow. We already booked the driver.", options: ["are going to", "will", "visited"], answer: 0 },
+                    { type: "mcq", question: "I promise I _____ send you the confirmation right away.", options: ["will", "am going to", "was"], answer: 0 },
                     { type: "wordbank", question: "Susun kalimat rencana makan malam berikut:", words: ["We", "are", "going", "to", "have", "dinner", "tonight."], answerText: "We are going to have dinner tonight." }
                 ]
             },
@@ -3467,10 +3606,11 @@
                 goal: "Menceritakan kejadian yang sudah selesai di masa lalu menggunakan kata kerja bentuk kedua (Verb 2).",
                 wordBank: [
                     { en: "Cleaned / Checked / Arrived", id: "Regular Verbs (V1 + -d / -ed)" },
-                    { en: "Went / Saw / Bought / Left", id: "Irregular Verbs (V2 dari Go, See, Buy, Leave)" },
+                    { en: "Go → Went / See → Saw", id: "Irregular Verbs (Pergi / Melihat)" },
+                    { en: "Buy → Bought / Leave → Left", id: "Irregular Verbs (Membeli / Meninggalkan)" },
+                    { en: "Take → Took / Eat → Ate", id: "Irregular Verbs (Mengambil / Makan)" },
                     { en: "Was / Were", id: "Bentuk lampau dari to be (am/is → was, are → were)" },
-                    { en: "Did / Did not", id: "Kata bantu tanya & negatif masa lampau (+ V1)" },
-                    { en: "Yesterday / Last night / Two days ago", id: "Kemarin / Semalam / Dua hari yang lalu" }
+                    { en: "Did / Did not", id: "Kata bantu tanya & negatif masa lampau (+ V1)" }
                 ],
                 sentenceBuilder: [
                     {
@@ -3488,22 +3628,31 @@
                     }
                 ],
                 keyPhrases: [
-                    { situation: "Kejadian selesai", en: "I cleaned Room 205 an hour ago.", id: "Saya sudah membersihkan Kamar 205 satu jam lalu." },
-                    { situation: "Bertanya masa lalu", en: "Did you go to Virgin Beach yesterday?", id: "Apakah Anda pergi ke Virgin Beach kemarin?" }
+                    { situation: "Kejadian selesai (Regular V2)", en: "I cleaned Pavilion 4 an hour ago.", id: "Saya sudah membersihkan Paviliun 4 satu jam lalu." },
+                    { situation: "Bertanya masa lalu (Did + V1)", en: "Did you go to Virgin Beach yesterday?", id: "Apakah Anda pergi ke Virgin Beach kemarin?" },
+                    { situation: "Cerita wisata (Irregular V2)", en: "We went to the morning market and bought fresh mangoes.", id: "Kami pergi ke pasar pagi dan membeli mangga segar." },
+                    { situation: "Pengalaman makan malam", en: "They ate grilled fish and saw a traditional dance last night.", id: "Mereka makan ikan bakar dan menonton tarian tradisional semalam." }
                 ],
                 quickResponses: [
                     {
-                        guest: "Pertanyaan: \"Did anyone clean our room this morning?\"",
+                        guest: "Pertanyaan: \"Did anyone clean our pavilion this morning?\"",
                         staff: "Yes, our housekeeping staff cleaned it at 10 AM.",
                         id: "Ya, staf housekeeping kami membersihkannya pada jam 10 pagi.",
                         formula: [{ text: "Yes, our staff", fixed: true }, { text: "[Verb 2]", fixed: false }, { text: "[Waktu Lampau]", fixed: false }],
                         tip: "Gunakan Verb 2 ('cleaned') untuk jawaban positif masa lampau."
+                    },
+                    {
+                        guest: "Pertanyaan: \"How was your trip to Bukit Asah yesterday?\"",
+                        staff: "It was amazing! We saw a beautiful sunset and took many photos.",
+                        id: "Luar biasa! Kami melihat matahari terbenam yang indah dan mengambil banyak foto.",
+                        formula: [{ text: "It was great! We", fixed: true }, { text: "[Verb 2]", fixed: false }],
+                        tip: "Gunakan 'saw' (V2 dari see) dan 'took' (V2 dari take)."
                     }
                 ],
                 quizzes: [
                     { type: "mcq", question: "I _____ my passport inside the safety box last night.", options: ["leave", "left", "leaving"], answer: 1 },
                     { type: "mcq", question: "Did you _____ the room yesterday?", options: ["clean", "cleaned", "cleaning"], answer: 0 },
-                    { type: "mcq", question: "Bentuk kata kerja kedua (V2) dari kata \"Go\" adalah...", options: ["Went", "Gone", "Goes"], answer: 0 },
+                    { type: "mcq", audio: true, audioText: "We went to Virgin Beach yesterday and bought fresh coconuts.", question: "Dengarkan audio: Kata kerja bentuk kedua (V2) apa saja yang diucapkan?", options: ["went dan bought", "go dan buy", "going dan buying"], answer: 0 },
                     { type: "wordbank", question: "Susun kalimat masa lampau berikut:", words: ["I", "cleaned", "Room", "205", "an", "hour", "ago."], answerText: "I cleaned Room 205 an hour ago." }
                 ]
             },
@@ -3532,8 +3681,10 @@
                     }
                 ],
                 keyPhrases: [
-                    { situation: "Kejadian menyela", en: "I was checking the gate when the rain started.", id: "Saya sedang memeriksa gerbang ketika hujan mulai turun." },
-                    { situation: "Dua aktivitas", en: "While we were sleeping, the AC stopped working.", id: "Selagi kami sedang tidur, AC-nya mati." }
+                    { situation: "Kejadian menyela", en: "I was checking the garden path when the rain started.", id: "Saya sedang memeriksa jalan setapak taman ketika hujan mulai turun." },
+                    { situation: "Dua aktivitas", en: "While we were sleeping, the AC stopped working.", id: "Selagi kami sedang tidur, AC-nya mati." },
+                    { situation: "Kejadian di lobi", en: "David was welcoming a guest when the phone rang.", id: "David sedang menyambut tamu ketika telepon berdering." },
+                    { situation: "Saat tur jalan kaki", en: "While they were walking through the rice fields, they saw farmers harvesting.", id: "Selagi mereka berjalan melewati sawah, mereka melihat petani memanen padi." }
                 ],
                 quickResponses: [
                     {
@@ -3542,10 +3693,17 @@
                         id: "Mohon maaf atas hal itu. Biar saya periksa AC-nya sekarang juga.",
                         formula: [{ text: "I am so sorry about that. Let me", fixed: true }, { text: "[Solusi]", fixed: false }],
                         tip: "Pahami kronologi keluhan tamu dan langsung tawarkan pengecekan."
+                    },
+                    {
+                        guest: "Cerita Tamu: \"It started raining while we were swimming!\"",
+                        staff: "Here are some warm dry towels for you both!",
+                        id: "Ini handuk kering yang hangat untuk Anda berdua!",
+                        formula: [{ text: "Here are some", fixed: true }, { text: "[Benda Bantuan]", fixed: false }, { text: "for you!", fixed: true }],
+                        tip: "Segera berikan handuk kering atau teh hangat saat tamu kehujanan."
                     }
                 ],
                 quizzes: [
-                    { type: "mcq", question: "They _____ dinner when I called their room.", options: ["had", "were having", "are having"], answer: 1 },
+                    { type: "mcq", question: "They _____ dinner when I called their pavilion.", options: ["had", "were having", "are having"], answer: 1 },
                     { type: "mcq", question: "I was sleeping when the telephone _____.", options: ["rang", "is ringing", "rings"], answer: 0 },
                     { type: "mcq", question: "_____ we were driving to the beach, it started to rain.", options: ["While", "When", "Where"], answer: 0 },
                     { type: "wordbank", question: "Susun kalimat kronologi masa lampau berikut:", words: ["I", "was", "checking", "the", "gate", "when", "the", "rain", "started."], answerText: "I was checking the gate when the rain started." }
@@ -3577,7 +3735,9 @@
                 ],
                 keyPhrases: [
                     { situation: "Menanyakan jumlah", en: "How many bags do you have? How much time do we have?", id: "Berapa banyak tas Anda? Berapa banyak waktu kita?" },
-                    { situation: "Jumlah sedikit", en: "Please wait a few minutes. There is a little traffic.", id: "Mohon tunggu beberapa menit. Ada sedikit kemacetan." }
+                    { situation: "Jumlah sedikit", en: "Please wait a few minutes. There is a little traffic.", id: "Mohon tunggu beberapa menit. Ada sedikit kemacetan." },
+                    { situation: "Persediaan barang", en: "We have a lot of fresh towels and a few extra pillows.", id: "Kami punya banyak handuk bersih dan beberapa bantal tambahan." },
+                    { situation: "Menanyakan bahan makanan", en: "How much sugar would you like in your Balinese coffee?", id: "Berapa banyak gula yang Anda mau di kopi Bali Anda?" }
                 ],
                 quickResponses: [
                     {
@@ -3586,6 +3746,13 @@
                         id: "Anda masih punya beberapa jam sebelum check-out jam 12 siang.",
                         formula: [{ text: "You still have a few", fixed: true }, { text: "[hours / minutes]", fixed: false }],
                         tip: "'Hours' dan 'minutes' bisa dihitung, jadi pakai 'a few'."
+                    },
+                    {
+                        guest: "Pertanyaan: \"Is there much traffic on the road to Ubud today?\"",
+                        staff: "There is only a little traffic this morning, so the drive will be smooth.",
+                        id: "Hanya ada sedikit kemacetan pagi ini, jadi perjalanannya akan lancar.",
+                        formula: [{ text: "There is only a little", fixed: true }, { text: "[traffic / rain]", fixed: false }],
+                        tip: "'Traffic' tidak bisa dihitung satuan, jadi pakai 'a little'."
                     }
                 ],
                 quizzes: [
@@ -3603,9 +3770,10 @@
                 wordBank: [
                     { en: "Faster / The fastest", id: "Lebih cepat / Paling cepat (kata pendek +er / +est)" },
                     { en: "Bigger / The biggest", id: "Lebih besar / Paling besar" },
+                    { en: "Quieter / The quietest", id: "Lebih tenang / Paling tenang" },
                     { en: "More comfortable / The most comfortable", id: "Lebih nyaman / Paling nyaman (kata panjang)" },
-                    { en: "Better / The best", id: "Lebih baik / Terbaik (irregular)" },
-                    { en: "Worse / The worst", id: "Lebih buruk / Terburuk (irregular)" }
+                    { en: "Good → Better → The best", id: "Baik → Lebih baik → Terbaik (irregular)" },
+                    { en: "Bad → Worse → The worst", id: "Buruk → Lebih buruk → Terburuk (irregular)" }
                 ],
                 sentenceBuilder: [
                     {
@@ -3623,21 +3791,30 @@
                     }
                 ],
                 keyPhrases: [
-                    { situation: "Membandingkan (Than)", en: "Virgin Beach is quieter than Kuta Beach.", id: "Virgin Beach lebih tenang daripada Pantai Kuta." },
-                    { situation: "Paling unggul", en: "Bukit Asah is the best spot for sunset here.", id: "Bukit Asah adalah tempat terbaik untuk sunset di sini." }
+                    { situation: "Membandingkan Pantai (Than)", en: "Virgin Beach is quieter than Kuta Beach.", id: "Virgin Beach lebih tenang daripada Pantai Kuta." },
+                    { situation: "Paling unggul", en: "Bukit Asah is the best spot for sunset here.", id: "Bukit Asah adalah tempat terbaik untuk sunset di sini." },
+                    { situation: "Membandingkan Rute", en: "The coastal road is faster than the mountain road.", id: "Jalan pesisir lebih cepat daripada jalan pegunungan." },
+                    { situation: "Memilih Kamar", en: "The family pavilion is more spacious than the standard room.", id: "Paviliun keluarga lebih luas daripada kamar standar." }
                 ],
                 quickResponses: [
                     {
                         guest: "Pertanyaan: \"Which beach is quieter for swimming?\"",
-                        staff: "Virgin Beach is much quieter than the main beach.",
-                        id: "Virgin Beach jauh lebih tenang daripada pantai utama.",
+                        staff: "Virgin Beach is much quieter than the main tourist beaches.",
+                        id: "Virgin Beach jauh lebih tenang daripada pantai-pantai wisata utama.",
                         formula: [{ text: "[Tempat A] is quieter than", fixed: true }, { text: "[Tempat B]", fixed: false }],
                         tip: "Gunakan perbandingan untuk membantu tamu memilih destinasi."
+                    },
+                    {
+                        guest: "Pertanyaan: \"What is the best local dish on your menu?\"",
+                        staff: "Our grilled fish with sambal matah is the most popular dish here.",
+                        id: "Ikan bakar sambal matah kami adalah hidangan paling populer di sini.",
+                        formula: [{ text: "[Nama Menu] is the", fixed: true }, { text: "[best / most popular]", fixed: false }, { text: "dish here.", fixed: true }],
+                        tip: "Gunakan 'the best' atau 'the most popular' saat merekomendasikan menu."
                     }
                 ],
                 quizzes: [
-                    { type: "mcq", question: "This room is _____ than the previous one.", options: ["more big", "bigger", "biggest"], answer: 1 },
-                    { type: "mcq", question: "Villa A is _____ expensive than Villa B.", options: ["more", "most", "-er"], answer: 0 },
+                    { type: "mcq", question: "This pavilion is _____ than the previous one.", options: ["more big", "bigger", "biggest"], answer: 1 },
+                    { type: "mcq", question: "Private transfer is _____ comfortable than taking a public bus.", options: ["more", "most", "-er"], answer: 0 },
                     { type: "mcq", question: "Bentuk superlative (paling) dari kata \"Good\" adalah...", options: ["The best", "Better", "Gooder"], answer: 0 },
                     { type: "wordbank", question: "Susun kalimat rekomendasi terbaik berikut:", words: ["Bukit", "Asah", "is", "the", "best", "spot", "for", "sunset", "here."], answerText: "Bukit Asah is the best spot for sunset here." }
                 ]
@@ -3670,7 +3847,9 @@
                 ],
                 keyPhrases: [
                     { situation: "Memasukkan barang", en: "Let me put your luggage into the trunk.", id: "Biar saya masukkan koper Anda ke dalam bagasi." },
-                    { situation: "Ketepatan waktu", en: "The driver arrived right on time at 8 AM.", id: "Sopir tiba tepat waktu pada jam 8 pagi." }
+                    { situation: "Ketepatan waktu", en: "The driver arrived right on time at 8 AM.", id: "Sopir tiba tepat waktu pada jam 8 pagi." },
+                    { situation: "Naik fast boat ke Nusa Penida", en: "Please get on the fast boat carefully at Padang Bai harbor.", id: "Silakan naik kapal cepat dengan hati-hati di pelabuhan Padang Bai." },
+                    { situation: "Sempat mengejar pesawat", en: "We reached the airport just in time for check-in.", id: "Kami sampai di bandara tepat sempat untuk check-in." }
                 ],
                 quickResponses: [
                     {
@@ -3679,11 +3858,18 @@
                         id: "Ya, sopirnya tiba tepat waktu pada jam 8 pagi.",
                         formula: [{ text: "The driver arrived right on time at", fixed: true }, { text: "[Jam]", fixed: false }],
                         tip: "Gunakan 'on time' untuk menyatakan kedatangan sesuai jadwal."
+                    },
+                    {
+                        guest: "Pertanyaan: \"Where do we get off the boat?\"",
+                        staff: "You will get off the boat at Banjar Nyuh harbor.",
+                        id: "Anda akan turun dari kapal di pelabuhan Banjar Nyuh.",
+                        formula: [{ text: "You will get off the", fixed: true }, { text: "[boat / bus]", fixed: false }, { text: "at", fixed: true }, { text: "[Lokasi]", fixed: false }],
+                        tip: "Gunakan 'get off' untuk kapal dan bus."
                     }
                 ],
                 quizzes: [
                     { type: "mcq", question: "We arrived at the airport just _____ to catch our flight!", options: ["in time", "on time", "at time"], answer: 0 },
-                    { type: "mcq", question: "Please get _____ the bus carefully.", options: ["on", "into", "in"], answer: 0 },
+                    { type: "mcq", question: "Please get _____ the fast boat carefully.", options: ["on", "into", "in"], answer: 0 },
                     { type: "mcq", question: "He got _____ the taxi and paid the fare.", options: ["out of", "off", "onto"], answer: 0 },
                     { type: "wordbank", question: "Susun kalimat memasukkan koper ke bagasi:", words: ["Let", "me", "put", "your", "luggage", "into", "the", "trunk."], answerText: "Let me put your luggage into the trunk." }
                 ]
@@ -3714,8 +3900,9 @@
                 ],
                 keyPhrases: [
                     { situation: "Memberi saran wisata", en: "You should visit Bukit Asah for sunset.", id: "Anda sebaiknya mengunjungi Bukit Asah untuk sunset." },
-                    { situation: "Aturan wajib", en: "You must wear a helmet when riding a scooter.", id: "Anda wajib memakai helm saat mengendarai motor." },
-                    { situation: "Permintaan sangat sopan", en: "Could you please lower your voice?", id: "Bisakah Anda mengecilkan suara Anda?" }
+                    { situation: "Aturan wajib berkendara", en: "You must wear a helmet when riding a scooter.", id: "Anda wajib memakai helm saat mengendarai motor." },
+                    { situation: "Saran kesehatan", en: "You should drink plenty of water in this sunny weather.", id: "Anda sebaiknya banyak minum air putih di cuaca cerah ini." },
+                    { situation: "Permintaan sangat sopan", en: "Could you please lower your voice after 10 PM?", id: "Bisakah Anda mengecilkan suara setelah jam 10 malam?" }
                 ],
                 quickResponses: [
                     {
@@ -3724,6 +3911,13 @@
                         id: "Selama Nyepi, semua orang wajib tetap di dalam dan meredupkan lampu.",
                         formula: [{ text: "During Nyepi, everyone must", fixed: true }, { text: "[Aturan Wajib]", fixed: false }],
                         tip: "Gunakan 'must' untuk aturan adat/hukum yang wajib dipatuhi."
+                    },
+                    {
+                        guest: "Pertanyaan: \"What should we bring for the morning rice field walk?\"",
+                        staff: "You should wear comfortable walking shoes and bring a hat.",
+                        id: "Anda sebaiknya memakai sepatu jalan yang nyaman dan membawa topi.",
+                        formula: [{ text: "You should", fixed: true }, { text: "[Saran Praktis]", fixed: false }],
+                        tip: "Gunakan 'should' untuk saran ramah yang membantu kenyamanan tamu."
                     }
                 ],
                 quizzes: [
@@ -3740,6 +3934,7 @@
                 goal: "Menceritakan pengalaman hidup (pernah/belum pernah) dan tindakan yang baru saja selesai dan hasilnya masih terasa sekarang.",
                 wordBank: [
                     { en: "Have / Has + Verb 3", id: "Sudah / Telah / Pernah" },
+                    { en: "Been / Tried / Seen / Done", id: "Irregular V3 (Pernah ke / Mencoba / Melihat / Melakukan)" },
                     { en: "Already / Just / Yet", id: "Sudah / Baru saja / Belum" },
                     { en: "Ever / Never", id: "Pernah / Tidak pernah (pengalaman hidup)" },
                     { en: "For / Since", id: "Selama (durasi: for 3 years) / Sejak (titik awal: since 2023)" }
@@ -3759,9 +3954,10 @@
                     }
                 ],
                 keyPhrases: [
-                    { situation: "Menanyakan pengalaman", en: "Have you ever been to Bali before?", id: "Apakah Anda pernah ke Bali sebelumnya?" },
-                    { situation: "Pekerjaan selesai", en: "I have already cleaned your room.", id: "Saya sudah membersihkan kamar Anda." },
-                    { situation: "Baru saja terjadi", en: "Your taxi has just arrived at the lobby.", id: "Taksi Anda baru saja tiba di lobi." }
+                    { situation: "Menanyakan pengalaman", en: "Have you ever been to East Bali before?", id: "Apakah Anda pernah ke Bali Timur sebelumnya?" },
+                    { situation: "Pekerjaan selesai", en: "I have already cleaned and refreshed your pavilion.", id: "Saya sudah membersihkan dan merapikan paviliun Anda." },
+                    { situation: "Baru saja terjadi", en: "Your taxi has just arrived at the lobby.", id: "Taksi Anda baru saja tiba di lobi." },
+                    { situation: "Durasi bekerja", en: "I have worked at Kaura in Manggis for three years.", id: "Saya sudah bekerja di Kaura di Manggis selama tiga tahun." }
                 ],
                 quickResponses: [
                     {
@@ -3770,17 +3966,24 @@
                         id: "Ya, taksi Anda baru saja tiba di lobi.",
                         formula: [{ text: "Yes, your taxi has just", fixed: true }, { text: "[Verb 3]", fixed: false }],
                         tip: "'Has just + V3' menunjukkan kejadian yang baru saja terjadi beberapa detik/menit lalu."
+                    },
+                    {
+                        guest: "Pertanyaan: \"How long have you worked here?\"",
+                        staff: "I have worked here since 2023, and I love meeting guests from around the world.",
+                        id: "Saya sudah bekerja di sini sejak 2023, dan saya senang bertemu tamu dari seluruh dunia.",
+                        formula: [{ text: "I have worked here since", fixed: true }, { text: "[Tahun]", fixed: false }],
+                        tip: "Gunakan 'since' jika menyebut tahun spesifik."
                     }
                 ],
                 quizzes: [
                     { type: "mcq", question: "_____ you ever tried Balinese Lawar?", options: ["Have", "Has", "Did"], answer: 0 },
                     { type: "mcq", question: "She _____ already finished her work.", options: ["has", "have", "is"], answer: 0 },
-                    { type: "mcq", question: "I have lived in Bali _____ 2020.", options: ["since", "for", "yet"], answer: 0 },
+                    { type: "mcq", question: "I have lived in Manggis _____ 2020.", options: ["since", "for", "yet"], answer: 0 },
                     { type: "wordbank", question: "Susun kalimat informasi taksi baru saja tiba:", words: ["Your", "taxi", "has", "just", "arrived", "at", "the", "lobby."], answerText: "Your taxi has just arrived at the lobby." }
                 ]
             },
 
-            // ================= TAHAP 4: PRO FLUENCY & SURVIVAL BOOSTERS (30-33) =================
+            // ================= TAHAP 4: PRO FLUENCY & SURVIVAL BOOSTERS (30-36) =================
             {
                 id: 30, track: "lvl4", code: "Module 30", shortTitle: "Essential Words",
                 title: "Essential Words: 30 Kosakata Inti Percakapan Harian",
@@ -3813,9 +4016,10 @@
                     }
                 ],
                 keyPhrases: [
-                    { situation: "Mencari barang", en: "I am looking for my room key.", id: "Saya sedang mencari kunci kamar saya." },
-                    { situation: "Memastikan kesiapan", en: "Everything is ready.", id: "Semuanya sudah siap." },
-                    { situation: "Menawarkan bantuan lain", en: "Do you need anything else?", id: "Apakah Anda butuh hal lain?" }
+                    { situation: "Mencari barang", en: "I am looking for my room key and phone charger.", id: "Saya sedang mencari kunci kamar dan pengisi daya ponsel saya." },
+                    { situation: "Memastikan kesiapan", en: "Everything is ready for your morning tour.", id: "Semuanya sudah siap untuk tur pagi Anda." },
+                    { situation: "Menawarkan bantuan lain", en: "Do you need anything else at the moment?", id: "Apakah Anda butuh hal lain saat ini?" },
+                    { situation: "Menjelaskan situasi sebenarnya", en: "Actually, the beach is only ten minutes away from here.", id: "Sebenarnya, pantainya hanya sepuluh menit dari sini." }
                 ],
                 quickResponses: [
                     {
@@ -3824,6 +4028,13 @@
                         id: "Tentu saja! Tunggu sebentar, saya akan cek jadwalnya untuk Anda.",
                         formula: [{ text: "Of course! Wait a moment, I will check", fixed: true }, { text: "[information / schedule]", fixed: false }],
                         tip: "Gunakan 'Of course!' dan 'Wait a moment' agar terdengar sigap membantu."
+                    },
+                    {
+                        guest: "Tamu bertanya: \"Is ten minutes enough to pack our bags?\"",
+                        staff: "Yes, ten minutes is enough. Take your time, no rush!",
+                        id: "Ya, sepuluh menit sudah cukup. Santai saja, tidak perlu buru-buru!",
+                        formula: [{ text: "Yes,", fixed: true }, { text: "[Waktu]", fixed: false }, { text: "is enough. Take your time!", fixed: true }],
+                        tip: "'Take your time' membuat tamu merasa nyaman dan tidak tertekan."
                     }
                 ],
                 quizzes: [
@@ -3861,7 +4072,8 @@
                 keyPhrases: [
                     { situation: "Minta diulang pelan", en: "I am sorry, could you please speak a little slower?", id: "Maaf, bisakah Anda berbicara sedikit lebih pelan?" },
                     { situation: "Konfirmasi pemahaman", en: "Do you mean you want to check out at 12?", id: "Apakah maksud Anda ingin check-out jam 12?" },
-                    { situation: "Minta bantuan rekan", en: "One moment please, let me get my colleague to assist you better.", id: "Tunggu sebentar, biar saya panggilkan rekan saya untuk membantu lebih baik." }
+                    { situation: "Minta bantuan rekan", en: "One moment please, let me get my colleague to assist you better.", id: "Tunggu sebentar, biar saya panggilkan rekan saya untuk membantu lebih baik." },
+                    { situation: "Minta menuliskan nama", en: "Could you please spell your last name for me?", id: "Bisakah Anda mengeja nama belakang Anda untuk saya?" }
                 ],
                 quickResponses: [
                     {
@@ -3870,6 +4082,13 @@
                         id: "Maaf, bisakah Anda mengulanginya sedikit lebih pelan?",
                         formula: [{ text: "Do you mean", fixed: true }, { text: "[Tebakan Maksud Tamu]", fixed: false }, { text: "?", fixed: true }],
                         tip: "Gunakan 'Do you mean...' untuk memastikan maksud mereka tanpa menebak-nebak."
+                    },
+                    {
+                        guest: "Situasi: Nama tamu sulit didengar saat check-in.",
+                        staff: "Pardon me, Sir. Could you please spell your name for me?",
+                        id: "Maaf, Pak. Bisakah Anda mengeja nama Anda untuk saya?",
+                        formula: [{ text: "Pardon me. Could you please spell", fixed: true }, { text: "[your name]", fixed: false }, { text: "?", fixed: true }],
+                        tip: "Meminta mengeja ('spell') mencegah kesalahan pencatatan data tamu."
                     }
                 ],
                 quizzes: [
@@ -3909,7 +4128,8 @@
                 keyPhrases: [
                     { situation: "Info terlambat macet", en: "I am sorry I am running late, I am stuck in traffic.", id: "Maaf saya terlambat, saya terjebak macet." },
                     { situation: "Mengubah jadwal", en: "Can we reschedule our pick-up time to 3 PM?", id: "Bisakah kita ubah jadwal penjemputan ke jam 3 sore?" },
-                    { situation: "Meminta bantuan darurat", en: "I lost my bag. Could you help me contact the police?", id: "Tas saya hilang. Bisakah bantu saya menghubungi polisi?" }
+                    { situation: "Meminta bantuan darurat", en: "I lost my bag. Could you help me contact the police?", id: "Tas saya hilang. Bisakah bantu saya menghubungi polisi?" },
+                    { situation: "Info penerbangan tertunda", en: "Our flight is delayed by one hour, so we will arrive later tonight.", id: "Penerbangan kami tertunda satu jam, jadi kami akan tiba lebih malam." }
                 ],
                 quickResponses: [
                     {
@@ -3918,6 +4138,13 @@
                         id: "Jangan khawatir, Pak. Saya akan bantu menelepon kantor polisi sekarang juga.",
                         formula: [{ text: "Do not worry. I will help you", fixed: true }, { text: "[Tindakan Bantuan]", fixed: false }],
                         tip: "Tenangkan tamu dan bantu hubungi pihak berwenang atau maskapai."
+                    },
+                    {
+                        guest: "Tamu menelepon: \"Our flight is delayed by two hours!\"",
+                        staff: "No problem at all! We will update your driver's pick-up schedule.",
+                        id: "Tidak masalah sama sekali! Kami akan perbarui jadwal penjemputan sopir Anda.",
+                        formula: [{ text: "No problem at all! We will update", fixed: true }, { text: "[your schedule / pick-up]", fixed: false }],
+                        tip: "Pastikan tamu tenang bahwa penjemputan akan disesuaikan."
                     }
                 ],
                 quizzes: [
@@ -3957,7 +4184,9 @@
                 ],
                 keyPhrases: [
                     { situation: "Segera kembali", en: "Excuse me for a moment, I will be right back.", id: "Permisi sebentar, saya akan segera kembali." },
-                    { situation: "Terima kasih di awal", en: "Thank you in advance for your help!", id: "Terima kasih sebelumnya atas bantuan Anda!" }
+                    { situation: "Terima kasih di awal", en: "Thank you in advance for your help!", id: "Terima kasih sebelumnya atas bantuan Anda!" },
+                    { situation: "Mengajak bergabung", en: "Feel free to join us for afternoon tea!", id: "Silakan bergabung dengan kami untuk minum teh sore!" },
+                    { situation: "Memberi semangat", en: "Keep up the great work! You are doing amazing.", id: "Pertahankan kerja bagusmu! Kamu melakukannya dengan luar biasa." }
                 ],
                 quickResponses: [
                     {
@@ -3966,13 +4195,184 @@
                         id: "Permisi sebentar, saya akan segera kembali.",
                         formula: [{ text: "Excuse me for a moment, I will be", fixed: true }, { text: "right back", fixed: false }],
                         tip: "Jangan ucapkan 'I want to back' karena 'back' bukan kata kerja."
+                    },
+                    {
+                        guest: "Situasi: Kamu ingin mengajak tamu ikut kelas memasak.",
+                        staff: "Would you like to join us for our Balinese cooking class today?",
+                        id: "Apakah Anda mau bergabung dengan kami untuk kelas memasak Bali hari ini?",
+                        formula: [{ text: "Would you like to join us for", fixed: true }, { text: "[Nama Kegiatan]", fixed: false }, { text: "?", fixed: true }],
+                        tip: "Selalu gunakan 'join us', bukan 'join with us'."
                     }
                 ],
                 quizzes: [
-                    { type: "mcq", question: "Perbaikan yang benar untuk kalimat salah \"I am very boring waiting here\" adalah...", options: ["I am very bored waiting here.", "I am very bore waiting here.", "I very boring waiting here."], answer: 0 },
-                    { type: "mcq", question: "Padanan kata natural untuk ucapan \"Terima kasih sebelumnya\" adalah...", options: ["Thank you in advance", "Thanks before", "Thank you before"], answer: 0 },
+                    { type: "mcq", question: "Spot the Mistake: Perbaikan yang benar untuk kalimat salah \"I am very boring waiting here\" adalah...", options: ["I am very bored waiting here.", "I am very bore waiting here.", "I very boring waiting here."], answer: 0 },
+                    { type: "mcq", question: "Spot the Mistake: Kalimat manakah yang BENAR dan natural?", options: ["Please join us for dinner.", "Please join with us for dinner.", "Thanks before for your help."], answer: 0 },
                     { type: "mcq", question: "Ungkapan natural untuk memberi semangat \"Keep it up!\" sering disalahterjemahkan menjadi...", options: ["Keep spirit!", "Stay strong!", "Good luck!"], answer: 0 },
                     { type: "wordbank", question: "Susun kalimat natural saat izin sebentar:", words: ["Excuse", "me", "for", "a", "moment,", "I", "will", "be", "right", "back."], answerText: "Excuse me for a moment, I will be right back." }
+                ]
+            },
+            {
+                id: 34, track: "lvl4", code: "Module 34", shortTitle: "Numbers & Currency",
+                title: "Numbers & Currency: Membaca Harga Rupiah & Mata Uang Asing",
+                icon: "fa-coins",
+                goal: "Membaca angka ratusan, ribuan, dan jutaan Rupiah dengan lancar serta membantu tamu soal penukaran mata uang asing.",
+                wordBank: [
+                    { en: "Hundred / Thousand / Million", id: "Ratus (100) / Ribu (1.000) / Juta (1.000.000)" },
+                    { en: "Fifty thousand Rupiah", id: "Lima puluh ribu Rupiah (Rp50.000)" },
+                    { en: "Two hundred fifty thousand", id: "Dua ratus lima puluh ribu (Rp250.000)" },
+                    { en: "One million five hundred thousand", id: "Satu juta lima ratus ribu (Rp1.500.000)" },
+                    { en: "Exchange rate / Money changer", id: "Nilai tukar kurs / Tempat penukaran uang" },
+                    { en: "Change / Small bills", id: "Uang kembalian / Uang pecahan kecil" }
+                ],
+                sentenceBuilder: [
+                    {
+                        title: "Membaca Nominal Ribuan & Jutaan Rupiah",
+                        formula: [
+                            { text: "The total is", fixed: true },
+                            { text: "[Angka + hundred]", fixed: false },
+                            { text: "thousand Rupiah.", fixed: true }
+                        ],
+                        tip: "Untuk Rp350.000, baca 'three hundred fifty' dulu baru tambahkan 'thousand Rupiah'.",
+                        exampleEn: "The total is three hundred fifty thousand Rupiah.",
+                        exampleId: "Totalnya tiga ratus lima puluh ribu Rupiah."
+                    }
+                ],
+                keyPhrases: [
+                    { situation: "Menyebutkan harga makanan", en: "A fresh young coconut is forty-five thousand Rupiah.", id: "Satu kelapa muda segar harganya empat puluh lima ribu Rupiah." },
+                    { situation: "Menyebutkan biaya layanan", en: "The private airport transfer is six hundred fifty thousand Rupiah.", id: "Antar-jemput bandara pribadi biayanya enam ratus lima puluh ribu Rupiah." },
+                    { situation: "Menyebutkan nominal jutaan", en: "That package is two million five hundred thousand Rupiah.", id: "Paket tersebut harganya dua juta lima ratus ribu Rupiah." },
+                    { situation: "Menanyakan uang kembalian", en: "Here is your change, fifty thousand Rupiah. Thank you!", id: "Ini uang kembalian Anda, lima puluh ribu Rupiah. Terima kasih!" }
+                ],
+                quickResponses: [
+                    {
+                        guest: "Pertanyaan: \"How much is the extra bed per night?\"",
+                        staff: "It is three hundred fifty thousand Rupiah per night, including breakfast.",
+                        id: "Harganya tiga ratus lima puluh ribu Rupiah per malam, sudah termasuk sarapan.",
+                        formula: [{ text: "It is", fixed: true }, { text: "[Nominal]", fixed: false }, { text: "thousand Rupiah per night.", fixed: true }],
+                        tip: "Ucapkan angka dengan jelas dan sebutkan apa saja yang sudah termasuk."
+                    },
+                    {
+                        guest: "Pertanyaan: \"Where is a safe place to exchange US dollars?\"",
+                        staff: "You should use an authorized money changer or a bank in town.",
+                        id: "Anda sebaiknya menggunakan money changer resmi atau bank di kota.",
+                        formula: [{ text: "You should use an", fixed: true }, { text: "[authorized money changer / bank]", fixed: false }],
+                        tip: "Selalu arahkan tamu ke tempat penukaran resmi berizin."
+                    }
+                ],
+                quizzes: [
+                    { type: "mcq", question: "Bagaimana cara membaca Rp250.000 dalam bahasa Inggris?", options: ["Two hundred fifty thousand Rupiah", "Two fifty million Rupiah", "Twenty-five thousand Rupiah"], answer: 0 },
+                    { type: "mcq", question: "Nominal \"One million five hundred thousand Rupiah\" sama dengan...", options: ["Rp1.500.000", "Rp150.000", "Rp15.000.000"], answer: 0 },
+                    { type: "mcq", audio: true, audioText: "The total bill is seventy-five thousand Rupiah.", question: "Dengarkan audio: Berapa total tagihan yang disebutkan?", options: ["Rp75.000", "Rp57.000", "Rp750.000"], answer: 0 },
+                    { type: "wordbank", question: "Susun kalimat menyebutkan harga berikut:", words: ["The", "total", "is", "three", "hundred", "fifty", "thousand", "Rupiah."], answerText: "The total is three hundred fifty thousand Rupiah." }
+                ]
+            },
+            {
+                id: 35, track: "lvl4", code: "Module 35", shortTitle: "Phone & Messages",
+                title: "Phone & Messages: Etika Telepon & Pesan WhatsApp Sopan",
+                icon: "fa-phone-volume",
+                goal: "Mengangkat telepon dengan salam profesional, meminta penelepon menunggu, dan menulis pesan singkat yang jelas.",
+                wordBank: [
+                    { en: "Speaking / How may I help you?", id: "Sedang berbicara / Ada yang bisa saya bantu?" },
+                    { en: "Hold the line / One moment please", id: "Mohon tunggu sebentar di telepon" },
+                    { en: "Put you through / Transfer", id: "Menyambungkan telepon Anda" },
+                    { en: "Take a message / Call back", id: "Mencatat pesan / Menelepon kembali" },
+                    { en: "Confirm / Booking details", id: "Mengonfirmasi / Rincian pemesanan" }
+                ],
+                sentenceBuilder: [
+                    {
+                        title: "Menjawab Telepon Masuk dengan Profesional",
+                        formula: [
+                            { text: "Good morning, Kaura Front Office,", fixed: true },
+                            { text: "[Nama Anda]", fixed: false },
+                            { text: "speaking. How may I help you?", fixed: true }
+                        ],
+                        tip: "Sebutkan salam, nama tempat/departemen, nama Anda, lalu tawarkan bantuan.",
+                        exampleEn: "Good morning, Kaura Front Office, David speaking. How may I help you?",
+                        exampleId: "Selamat pagi, Kaura Front Office, dengan David. Ada yang bisa saya bantu?"
+                    }
+                ],
+                keyPhrases: [
+                    { situation: "Mengangkat telepon", en: "Good morning, Kaura Front Office, David speaking. How may I help you?", id: "Selamat pagi, Kaura Front Office, dengan David. Ada yang bisa saya bantu?" },
+                    { situation: "Meminta menunggu sebentar", en: "Could you please hold the line for a moment while I check?", id: "Bisakah Anda menunggu sebentar di telepon selagi saya periksa?" },
+                    { situation: "Mencatat pesan", en: "He is away at the moment. May I take a message for him?", id: "Beliau sedang keluar sebentar. Boleh saya catat pesan untuk beliau?" },
+                    { situation: "Konfirmasi lewat WhatsApp", en: "Hello Mr. Wilson, this is Kaura Team confirming your pick-up tomorrow at 9 AM.", id: "Halo Pak Wilson, ini Tim Kaura mengonfirmasi penjemputan Anda besok jam 9 pagi." }
+                ],
+                quickResponses: [
+                    {
+                        guest: "Penelepon: \"Hello, can I speak with the manager, please?\"",
+                        staff: "Certainly. May I ask who is calling, please? One moment while I put you through.",
+                        id: "Tentu. Boleh saya tahu dengan siapa saya berbicara? Tunggu sebentar selagi saya sambungkan.",
+                        formula: [{ text: "May I ask who is calling, please? One moment while I", fixed: true }, { text: "[put you through]", fixed: false }],
+                        tip: "Gunakan 'May I ask who is calling?' bukan 'Who are you?'."
+                    },
+                    {
+                        guest: "Penelepon: \"The signal is breaking up, I cannot hear you.\"",
+                        staff: "I am sorry about the bad connection. Let me send the details via WhatsApp message.",
+                        id: "Mohon maaf atas koneksi yang kurang jelas. Biar saya kirimkan rinciannya lewat pesan WhatsApp.",
+                        formula: [{ text: "Let me send the details via", fixed: true }, { text: "[WhatsApp message / email]", fixed: false }],
+                        tip: "Tawarkan mengirim pesan tertulis jika sinyal telepon terputus-putus."
+                    }
+                ],
+                quizzes: [
+                    { type: "mcq", question: "Cara paling sopan menanyakan identitas penelepon adalah...", options: ["May I ask who is calling, please?", "Who are you?", "What is your name now?"], answer: 0 },
+                    { type: "mcq", question: "Apa arti frasa \"Hold the line\" dalam percakapan telepon?", options: ["Menutup telepon", "Menunggu sebentar di sambungan telepon", "Menekan tombol merah"], answer: 1 },
+                    { type: "mcq", question: "Jika rekan yang dicari sedang tidak di tempat, kita dapat menawarkan...", options: ["May I take a message?", "Call again never.", "I do not care."], answer: 0 },
+                    { type: "wordbank", question: "Susun kalimat pembuka telepon profesional berikut:", words: ["Good", "morning,", "David", "speaking.", "How", "may", "I", "help", "you?"], answerText: "Good morning, David speaking. How may I help you?" }
+                ]
+            },
+            {
+                id: 36, track: "lvl4", code: "Module 36", shortTitle: "Opinions & Reasons",
+                title: "Opinions & Reasons: Menyampaikan Pendapat & Alasan Logis",
+                icon: "fa-lightbulb",
+                goal: "Mengungkapkan pendapat pribadi dengan sopan serta menghubungkan ide menggunakan kata sambung (because, so, however).",
+                wordBank: [
+                    { en: "I think / In my opinion", id: "Menurut saya / Menurut pendapat saya" },
+                    { en: "I agree / That is a great idea", id: "Saya setuju / Itu ide yang bagus" },
+                    { en: "Because / Since", id: "Karena (menjelaskan sebab)" },
+                    { en: "So / Therefore", id: "Jadi / Oleh karena itu (menjelaskan akibat)" },
+                    { en: "However / On the other hand", id: "Namun / Di sisi lain (kontras)" }
+                ],
+                sentenceBuilder: [
+                    {
+                        title: "Menyampaikan Saran + Alasan (Because / So)",
+                        formula: [
+                            { text: "I think you should", fixed: true },
+                            { text: "[Saran]", fixed: false },
+                            { text: "because", fixed: true },
+                            { text: "[Alasan]", fixed: false }
+                        ],
+                        tip: "Menambahkan alasan dengan 'because' membuat rekomendasi Anda terdengar jauh lebih meyakinkan.",
+                        exampleEn: "I think you should leave at 7 AM because traffic gets busy later.",
+                        exampleId: "Menurut saya Anda sebaiknya berangkat jam 7 pagi karena lalu lintas mulai ramai setelahnya."
+                    }
+                ],
+                keyPhrases: [
+                    { situation: "Memberi rekomendasi beralasan", en: "I think you should leave at 7 AM because the road gets busy later.", id: "Menurut saya Anda sebaiknya berangkat jam 7 pagi karena jalanan mulai ramai setelahnya." },
+                    { situation: "Menjelaskan akibat (So)", en: "It rained this morning, so the garden path is a little wet.", id: "Tadi pagi turun hujan, jadi jalan setapak taman agak basah." },
+                    { situation: "Menyampaikan kontras (However)", en: "The hike is quite steep; however, the view from the top is worth it.", id: "Pendakiannya cukup curam; namun, pemandangan dari puncaknya sangat sepadan." },
+                    { situation: "Menyetujui ide rekan", en: "I agree with you. Preparing warm ginger tea is a great idea.", id: "Saya setuju dengan Anda. Menyiapkan teh jahe hangat adalah ide bagus." }
+                ],
+                quickResponses: [
+                    {
+                        guest: "Tamu bertanya: \"Should we visit Nusa Penida today? The waves look big.\"",
+                        staff: "In my opinion, it is better to wait until tomorrow because the sea will be calmer.",
+                        id: "Menurut pendapat saya, lebih baik menunggu sampai besok karena laut akan lebih tenang.",
+                        formula: [{ text: "In my opinion, it is better to", fixed: true }, { text: "[Saran]", fixed: false }, { text: "because", fixed: true }, { text: "[Alasan]", fixed: false }],
+                        tip: "Gunakan 'In my opinion' untuk menyampaikan saran keselamatan dengan halus."
+                    },
+                    {
+                        guest: "Rekan kerja bertanya: \"Should we move the welcome drinks indoors?\"",
+                        staff: "Yes, I agree, because dark clouds are coming.",
+                        id: "Ya, saya setuju, karena awan mendung mulai datang.",
+                        formula: [{ text: "Yes, I agree, because", fixed: true }, { text: "[Alasan]", fixed: false }],
+                        tip: "Gunakan 'I agree' diikuti 'because' untuk mendukung keputusan tim."
+                    }
+                ],
+                quizzes: [
+                    { type: "mcq", question: "We should leave early _____ the airport is about two hours away.", options: ["because", "however", "so"], answer: 0 },
+                    { type: "mcq", question: "The weather is very sunny today, _____ we should bring sunglasses.", options: ["so", "because", "however"], answer: 0 },
+                    { type: "mcq", question: "Ungkapan sopan untuk mengawali pendapat pribadi adalah...", options: ["In my opinion...", "You must listen to me...", "Because I say so..."], answer: 0 },
+                    { type: "wordbank", question: "Susun kalimat pendapat dan alasan berikut:", words: ["I", "think", "you", "should", "leave", "early", "because", "of", "traffic."], answerText: "I think you should leave early because of traffic." }
                 ]
             }
         ];
@@ -6256,15 +6656,25 @@
             } catch (e) {}
         }
 
+        let sharedSfxSynth = null;
+        function getSharedSfxSynth() {
+            if (typeof Tone === 'undefined') return null;
+            if (!sharedSfxSynth) {
+                sharedSfxSynth = new Tone.PolySynth(Tone.Synth, {
+                    maxPolyphony: 6,
+                    oscillator: { type: 'triangle' },
+                    envelope: { attack: 0.008, decay: 0.15, sustain: 0.04, release: 0.14 }
+                }).toDestination();
+                sharedSfxSynth.volume.value = -14;
+            }
+            return sharedSfxSynth;
+        }
+
         function playLaserShotSound(isDestroy = false) {
             try {
-                if (typeof Tone === 'undefined') return;
+                const synth = getSharedSfxSynth();
+                if (!synth) return;
                 if (Tone.context.state !== 'running') Tone.start();
-                const synth = new Tone.Synth({
-                    oscillator: { type: isDestroy ? 'triangle' : 'sawtooth' },
-                    envelope: { attack: 0.005, decay: isDestroy ? 0.16 : 0.06, sustain: 0, release: 0.08 }
-                }).toDestination();
-                synth.volume.value = -14;
                 const t0 = getSafeWbToneTime(0.005);
                 if (isDestroy) {
                     synth.triggerAttackRelease("G5", "16n", t0);
@@ -6336,6 +6746,15 @@
             document.getElementById('wb-emp-count').textContent = wbEmpCharges;
             const inlineEmpEl = document.getElementById('wb-emp-count-inline');
             if (inlineEmpEl) inlineEmpEl.textContent = wbEmpCharges;
+
+            const hasEmp = wbEmpCharges > 0;
+            ['wb-emp-btn', 'wb-emp-inline-btn'].forEach(btnId => {
+                const btn = document.getElementById(btnId);
+                if (!btn) return;
+                btn.disabled = !hasEmp;
+                btn.classList.toggle('opacity-40', !hasEmp);
+                btn.classList.toggle('cursor-not-allowed', !hasEmp);
+            });
 
             const acc = wbTotalKeys > 0 ? Math.round((wbHitKeys / wbTotalKeys) * 100) : 100;
             document.getElementById('wb-accuracy').textContent = `${acc}%`;
@@ -6696,7 +7115,13 @@
                 const e = wbEnemies[i];
                 e.y += e.speed * dt;
                 e.x += e.vx * dt;
-                if (e.x < margin || e.x > w - margin) e.vx *= -1;
+                if (e.x < margin) {
+                    e.x = margin;
+                    e.vx = Math.abs(e.vx);
+                } else if (e.x > w - margin) {
+                    e.x = w - margin;
+                    e.vx = -Math.abs(e.vx);
+                }
                 if (e.hitFlash > 0) e.hitFlash = Math.max(0, e.hitFlash - 4.5 * dt);
 
                 if (e.y >= shipY - 14) {
@@ -7175,33 +7600,23 @@
 
                 <!-- C. SENTENCE BUILDER -->
                 <div id="sec-builder" class="resort-card rounded-3xl p-5 sm:p-7 space-y-4 scroll-mt-32">
-                    <div>
-                        <span class="text-[11px] font-bold uppercase tracking-wider text-resort-gold">Bagian C • Pola Kalimat</span>
-                        <h2 class="font-serif font-bold text-xl sm:text-2xl text-resort-charcoal">Cara Menyusun Kalimat</h2>
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-resort-gold">Bagian C • Pola Kalimat Interaktif</span>
+                            <h2 class="font-serif font-bold text-xl sm:text-2xl text-resort-charcoal">Cara Menyusun Kalimat</h2>
+                            <p class="text-xs sm:text-sm text-stone-600 mt-0.5">Ketuk blok kata atau pilih opsi pada kotak kuning untuk mencoba merangkai kalimatmu sendiri.</p>
+                        </div>
+                        <div class="flex items-center gap-2 text-[11px] font-bold shrink-0">
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-resort-emerald text-white">
+                                <i class="fa-solid fa-lock text-[9px]"></i> Kata Tetap
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-100 text-amber-950 border border-amber-300">
+                                <i class="fa-solid fa-pen text-[9px]"></i> Bisa Diganti
+                            </span>
+                        </div>
                     </div>
-                    <div class="space-y-4">
-                        ${(m.sentenceBuilder || []).map(sb => `
-                            <div class="p-4 sm:p-5 rounded-2xl bg-emerald-50/50 border border-emerald-200 space-y-3">
-                                <h3 class="font-bold text-base text-resort-charcoal">${sb.title}</h3>
-                                <div class="flex flex-wrap items-center gap-1.5">
-                                    ${sb.formula.map(part => `
-                                        <span class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold ${part.fixed ? 'bg-resort-emerald text-white' : 'bg-amber-100 text-amber-950 border border-amber-300'}">
-                                            ${part.text}
-                                        </span>
-                                    `).join('')}
-                                </div>
-                                <p class="text-xs sm:text-sm text-stone-700"><i class="fa-solid fa-lightbulb text-amber-500 mr-1.5"></i>${sb.tip}</p>
-                                <div class="p-3.5 rounded-xl bg-white border border-stone-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                                    <div>
-                                        <p class="font-bold text-sm text-resort-charcoal">${sb.exampleEn}</p>
-                                        <p class="text-xs text-stone-600 mt-0.5">${sb.exampleId}</p>
-                                    </div>
-                                    <button onclick="speakText('${escapeAttr(sb.exampleEn)}', 0.95)" class="btn-pill self-start sm:self-center px-3 py-1.5 rounded-full bg-resort-sand border border-stone-300 text-xs font-bold text-resort-emerald hover:bg-resort-emerald hover:text-white shrink-0">
-                                        <i class="fa-solid fa-volume-high mr-1"></i> Dengar
-                                    </button>
-                                </div>
-                            </div>
-                        `).join('')}
+                    <div class="space-y-5">
+                        ${(m.sentenceBuilder || []).map((sb, sbIdx) => renderInteractiveSentenceBuilder(sb, sbIdx)).join('')}
                     </div>
                 </div>
 
@@ -7281,6 +7696,13 @@
                         <span class="text-xs font-bold uppercase tracking-wider text-resort-gold">${m.code}</span>
                         <h3 class="font-serif font-bold text-xl sm:text-2xl text-resort-charcoal mt-0.5">${m.title}</h3>
                         <p class="text-xs sm:text-sm text-stone-600 mt-1">${m.goal}</p>
+                    </div>
+
+                    <div class="space-y-3">
+                        <h4 class="text-xs font-extrabold uppercase tracking-wider text-resort-emerald">Pola & Rumus Susun Kalimat:</h4>
+                        <div class="space-y-3">
+                            ${(m.sentenceBuilder || []).map((sb, sbIdx) => renderInteractiveSentenceBuilder(sb, sbIdx + 100)).join('')}
+                        </div>
                     </div>
 
                     <div class="space-y-3">
@@ -7683,6 +8105,9 @@
 
                 fb.classList.remove('hidden');
 
+                const isLastQuestion = currentQuestionIdx >= activeLesson.quizzes.length - 1;
+                const nextBtnLabel = isLastQuestion ? 'Lihat Hasil' : 'Lanjut';
+
                 if (isCorrect) {
                     correctCount += 1;
                     playCorrectSound();
@@ -7692,8 +8117,8 @@
                     fbTitle.className = 'font-bold text-sm sm:text-base text-resort-emerald';
                     fbTitle.textContent = 'Jawaban Benar!';
                     fbSub.className = 'text-xs sm:text-sm font-medium leading-snug text-emerald-900';
-                    fbSub.textContent = 'Bagus sekali, lanjut ke soal berikutnya.';
-                    actionBtn.textContent = 'Lanjut';
+                    fbSub.textContent = isLastQuestion ? 'Semua soal selesai! Lihat ringkasan nilaimu.' : 'Bagus sekali, lanjut ke soal berikutnya.';
+                    actionBtn.textContent = nextBtnLabel;
                 } else {
                     playWrongSound();
                     footer.className = 'border-t border-rose-200 p-3.5 sm:p-5 bg-rose-50 transition-colors duration-300 shrink-0';
@@ -7703,7 +8128,7 @@
                     fbTitle.textContent = 'Belum Tepat';
                     fbSub.className = 'text-xs sm:text-sm font-medium leading-snug text-rose-900';
                     fbSub.textContent = `Jawaban yang benar: "${correctDisplay}"`;
-                    actionBtn.textContent = 'Lanjut';
+                    actionBtn.textContent = nextBtnLabel;
                 }
             } else {
                 currentQuestionIdx += 1;
@@ -7762,12 +8187,213 @@
         function speakCurrentPrompt(rate = 0.95) {
             if (!activeLesson) return;
             const q = activeLesson.quizzes[currentQuestionIdx];
-            if (q) speakText(q.question, rate);
+            if (q) speakText(q.audioText || q.question, rate);
         }
 
         // ==========================================
         // AUDIO & MODAL HELPERS
         // ==========================================
+        function parseFormulaBranches(formula) {
+            const branches = [[]];
+            (formula || []).forEach(part => {
+                const raw = String(part.text || '').trim();
+                if (!raw) return;
+                // Pisahkan jika token diawali pemisah perbandingan (=, •, →)
+                if (/^[=•→]/.test(raw) && branches[branches.length - 1].length > 0) {
+                    const cleaned = raw.replace(/^[=•→]\s*/, '').trim();
+                    branches.push([]);
+                    if (cleaned) {
+                        branches[branches.length - 1].push({ text: cleaned, fixed: part.fixed });
+                    }
+                } else {
+                    branches[branches.length - 1].push({ text: raw, fixed: part.fixed });
+                }
+            });
+            return branches.filter(b => b.length > 0);
+        }
+
+        function extractSlotChoices(rawText) {
+            const inner = String(rawText || '').replace(/^\[|\]$/g, '').trim();
+            if (inner.includes('/')) {
+                const parts = inner.split('/').map(s => s.trim()).filter(Boolean);
+                if (parts.length >= 2 && parts.length <= 5) return parts;
+            }
+            return null;
+        }
+
+        function updateSentenceBuilderPreview(uid) {
+            const card = document.getElementById(`sb-card-${uid}`);
+            if (!card) return;
+            const branchEls = card.querySelectorAll('[data-sb-branch]');
+            const builtSentences = [];
+
+            branchEls.forEach(branchEl => {
+                const tokens = [];
+                branchEl.querySelectorAll('[data-sb-token]').forEach(tokEl => {
+                    const val = (tokEl.dataset.sbValue || tokEl.textContent || '').trim();
+                    if (val) tokens.push(val);
+                });
+                let sentence = tokens.join(' ')
+                    .replace(/\s+([?.!,])/g, '$1')
+                    .replace(/\+\s*/g, '')
+                    .replace(/\s+/g, ' ')
+                    .trim();
+                if (sentence) builtSentences.push(sentence);
+            });
+
+            const previewEl = document.getElementById(`sb-live-en-${uid}`);
+            const speakBtn = document.getElementById(`sb-live-speak-${uid}`);
+            const slowBtn = document.getElementById(`sb-live-slow-${uid}`);
+            const combined = builtSentences.join('  •  ');
+            if (previewEl && combined) {
+                previewEl.textContent = combined;
+                if (speakBtn) speakBtn.onclick = () => speakText(builtSentences.join('. '), 0.95);
+                if (slowBtn) slowBtn.onclick = () => speakText(builtSentences.join('. '), 0.65);
+            }
+        }
+
+        function selectSentenceBuilderChip(uid, slotId, choiceValue, btnEl) {
+            const slotEl = document.getElementById(`sb-slot-${uid}-${slotId}`);
+            if (slotEl) {
+                slotEl.dataset.sbValue = choiceValue;
+                slotEl.textContent = choiceValue;
+            }
+            const group = btnEl?.parentElement;
+            if (group) {
+                group.querySelectorAll('button').forEach(b => {
+                    b.className = 'btn-pill px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white text-amber-950 border border-amber-300 hover:bg-amber-100 transition';
+                });
+                btnEl.className = 'btn-pill px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-500 text-white border border-amber-600 shadow-2xs transition';
+            }
+            speakText(choiceValue, 0.95);
+            updateSentenceBuilderPreview(uid);
+        }
+
+        function renderInteractiveSentenceBuilder(sb, uid) {
+            const branches = parseFormulaBranches(sb.formula);
+            const hasComparison = branches.length > 1;
+            let slotCounter = 0;
+            const interactiveSelectors = [];
+
+            const branchesHtml = branches.map((branch, bIdx) => {
+                const tokensHtml = branch.map((part, pIdx) => {
+                    const cleanDisplay = part.text.replace(/^\+\s*|\s*\+$/g, '').trim();
+                    const choices = !part.fixed ? extractSlotChoices(cleanDisplay) : null;
+                    const slotId = slotCounter++;
+                    const defaultVal = choices ? choices[0] : cleanDisplay;
+
+                    if (choices) {
+                        interactiveSelectors.push({ slotId, label: cleanDisplay, choices });
+                    }
+
+                    const connector = pIdx > 0 && !/^[?.!,]/.test(cleanDisplay)
+                        ? `<span class="text-emerald-600/60 font-extrabold text-xs select-none">+</span>`
+                        : '';
+
+                    if (part.fixed) {
+                        return `
+                            ${connector}
+                            <button type="button" onclick="speakText('${escapeAttr(cleanDisplay)}', 0.95)" data-sb-token="1" data-sb-value="${escapeAttr(cleanDisplay)}"
+                                class="btn-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-resort-emerald text-white shadow-2xs hover:bg-emerald-800 inline-flex items-center gap-1.5"
+                                title="Ketuk untuk mendengar pelafalan">
+                                <span>${cleanDisplay}</span>
+                            </button>
+                        `;
+                    } else {
+                        return `
+                            ${connector}
+                            <span id="sb-slot-${uid}-${slotId}" data-sb-token="1" data-sb-value="${escapeAttr(defaultVal)}"
+                                class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-amber-100 text-amber-950 border-2 border-dashed border-amber-400 inline-flex items-center gap-1.5">
+                                <i class="fa-solid fa-pen-to-square text-[10px] text-amber-700"></i>
+                                <span>${defaultVal}</span>
+                            </span>
+                        `;
+                    }
+                }).join('');
+
+                return `
+                    <div data-sb-branch="1" class="${hasComparison ? 'p-3.5 rounded-2xl bg-white/90 border border-emerald-200/90 space-y-2' : ''}">
+                        ${hasComparison ? `
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-resort-emerald block">
+                                Pola ${bIdx + 1} ${bIdx === 0 ? '(Bentuk Pertama)' : '(Bentuk Pembanding)'}:
+                            </span>
+                        ` : ''}
+                        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                            ${tokensHtml}
+                        </div>
+                    </div>
+                `;
+            }).join(hasComparison ? `
+                <div class="flex items-center justify-center my-1">
+                    <span class="px-3 py-0.5 rounded-full bg-emerald-100 text-resort-emerald border border-emerald-300 text-[10px] font-extrabold uppercase tracking-wider">
+                        Bandingkan Dengan / Sama Artinya
+                    </span>
+                </div>
+            ` : '');
+
+            const selectorHtml = interactiveSelectors.length > 0 ? `
+                <div class="p-3 rounded-2xl bg-amber-50/90 border border-amber-200 space-y-2">
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-900 flex items-center gap-1.5">
+                        <i class="fa-solid fa-wand-magic-sparkles text-amber-600"></i> Coba Ganti Kata di Kotak Kuning:
+                    </span>
+                    <div class="space-y-2">
+                        ${interactiveSelectors.map(sel => `
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                ${sel.choices.map((c, cIdx) => `
+                                    <button type="button" onclick="selectSentenceBuilderChip(${uid}, ${sel.slotId}, '${escapeAttr(c)}', this)"
+                                        class="btn-pill px-2.5 py-1 rounded-lg text-[11px] font-bold ${cIdx === 0 ? 'bg-amber-500 text-white border border-amber-600 shadow-2xs' : 'bg-white text-amber-950 border border-amber-300 hover:bg-amber-100'} transition">
+                                        ${c}
+                                    </button>
+                                `).join('')}
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            ` : '';
+
+            return `
+                <div id="sb-card-${uid}" class="p-4 sm:p-5 rounded-2xl bg-emerald-50/55 border border-emerald-200 space-y-3.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <h3 class="font-bold text-base sm:text-lg text-resort-charcoal">${sb.title}</h3>
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-resort-emerald bg-white border border-emerald-200 px-2.5 py-0.5 rounded-full shrink-0">
+                            Rumus #${(uid % 100) + 1}
+                        </span>
+                    </div>
+
+                    <!-- Susunan Blok Rumus Visual -->
+                    <div class="space-y-2">
+                        ${branchesHtml}
+                    </div>
+
+                    <!-- Pilihan Kata Interaktif jika ada opsi [...] -->
+                    ${selectorHtml}
+
+                    <!-- Tips Penggunaan -->
+                    <div class="p-3 rounded-xl bg-amber-50/70 border border-amber-200/80 text-xs sm:text-sm text-stone-800 flex items-start gap-2">
+                        <i class="fa-solid fa-lightbulb text-amber-500 mt-0.5 shrink-0"></i>
+                        <span>${sb.tip}</span>
+                    </div>
+
+                    <!-- Contoh Kalimat & Hasil Rangkaian -->
+                    <div class="p-3.5 sm:p-4 rounded-xl bg-white border border-stone-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="space-y-1">
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-resort-emerald block">Contoh Kalimat Lengkap:</span>
+                            <p id="sb-live-en-${uid}" class="font-bold text-sm sm:text-base text-resort-charcoal">${sb.exampleEn}</p>
+                            <p class="text-xs sm:text-sm text-stone-600">${sb.exampleId}</p>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button id="sb-live-speak-${uid}" type="button" onclick="speakText('${escapeAttr(sb.exampleEn)}', 0.95)" class="btn-pill px-3.5 py-2 rounded-full bg-resort-emerald text-white text-xs font-bold hover:bg-emerald-800 flex items-center gap-1.5">
+                                <i class="fa-solid fa-volume-high"></i> Normal
+                            </button>
+                            <button id="sb-live-slow-${uid}" type="button" onclick="speakText('${escapeAttr(sb.exampleEn)}', 0.65)" class="btn-pill px-3 py-2 rounded-full bg-amber-100 text-amber-950 border border-amber-300 text-xs font-bold hover:bg-amber-200 flex items-center gap-1">
+                                <span>🐢</span> Pelan
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
         function escapeAttr(str) {
             return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;');
         }
@@ -7787,30 +8413,22 @@
 
         function playCorrectSound() {
             try {
-                if (typeof Tone === 'undefined') return;
+                const synth = getSharedSfxSynth();
+                if (!synth) return;
                 if (Tone.context.state !== 'running') Tone.start();
-                const synth = new Tone.Synth({
-                    oscillator: { type: 'triangle' },
-                    envelope: { attack: 0.01, decay: 0.14, sustain: 0.05, release: 0.15 }
-                }).toDestination();
-                synth.volume.value = -14;
-                const now = Tone.now() + 0.01;
+                const now = getSafeWbToneTime(0.01);
                 synth.triggerAttackRelease("C5", "16n", now);
-                synth.triggerAttackRelease("E5", "16n", now + 0.08);
-                synth.triggerAttackRelease("G5", "16n", now + 0.16);
+                synth.triggerAttackRelease("E5", "16n", getSafeWbToneTime(0.08));
+                synth.triggerAttackRelease("G5", "16n", getSafeWbToneTime(0.16));
             } catch (e) {}
         }
 
         function playWrongSound() {
             try {
-                if (typeof Tone === 'undefined') return;
+                const synth = getSharedSfxSynth();
+                if (!synth) return;
                 if (Tone.context.state !== 'running') Tone.start();
-                const synth = new Tone.Synth({
-                    oscillator: { type: 'sine' },
-                    envelope: { attack: 0.01, decay: 0.15, sustain: 0.05, release: 0.2 }
-                }).toDestination();
-                synth.volume.value = -15;
-                synth.triggerAttackRelease("C3", "8n", Tone.now() + 0.01);
+                synth.triggerAttackRelease("C3", "8n", getSafeWbToneTime(0.01));
             } catch (e) {}
         }
 
@@ -7853,6 +8471,7 @@
                 closeBurgerMenu();
                 closeStoryEvalModal();
                 closeDailyHabitsModal();
+                if (activeLesson) closeQuiz();
                 if (wbIsFullscreen) {
                     toggleWordBlasterFullscreen(false);
                     return;
