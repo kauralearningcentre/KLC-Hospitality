@@ -187,11 +187,15 @@
                 </button>
                 <button onclick="switchTab('storytranslate'); closeBurgerMenu();" id="dnav-storytranslate" class="dnav-btn w-full text-left px-4 py-3.5 rounded-2xl text-sm font-bold text-amber-900 bg-amber-100/80 hover:bg-amber-200/80 transition flex items-center gap-3">
                     <i class="fa-solid fa-language w-5 text-center text-base text-resort-gold"></i>
-                    <span>Story Translate (AI)</span>
+                    <span>Story Translate</span>
                 </button>
                 <button onclick="switchTab('wordblaster'); closeBurgerMenu();" id="dnav-wordblaster" class="dnav-btn w-full text-left px-4 py-3.5 rounded-2xl text-sm font-bold text-amber-900 bg-amber-100/80 hover:bg-amber-200/80 transition flex items-center gap-3">
                     <i class="fa-solid fa-jet-fighter-up w-5 text-center text-base text-resort-gold"></i>
                     <span>Word Blaster (Arcade)</span>
+                </button>
+                <button onclick="switchTab('adjectivegame'); closeBurgerMenu();" id="dnav-adjectivegame" class="dnav-btn w-full text-left px-4 py-3.5 rounded-2xl text-sm font-bold text-amber-900 bg-amber-100/80 hover:bg-amber-200/80 transition flex items-center gap-3">
+                    <i class="fa-solid fa-palette w-5 text-center text-base text-resort-gold"></i>
+                    <span>Adjective Match (Kata Sifat)</span>
                 </button>
             </div>
 
@@ -563,7 +567,7 @@
                             <i class="fa-solid fa-rotate-left"></i> Hapus
                         </button>
                         <button id="jumble-hint-btn" onclick="useJumbleHint()" class="btn-pill py-3 px-3 rounded-full bg-amber-100 border border-amber-300 text-amber-950 hover:bg-amber-200 font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition">
-                            <i class="fa-solid fa-lightbulb text-amber-600"></i> <span>Bantuan (3)</span>
+                            <i class="fa-solid fa-lightbulb text-amber-600"></i> <span>Bantuan Huruf</span>
                         </button>
                         <button onclick="nextJumbleWord()" class="btn-pill py-3 px-3 rounded-full bg-resort-emerald text-white hover:bg-emerald-800 font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-2xs">
                             <span>Lewati</span> <i class="fa-solid fa-forward"></i>
@@ -739,6 +743,7 @@
                             <div id="sw-input-row" class="flex flex-col sm:flex-row gap-2.5">
                                 <input type="text" id="sw-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
                                     oninput="handleSpeedWordTyping()"
+                                    onfocus="handleSwMobileInputFocus()"
                                     onkeydown="if(event.key === 'Enter') submitSpeedWordAnswer()"
                                     placeholder="Ketik kata lengkap di sini..."
                                     class="flex-1 min-w-0 px-5 py-3.5 rounded-2xl bg-white border-2 border-stone-300 focus:border-resort-emerald focus:outline-none font-sans font-bold text-base sm:text-lg text-resort-charcoal text-center sm:text-left shadow-2xs uppercase tracking-wider">
@@ -765,11 +770,11 @@
             </div>
         </section>
 
-        <!-- TAB 3D: STORY TRANSLATE MINIGAME (TERJEMAH CERITA EN -> ID + AI CHECKER) -->
+        <!-- TAB 3D: STORY TRANSLATE MINIGAME (TERJEMAH CERITA EN -> ID) -->
         <section id="tab-storytranslate" class="tab-content hidden">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5">
                 <div>
-                    <span class="text-xs font-bold uppercase tracking-widest text-resort-gold">Mini-Game • AI Meaning Evaluator</span>
+                    <span class="text-xs font-bold uppercase tracking-widest text-resort-gold">Mini-Game • Meaning Evaluator</span>
                     <h2 class="font-serif font-bold text-2xl sm:text-3xl text-resort-charcoal mt-1">Story Translate: Terjemah Cerita</h2>
                     <p class="text-stone-700 text-sm mt-1">Terjemahkan cerita bahasa Inggris ke bahasa Indonesia dengan gayamu sendiri. Lulus jika keutuhan makna mencapai <b>80% – 100%</b>!</p>
                 </div>
@@ -934,35 +939,35 @@
             <!-- Arena Permainan Word Blaster -->
             <div id="wb-arena-container" class="max-w-3xl mx-auto rounded-3xl bg-[#050814] text-slate-100 p-3 sm:p-5 border border-slate-800 shadow-xl space-y-3">
                 <!-- BAR ATAS KHUSUS MODE FULL SCREEN -->
-                <div id="wb-fs-header" class="hidden items-center justify-between gap-2 pb-1">
-                    <div class="flex items-center gap-2 min-w-0">
-                        <span class="w-7 h-7 rounded-full bg-resort-emerald text-amber-300 flex items-center justify-center text-xs border border-emerald-500/40 shrink-0">
+                <div id="wb-fs-header" class="hidden items-center justify-between gap-2 shrink-0">
+                    <div class="flex items-center gap-1.5 min-w-0">
+                        <span class="w-6 h-6 rounded-full bg-resort-emerald text-amber-300 flex items-center justify-center text-[11px] border border-emerald-500/40 shrink-0">
                             <i class="fa-solid fa-jet-fighter-up"></i>
                         </span>
-                        <span class="font-serif font-extrabold text-sm text-white truncate">Word Blaster • Layar Penuh</span>
+                        <span class="font-serif font-extrabold text-xs sm:text-sm text-white truncate">Word Blaster</span>
                     </div>
-                    <button onclick="toggleWordBlasterFullscreen(false)" aria-label="Keluar Layar Penuh" class="btn-pill px-3 py-1.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/40 text-rose-200 font-bold text-xs flex items-center gap-1.5 shrink-0">
+                    <button onclick="toggleWordBlasterFullscreen(false)" aria-label="Keluar Layar Penuh" class="btn-pill px-2.5 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/40 text-rose-200 font-bold text-[11px] flex items-center gap-1 shrink-0">
                         <i class="fa-solid fa-compress"></i> <span>Keluar</span>
                     </button>
                 </div>
 
                 <!-- HUD SKOR & WAVE -->
-                <div class="grid grid-cols-4 gap-1.5 sm:gap-2.5 shrink-0">
-                    <div class="bg-slate-900/90 border border-slate-800 rounded-2xl px-2.5 py-2 text-center">
-                        <span class="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Wave</span>
-                        <span id="wb-wave" class="font-serif font-extrabold text-base sm:text-xl text-emerald-400">1</span>
+                <div id="wb-hud-grid" class="grid grid-cols-4 gap-1.5 sm:gap-2.5 shrink-0">
+                    <div class="bg-slate-900/90 border border-slate-800 rounded-xl px-2 py-1 sm:py-2 text-center">
+                        <span class="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-slate-400 block leading-none">Wave</span>
+                        <span id="wb-wave" class="font-serif font-extrabold text-sm sm:text-xl text-emerald-400 leading-tight">1</span>
                     </div>
-                    <div class="bg-slate-900/90 border border-slate-800 rounded-2xl px-2.5 py-2 text-center">
-                        <span class="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Combo</span>
-                        <span id="wb-combo" class="font-serif font-extrabold text-base sm:text-xl text-amber-300">0</span>
+                    <div class="bg-slate-900/90 border border-slate-800 rounded-xl px-2 py-1 sm:py-2 text-center">
+                        <span class="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-slate-400 block leading-none">Combo</span>
+                        <span id="wb-combo" class="font-serif font-extrabold text-sm sm:text-xl text-amber-300 leading-tight">0</span>
                     </div>
-                    <div class="bg-slate-900/90 border border-slate-800 rounded-2xl px-2.5 py-2 text-center">
-                        <span class="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Skor</span>
-                        <span id="wb-score" class="font-serif font-extrabold text-base sm:text-xl text-sky-300">0</span>
+                    <div class="bg-slate-900/90 border border-slate-800 rounded-xl px-2 py-1 sm:py-2 text-center">
+                        <span class="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-slate-400 block leading-none">Skor</span>
+                        <span id="wb-score" class="font-serif font-extrabold text-sm sm:text-xl text-sky-300 leading-tight">0</span>
                     </div>
-                    <div class="bg-slate-900/90 border border-slate-800 rounded-2xl px-2.5 py-2 text-center">
-                        <span class="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Rekor</span>
-                        <span id="wb-best" class="font-serif font-extrabold text-base sm:text-xl text-amber-400">0</span>
+                    <div class="bg-slate-900/90 border border-slate-800 rounded-xl px-2 py-1 sm:py-2 text-center">
+                        <span class="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-slate-400 block leading-none">Rekor</span>
+                        <span id="wb-best" class="font-serif font-extrabold text-sm sm:text-xl text-amber-400 leading-tight">0</span>
                     </div>
                 </div>
 
@@ -1050,30 +1055,138 @@
                 </div>
 
                 <!-- KONTROL MOBILE-FRIENDLY DI BAGIAN BAWAH -->
-                <div class="bg-slate-900/95 border border-slate-800 rounded-2xl p-2.5 sm:p-3 space-y-2 shrink-0">
-                    <div class="relative w-full">
-                        <i class="fa-solid fa-language absolute left-3.5 top-1/2 -translate-y-1/2 text-amber-300 text-base"></i>
-                        <input type="text" id="wb-mobile-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
-                            oninput="handleWordBlasterMobileInput(this)"
-                            onfocus="handleWbMobileInputFocus()"
-                            placeholder="Ketik arti bahasa Indonesianya di sini..."
-                            class="w-full pl-10 pr-4 py-3 sm:py-3.5 rounded-xl bg-slate-950 border-2 border-slate-700 focus:border-amber-400 focus:outline-none font-mono font-bold text-sm sm:text-base text-white placeholder:text-slate-500 uppercase tracking-wider">
+                <div id="wb-bottom-controls" class="bg-slate-900/95 border border-slate-800 rounded-2xl p-2 sm:p-3 space-y-1.5 sm:space-y-2 shrink-0">
+                    <div class="flex items-center gap-1.5">
+                        <div class="relative flex-1 min-w-0">
+                            <i class="fa-solid fa-language absolute left-3 top-1/2 -translate-y-1/2 text-amber-300 text-sm"></i>
+                            <input type="text" id="wb-mobile-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+                                oninput="handleWordBlasterMobileInput(this)"
+                                onfocus="handleWbMobileInputFocus()"
+                                placeholder="Ketik arti Indonesianya..."
+                                class="w-full pl-9 pr-3 py-2 sm:py-3 rounded-xl bg-slate-950 border-2 border-slate-700 focus:border-amber-400 focus:outline-none font-mono font-bold text-sm sm:text-base text-white placeholder:text-slate-500 uppercase tracking-wider">
+                        </div>
+                        <button onclick="triggerWordBlasterEmp()" id="wb-emp-inline-btn" class="btn-pill px-2.5 py-2 sm:py-3 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-300 font-bold text-xs flex items-center justify-center gap-1 shrink-0" title="Gunakan EMP">
+                            <i class="fa-solid fa-burst"></i> <span>EMP(<b id="wb-emp-count-inline">2</b>)</span>
+                        </button>
                     </div>
 
-                    <div class="grid grid-cols-3 gap-2">
-                        <button onclick="toggleWordBlasterMusic()" id="wb-bgm-btn" class="btn-pill py-2.5 px-3 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-300 font-bold text-xs flex items-center justify-center gap-1.5">
+                    <div id="wb-secondary-controls" class="grid grid-cols-3 gap-1.5 sm:gap-2">
+                        <button onclick="toggleWordBlasterMusic()" id="wb-bgm-btn" class="btn-pill py-2 px-2.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-300 font-bold text-[11px] sm:text-xs flex items-center justify-center gap-1.5">
                             <i class="fa-solid fa-volume-high"></i> <span>Musik: On</span>
                         </button>
-                        <button onclick="triggerWordBlasterEmp()" id="wb-emp-btn" class="btn-pill py-2.5 px-3 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-300 font-bold text-xs flex items-center justify-center gap-1.5">
+                        <button onclick="triggerWordBlasterEmp()" id="wb-emp-btn" class="btn-pill py-2 px-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-300 font-bold text-[11px] sm:text-xs flex items-center justify-center gap-1.5">
                             <i class="fa-solid fa-burst"></i> <span>EMP (<b id="wb-emp-count">2</b>)</span>
                         </button>
-                        <button onclick="toggleWordBlasterPause()" id="wb-pause-btn" class="btn-pill py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-slate-200 font-bold text-xs flex items-center justify-center gap-1.5">
+                        <button onclick="toggleWordBlasterPause()" id="wb-pause-btn" class="btn-pill py-2 px-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-slate-200 font-bold text-[11px] sm:text-xs flex items-center justify-center gap-1.5">
                             <i class="fa-solid fa-pause"></i> <span>Jeda</span>
                         </button>
                     </div>
-                    <div class="flex justify-end">
+                    <div id="wb-fs-toggle-wrap" class="flex justify-end">
                         <button onclick="toggleWordBlasterFullscreen()" id="wb-fs-toggle-btn" class="btn-pill w-full py-2 px-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/30 text-emerald-300 font-bold text-xs flex items-center justify-center gap-1.5">
                             <i class="fa-solid fa-expand"></i> <span>Mode Layar Penuh (Anti-Terpotong Keyboard HP)</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3F: ADJECTIVE MATCH MINIGAME (KATA SIFAT, LAWAN KATA & KONTEKS) -->
+        <section id="tab-adjectivegame" class="tab-content hidden">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-resort-gold">Mini-Game • Describing Things & People</span>
+                    <h2 class="font-serif font-bold text-2xl sm:text-3xl text-resort-charcoal mt-1">Adjective Match: Kata Sifat</h2>
+                    <p class="text-stone-700 text-sm mt-1">Latih kosakata kata sifat (<i>adjectives</i>) untuk menggambarkan kamar, makanan, cuaca, dan pelayanan tamu!</p>
+                </div>
+
+                <!-- Filter Mode & Kategori -->
+                <div class="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
+                    <select id="adj-mode-select" onchange="initAdjectiveGame(true)" aria-label="Adjective Practice Mode" class="w-full sm:w-auto px-4 py-3 bg-white border border-stone-300 rounded-2xl font-bold text-xs sm:text-sm text-resort-charcoal focus:outline-none focus:border-resort-emerald shadow-2xs">
+                        <option value="mixed" selected>Mode: Mixed Challenge</option>
+                        <option value="opposite">Opposite (Antonym)</option>
+                        <option value="synonym">Similar Meaning (Synonym)</option>
+                        <option value="context">Fill in the Blank</option>
+                    </select>
+                    <select id="adj-cat-select" onchange="initAdjectiveGame(true)" aria-label="Adjective Category" class="w-full sm:w-auto px-4 py-3 bg-white border border-stone-300 rounded-2xl font-bold text-xs sm:text-sm text-resort-charcoal focus:outline-none focus:border-resort-emerald shadow-2xs">
+                        <option value="all" selected>All Topics (Hospitality & Daily)</option>
+                        <option value="hosp">Topic: Hotel & Service</option>
+                        <option value="food">Topic: Food & Drinks</option>
+                        <option value="daily">Topic: Weather & Daily Life</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Arena Permainan Adjective Match -->
+            <div class="max-w-2xl mx-auto">
+                <div class="resort-card rounded-3xl p-5 sm:p-8 space-y-5 relative overflow-hidden">
+                    <!-- Top Status Bar -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-stone-200">
+                        <div class="flex items-center gap-1.5">
+                            <span id="adj-type-badge" class="text-[11px] font-bold uppercase tracking-wider text-resort-emerald bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">
+                                Opposite (Antonym)
+                            </span>
+                            <span id="adj-cat-badge" class="hidden sm:inline-block text-[11px] font-bold uppercase tracking-wider text-stone-600 bg-stone-100 border border-stone-200 px-2.5 py-1 rounded-full">
+                                Hospitality
+                            </span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="inline-flex items-center gap-1 text-xs font-bold text-amber-900 bg-amber-100 border border-amber-300 px-3 py-1 rounded-full">
+                                <i class="fa-solid fa-fire text-amber-600"></i> Streak: <b id="adj-streak">0</b>
+                            </span>
+                            <span class="inline-flex items-center gap-1 text-xs font-bold text-resort-emerald bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">
+                                <i class="fa-solid fa-star"></i> Score: <b id="adj-score">0</b>
+                            </span>
+                            <span class="hidden sm:inline-flex items-center gap-1 text-xs font-bold text-stone-700 bg-stone-100 border border-stone-300 px-3 py-1 rounded-full">
+                                <i class="fa-solid fa-trophy text-resort-gold"></i> Best: <b id="adj-best">0</b>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Kartu Pertanyaan -->
+                    <div class="p-5 sm:p-6 rounded-2xl bg-resort-sand border border-stone-200/90 text-center space-y-3">
+                        <span id="adj-prompt-label" class="text-xs font-bold uppercase tracking-wider text-stone-500 block">
+                            Choose the opposite of this adjective:
+                        </span>
+
+                        <h3 id="adj-prompt-main" class="font-serif font-extrabold text-2xl sm:text-3xl text-resort-charcoal leading-snug">
+                            Clean
+                        </h3>
+                        <p id="adj-prompt-sub" class="text-xs sm:text-sm font-semibold text-stone-600">
+                            (Free from dirt, marks, or stains)
+                        </p>
+                        <div id="adj-audio-controls" class="flex items-center justify-center gap-2 pt-1">
+                            <button onclick="speakAdjectivePrompt(0.95)" class="btn-pill px-4 py-2 rounded-full bg-white text-resort-emerald border border-stone-300 hover:bg-resort-emerald hover:text-white text-xs font-bold flex items-center gap-1.5 transition">
+                                <i class="fa-solid fa-volume-high"></i> Listen
+                            </button>
+                            <button onclick="speakAdjectivePrompt(0.65)" class="btn-pill px-3.5 py-2 rounded-full bg-amber-50 text-amber-950 border border-amber-300 hover:bg-amber-100 text-xs font-bold flex items-center gap-1 transition">
+                                <span>🐢</span> Slow
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Pilihan Jawaban (4 Kartu Besar Mobile-Friendly) -->
+                    <div id="adj-options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <!-- Diisi via JS -->
+                    </div>
+
+                    <!-- Feedback & Penjelasan Contoh Kalimat -->
+                    <div id="adj-feedback-box" class="hidden p-4 rounded-2xl border-2 space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <span id="adj-fb-title" class="font-bold text-sm sm:text-base"></span>
+                            <button onclick="speakAdjectiveExample()" class="btn-pill px-3 py-1.5 rounded-full bg-white border border-stone-300 text-xs font-bold text-resort-emerald hover:bg-resort-emerald hover:text-white shrink-0">
+                                <i class="fa-solid fa-volume-high mr-1"></i> Example
+                            </button>
+                        </div>
+                        <p id="adj-fb-example" class="text-xs sm:text-sm font-medium leading-relaxed"></p>
+                    </div>
+
+                    <!-- Tombol Lanjut / Lewati -->
+                    <div class="flex items-center justify-between gap-2.5 pt-3 border-t border-stone-200">
+                        <button onclick="initAdjectiveGame(true)" class="btn-pill px-4 py-3 rounded-full bg-white border border-stone-300 text-stone-700 hover:bg-stone-100 font-bold text-xs sm:text-sm flex items-center gap-1.5">
+                            <i class="fa-solid fa-rotate-left"></i> Reset Score
+                        </button>
+                        <button id="adj-next-btn" onclick="nextAdjectiveQuestion()" class="btn-pill px-6 py-3 rounded-full bg-resort-emerald text-white hover:bg-emerald-800 font-bold text-xs sm:text-sm flex items-center gap-1.5 shadow-2xs">
+                            <span>Next Question</span> <i class="fa-solid fa-arrow-right"></i>
                         </button>
                     </div>
                 </div>
@@ -1267,7 +1380,7 @@
                             <div>
                                 <h3 class="font-bold text-sm sm:text-base text-amber-950"><i class="fa-solid fa-language text-resort-gold mr-1.5"></i> Story Translate</h3>
                                 <p class="text-xs sm:text-sm text-stone-700 mt-1 leading-relaxed">
-                                    Terjemahkan 20 cerita tentang suasana Kaura Manggis & keseharian ke bahasa Indonesia dengan gayamu sendiri. <b>AI</b> menilai keutuhan makna (lulus <b>80%–100%</b>)!
+                                    Terjemahkan 20 cerita tentang suasana Kaura Manggis & keseharian ke bahasa Indonesia dengan gayamu sendiri. Sistem akan menilai keutuhan makna (lulus <b>80%–100%</b>)!
                                 </p>
                             </div>
                             <button onclick="switchTab('storytranslate')" class="btn-pill self-start px-4 py-2.5 rounded-full bg-resort-emerald text-white text-xs font-bold hover:bg-emerald-800 transition">
@@ -1283,6 +1396,17 @@
                             </div>
                             <button onclick="switchTab('wordblaster')" class="btn-pill self-start px-4 py-2.5 rounded-full bg-resort-emerald text-white text-xs font-bold hover:bg-emerald-800 transition">
                                 Main Word Blaster →
+                            </button>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 flex flex-col justify-between gap-3 sm:col-span-2">
+                            <div>
+                                <h3 class="font-bold text-sm sm:text-base text-amber-950"><i class="fa-solid fa-palette text-resort-gold mr-1.5"></i> Adjective Match (Kata Sifat)</h3>
+                                <p class="text-xs sm:text-sm text-stone-700 mt-1 leading-relaxed">
+                                    Latih kosakata kata sifat (<i>adjectives</i>) dalam 100% bahasa Inggris lewat tantangan lawan kata (<i>Opposite</i>), persamaan makna (<i>Synonym</i>), dan melengkapi kalimat (<i>Fill in the Blank</i>)!
+                                </p>
+                            </div>
+                            <button onclick="switchTab('adjectivegame')" class="btn-pill self-start px-4 py-2.5 rounded-full bg-resort-emerald text-white text-xs font-bold hover:bg-emerald-800 transition">
+                                Main Adjective Match →
                             </button>
                         </div>
                     </div>
@@ -1650,58 +1774,6 @@
         import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, doc, setDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-        // ==========================================
-        // BACKGROUND VISITOR & TIME-SPENT TRACKING
-        // ==========================================
-        let db = null;
-        let auth = null;
-        let currentUser = null;
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'kaura-complete-academy';
-        const sessionId = 'sess_' + Date.now() + '_' + Math.random().toString(36).substring(2, 8);
-        const sessionStartTime = Date.now();
-        let activeSecondsSpent = 0;
-        let lastActiveTabName = 'Hospitality Module';
-        let currentTrackedModule = '';
-        const moduleSecondsMap = {};
-
-        const GSHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbyJR6MpxoLbEx_u9uwEyvnMflBdR2r6V6T82-g6FDxFdH5GNYPVkrQGDbF135HfUjTG/exec";
-
-        function formatModuleHistoryWithDuration() {
-            const entries = Object.entries(moduleSecondsMap);
-            if (entries.length === 0) return '';
-            return entries
-                .map(([modName, secs]) => `${modName} (${formatDurationIndo(secs)})`)
-                .join(', ');
-        }
-
-        async function sendSessionToGoogleSheet() {
-            if (!GSHEET_WEBHOOK_URL) return;
-            const payload = {
-                sessionId: sessionId,
-                visitorId: currentUser ? currentUser.uid : 'guest_browser',
-                tanggal: new Date(sessionStartTime).toLocaleDateString('id-ID'),
-                jamMasuk: new Date(sessionStartTime).toLocaleTimeString('id-ID'),
-                terakhirAktif: new Date().toLocaleTimeString('id-ID'),
-                durasiDetik: activeSecondsSpent,
-                durasiTeks: formatDurationIndo(activeSecondsSpent),
-                halamanTerakhir: lastActiveTabName,
-                perangkat: /Mobi|Android|iPhone/i.test(navigator.userAgent) ? 'Mobile HP' : 'Desktop / Laptop',
-                modulDibaca: currentTrackedModule,
-                rincianWaktuModul: formatModuleHistoryWithDuration()
-            };
-
-            try {
-                await fetch(GSHEET_WEBHOOK_URL, {
-                    method: 'POST',
-                    mode: 'no-cors',
-                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                    body: JSON.stringify(payload)
-                });
-            } catch (err) {
-                console.warn('Google Sheets sync warning:', err);
-            }
-        }
-
         function formatDurationIndo(totalSec) {
             const sec = Math.max(0, Math.floor(totalSec));
             const hrs = Math.floor(sec / 3600);
@@ -1709,6 +1781,76 @@
             const remSec = sec % 60;
             if (hrs > 0) return `${hrs}j ${mins}m`;
             return `${mins}m ${remSec}d`;
+        }
+
+        const GOOGLE_SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbyJR6MpxoLbEx_u9uwEyvnMflBdR2r6V6T82-g6FDxFdH5GNYPVkrQGDbF135HfUjTG/exec";
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'kaura-learning-centre';
+        const sessionId = 'sess_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
+        const sessionStartTime = Date.now();
+        const sessionStartDate = new Date(sessionStartTime);
+        const jamMasukStr = sessionStartDate.toTimeString().slice(0, 8);
+        const tanggalStr = sessionStartDate.toISOString().slice(0, 10);
+
+        let auth = null;
+        let db = null;
+        let currentUser = null;
+        let activeSecondsSpent = 0;
+        let lastActiveTabName = 'Hospitality Module';
+        let currentTrackedModule = '';
+        let moduleSecondsMap = {};
+        let isSendingSheet = false;
+
+        function getLocalVisitorId() {
+            try {
+                let vid = localStorage.getItem('kaura_visitor_id');
+                if (!vid) {
+                    vid = 'vis_' + Math.random().toString(36).slice(2, 10);
+                    localStorage.setItem('kaura_visitor_id', vid);
+                }
+                return vid;
+            } catch (e) {
+                return 'vis_guest';
+            }
+        }
+
+        function sendSessionToGoogleSheet() {
+            if (!GOOGLE_SHEET_WEBHOOK_URL || isSendingSheet) return;
+            isSendingSheet = true;
+
+            const now = new Date();
+            const rincianList = Object.entries(moduleSecondsMap).map(
+                ([modName, sec]) => `${modName} (${formatDurationIndo(sec)})`
+            );
+
+            const payload = {
+                sessionId: sessionId,
+                visitorId: currentUser ? currentUser.uid : getLocalVisitorId(),
+                tanggal: tanggalStr,
+                jamMasuk: jamMasukStr,
+                terakhirAktif: now.toTimeString().slice(0, 8),
+                durasiDetik: activeSecondsSpent,
+                durasiTeks: formatDurationIndo(activeSecondsSpent),
+                halamanTerakhir: lastActiveTabName,
+                perangkat: /Mobi|Android|iPhone/i.test(navigator.userAgent) ? 'Mobile HP' : 'Desktop / Laptop',
+                modulDibaca: currentTrackedModule,
+                rincianWaktuModul: rincianList.join(', ')
+            };
+
+            try {
+                fetch(GOOGLE_SHEET_WEBHOOK_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    keepalive: true,
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payload)
+                })
+                .catch(() => {})
+                .finally(() => {
+                    isSendingSheet = false;
+                });
+            } catch (err) {
+                isSendingSheet = false;
+            }
         }
 
         window.updateTrackedTab = function(label, moduleLabel = null) {
@@ -4096,6 +4238,12 @@
                 title: "Penembak Kosakata Ulung!",
                 desc: "Kamu berhasil mencapai Wave 3 di Word Blaster! Refleks menerjemahkan bahasa Inggrismu makin cepat dan akurat!",
                 icon: "fa-jet-fighter-up"
+            },
+            adj_5: {
+                badge: "5 Kata Sifat Tepat!",
+                title: "Jago Mendeskripsikan!",
+                desc: "5 soal kata sifat beruntun berhasil kamu jawab! Kamu makin luwes menggambarkan suasana, kamar, dan makanan dalam bahasa Inggris!",
+                icon: "fa-palette"
             }
         };
 
@@ -4229,8 +4377,58 @@
             unlockedMilestones: [],
             passedStories: [],
             swBestScore: 0,
-            wbBestScore: 0
+            wbBestScore: 0,
+            adjBestScore: 0
         };
+
+        const STORAGE_KEY = 'kaura_learning_centre_state_v1';
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && typeof parsed === 'object') {
+                        userState = {
+                            completedModules: Array.isArray(parsed.completedModules) ? parsed.completedModules : [],
+                            unlockedMilestones: Array.isArray(parsed.unlockedMilestones) ? parsed.unlockedMilestones : [],
+                            passedStories: Array.isArray(parsed.passedStories) ? parsed.passedStories : [],
+                            swBestScore: Number(parsed.swBestScore) || 0,
+                            wbBestScore: Number(parsed.wbBestScore) || 0,
+                            adjBestScore: Number(parsed.adjBestScore) || 0
+                        };
+                    }
+                }
+            } catch (e) {
+                console.warn('Gagal memuat progres lokal:', e);
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(userState));
+            } catch (e) {
+                console.warn('Gagal menyimpan progres lokal:', e);
+            }
+        }
+
+        function populateModuleDropdowns() {
+            const hbSelect = document.getElementById('handbook-module-select');
+            if (hbSelect) {
+                hbSelect.innerHTML = modulesData.map((m, idx) =>
+                    `<option value="${idx}">${m.code}: ${m.title}</option>`
+                ).join('');
+            }
+
+            const vocabSelect = document.getElementById('vocab-module-filter');
+            if (vocabSelect) {
+                const optionsHtml = modulesData.map(m =>
+                    `<option value="${m.id}">${m.code}: ${m.shortTitle}</option>`
+                ).join('');
+                vocabSelect.innerHTML = `<option value="all">Hospitality & General (Semua)</option>` + optionsHtml;
+            }
+        }
+
         let activeMainPage = 'hosp';
         let activeTrackFilter = 'hosp';
         let pendingMilestone = null;
@@ -4282,40 +4480,222 @@
         let swLocked = false;
         let swRevealedIndices = [];
 
-        // ==========================================
-        // INISIALISASI & PENYIMPANAN LOKAL
-        // ==========================================
-        function loadState() {
-            try {
-                const saved = localStorage.getItem('kaura_complete_academy_v1');
-                if (saved) {
-                    userState = { ...userState, ...JSON.parse(saved) };
+        // State Adjective Match Minigame (100% English Only)
+        const adjectiveBank = [
+            { en: "Clean", synEn: "Spotless", oppEn: "Dirty", cat: "hosp", clueEn: "Free from dirt, marks, or stains", sentence: "The housekeeping team made sure the pavilion is ___ and fresh.", ex: "Your room is clean and ready." },
+            { en: "Dirty", synEn: "Messy", oppEn: "Clean", cat: "hosp", clueEn: "Covered with dust, mud, or stains", sentence: "Please replace the ___ towels on the bathroom floor.", ex: "The floor got dirty after the rain." },
+            { en: "Slippery", synEn: "Slick", oppEn: "Dry", cat: "hosp", clueEn: "Wet and smooth so people might slide", sentence: "Please be careful because the stone path is wet and ___.", ex: "Watch your step, the floor is slippery." },
+            { en: "Quiet", synEn: "Peaceful", oppEn: "Noisy", cat: "hosp", clueEn: "Making very little or no sound", sentence: "Virgin Beach is much more ___ than the busy tourist areas.", ex: "Our village retreat is peaceful and quiet." },
+            { en: "Noisy", synEn: "Loud", oppEn: "Quiet", cat: "hosp", clueEn: "Full of loud and unpleasant sounds", sentence: "The guest said the old air conditioner was too ___ last night.", ex: "Sorry for the noisy repair work." },
+            { en: "Comfortable", synEn: "Cozy", oppEn: "Uncomfortable", cat: "hosp", clueEn: "Providing physical ease and relaxation", sentence: "We hope you have a relaxing and ___ stay at Kaura.", ex: "The sofa in the lounge is very comfortable." },
+            { en: "Polite", synEn: "Courteous", oppEn: "Rude", cat: "hosp", clueEn: "Having good manners and showing respect", sentence: "Always use a ___ smile and warm greeting when welcoming guests.", ex: "The staff here are very polite and helpful." },
+            { en: "Friendly", synEn: "Welcoming", oppEn: "Unfriendly", cat: "hosp", clueEn: "Kind, warm, and pleasant to others", sentence: "International visitors love how ___ the local villagers are.", ex: "Everyone at the front office is friendly." },
+            { en: "Heavy", synEn: "Weighty", oppEn: "Light", cat: "hosp", clueEn: "Of great weight; hard to lift or carry", sentence: "Let me help carry your ___ suitcases up the garden steps.", ex: "This luggage is quite heavy." },
+            { en: "Spacious", synEn: "Roomy", oppEn: "Cramped", cat: "hosp", clueEn: "Having plenty of room and wide space", sentence: "The family pavilion has a ___ veranda overlooking the rice fields.", ex: "The bedroom is bright and spacious." },
+            { en: "Complimentary", synEn: "Free", oppEn: "Paid", cat: "hosp", clueEn: "Given free of charge as a courtesy", sentence: "Extra bottled water and herbal welcome tea are ___ for all guests.", ex: "Wifi and breakfast are complimentary." },
+            { en: "Delicious", synEn: "Tasty", oppEn: "Tasteless", cat: "food", clueEn: "Having a very pleasant taste or flavor", sentence: "The grilled fish with sambal matah at Pratiwi Restaurant tastes ___.", ex: "Breakfast this morning was delicious!" },
+            { en: "Spicy", synEn: "Fiery", oppEn: "Mild", cat: "food", clueEn: "Flavored with hot chili or strong spices", sentence: "Would you like your fried rice ___ or without chili?", ex: "Balinese sambal can be very spicy." },
+            { en: "Sweet", synEn: "Sugary", oppEn: "Sour", cat: "food", clueEn: "Having the pleasant taste of sugar or honey", sentence: "Fresh Bali mangoes are naturally ___ and juicy.", ex: "This ginger tea is warm and slightly sweet." },
+            { en: "Fresh", synEn: "Crisp", oppEn: "Stale", cat: "food", clueEn: "Recently picked, made, or prepared", sentence: "Our chef picks ___ organic vegetables from the village garden every morning.", ex: "Enjoy this fresh coconut water." },
+            { en: "Hot", synEn: "Boiling", oppEn: "Cold", cat: "food", clueEn: "Having a high temperature", sentence: "Be careful, the soup bowl is still very ___.", ex: "Would you like hot tea or cold juice?" },
+            { en: "Cold", synEn: "Chilled", oppEn: "Hot", cat: "food", clueEn: "Having a low or cool temperature", sentence: "After hiking in the sun, a ___ towel feels wonderful.", ex: "Here is a glass of cold water." },
+            { en: "Expensive", synEn: "Costly", oppEn: "Cheap", cat: "daily", clueEn: "Costing a lot of money", sentence: "Private airport transfers are more ___ than local buses.", ex: "That silk souvenir is quite expensive." },
+            { en: "Cheap", synEn: "Affordable", oppEn: "Expensive", cat: "daily", clueEn: "Low in price; not costly", sentence: "Fresh tropical fruits at the morning market are very ___.", ex: "The local snacks are tasty and cheap." },
+            { en: "Sunny", synEn: "Bright", oppEn: "Rainy", cat: "daily", clueEn: "Filled with bright sunshine and clear skies", sentence: "Today is bright and ___, perfect for snorkeling at Blue Lagoon.", ex: "It is a beautiful sunny morning." },
+            { en: "Humid", synEn: "Muggy", oppEn: "Breezy", cat: "daily", clueEn: "Warm and damp with moisture in the air", sentence: "Tropical afternoons can feel warm and ___ before the rain.", ex: "The weather is quite humid today." },
+            { en: "Crowded", synEn: "Packed", oppEn: "Empty", cat: "daily", clueEn: "Full of many people with little space", sentence: "The main road gets ___ during the afternoon rush hour.", ex: "The beach is quiet, not crowded at all." },
+            { en: "Dizzy", synEn: "Lightheaded", oppEn: "Healthy", cat: "daily", clueEn: "Feeling spinning and unsteady on your feet", sentence: "The guest felt ___ after walking under the midday sun.", ex: "Sit down and rest if you feel dizzy." },
+            { en: "Safe", synEn: "Secure", oppEn: "Dangerous", cat: "daily", clueEn: "Protected from harm, risk, or danger", sentence: "Please keep your passport inside the ___ deposit box.", ex: "The sea is calm and safe for swimming." },
+            { en: "Fast", synEn: "Quick", oppEn: "Slow", cat: "daily", clueEn: "Moving or happening at high speed", sentence: "Thank you for the ___ response from the engineering team.", ex: "Could you speak a little slower, not too fast?" }
+        ];
+
+        let adjPool = [];
+        let currentAdjQuestion = null;
+        let adjScore = 0;
+        let adjStreak = 0;
+        let adjAnswered = false;
+        let adjAutoNextTimer = null;
+
+        function initAdjectiveGame(resetScore = false) {
+            if (adjAutoNextTimer) {
+                clearTimeout(adjAutoNextTimer);
+                adjAutoNextTimer = null;
+            }
+            if (resetScore) {
+                adjScore = 0;
+                adjStreak = 0;
+            }
+            document.getElementById('adj-score').textContent = adjScore;
+            document.getElementById('adj-streak').textContent = adjStreak;
+            const bestEl = document.getElementById('adj-best');
+            if (bestEl) bestEl.textContent = userState.adjBestScore || 0;
+
+            const cat = document.getElementById('adj-cat-select')?.value || 'all';
+            const filtered = adjectiveBank.filter(item => cat === 'all' || item.cat === cat);
+            adjPool = shuffleArray(filtered.length > 0 ? filtered : adjectiveBank);
+            nextAdjectiveQuestion();
+        }
+
+        function nextAdjectiveQuestion() {
+            if (adjAutoNextTimer) {
+                clearTimeout(adjAutoNextTimer);
+                adjAutoNextTimer = null;
+            }
+            const cat = document.getElementById('adj-cat-select')?.value || 'all';
+            if (adjPool.length === 0) {
+                const filtered = adjectiveBank.filter(item => cat === 'all' || item.cat === cat);
+                adjPool = shuffleArray(filtered.length > 0 ? filtered : adjectiveBank);
+            }
+
+            const item = adjPool.pop();
+            const modeSelect = document.getElementById('adj-mode-select')?.value || 'mixed';
+            const modes = ['opposite', 'synonym', 'context'];
+            const activeMode = modeSelect === 'mixed'
+                ? modes[Math.floor(Math.random() * modes.length)]
+                : modeSelect;
+
+            adjAnswered = false;
+            document.getElementById('adj-feedback-box')?.classList.add('hidden');
+
+            const catLabels = { hosp: 'Hospitality', food: 'Food & Drinks', daily: 'Daily & Weather' };
+            const catBadge = document.getElementById('adj-cat-badge');
+            if (catBadge) catBadge.textContent = catLabels[item.cat] || 'General';
+
+            let qData = {
+                item,
+                mode: activeMode,
+                speechText: item.en,
+                correctValue: '',
+                options: []
+            };
+
+            const distractorsPool = shuffleArray(
+                adjectiveBank.filter(x => x.en !== item.en && x.en !== item.oppEn && x.synEn !== item.synEn)
+            );
+
+            if (activeMode === 'opposite') {
+                document.getElementById('adj-type-badge').textContent = 'Opposite (Antonym)';
+                document.getElementById('adj-prompt-label').textContent = 'Choose the opposite of this adjective:';
+                document.getElementById('adj-prompt-main').textContent = item.en;
+                document.getElementById('adj-prompt-sub').textContent = `(${item.clueEn})`;
+                qData.speechText = item.en;
+                qData.correctValue = item.oppEn;
+
+                const opts = [
+                    { label: item.oppEn, value: item.oppEn },
+                    ...distractorsPool.slice(0, 3).map(d => ({ label: d.en, value: d.en }))
+                ];
+                qData.options = shuffleArray(opts);
+            } else if (activeMode === 'synonym') {
+                document.getElementById('adj-type-badge').textContent = 'Similar Meaning (Synonym)';
+                document.getElementById('adj-prompt-label').textContent = 'Choose the word closest in meaning to:';
+                document.getElementById('adj-prompt-main').textContent = item.en;
+                document.getElementById('adj-prompt-sub').textContent = `(${item.clueEn})`;
+                qData.speechText = item.en;
+                qData.correctValue = item.synEn;
+
+                const opts = [
+                    { label: item.synEn, value: item.synEn },
+                    ...distractorsPool.slice(0, 3).map(d => ({ label: d.synEn, value: d.synEn }))
+                ];
+                qData.options = shuffleArray(opts);
+            } else {
+                document.getElementById('adj-type-badge').textContent = 'Fill in the Blank';
+                document.getElementById('adj-prompt-label').textContent = 'Choose the best adjective to complete the sentence:';
+                document.getElementById('adj-prompt-main').textContent = item.sentence;
+                document.getElementById('adj-prompt-sub').textContent = `Hint: ${item.clueEn}`;
+                qData.speechText = item.sentence.replace('___', item.en);
+                qData.correctValue = item.en;
+
+                const opts = [
+                    { label: item.en, value: item.en },
+                    ...distractorsPool.slice(0, 3).map(d => ({ label: d.en, value: d.en }))
+                ];
+                qData.options = shuffleArray(opts);
+            }
+
+            currentAdjQuestion = qData;
+            renderAdjectiveOptions();
+        }
+
+        function renderAdjectiveOptions() {
+            const grid = document.getElementById('adj-options-grid');
+            if (!grid || !currentAdjQuestion) return;
+
+            grid.innerHTML = currentAdjQuestion.options.map((opt, idx) => `
+                <button onclick="selectAdjectiveOption(${idx})" id="adj-opt-${idx}" class="btn-pill text-left p-4 rounded-2xl border-2 border-stone-200 hover:border-resort-emerald bg-white transition flex items-center justify-between gap-2 shadow-2xs">
+                    <div class="font-bold text-base sm:text-lg text-resort-charcoal">${opt.label}</div>
+                    <span class="w-7 h-7 rounded-full bg-resort-sand border border-stone-300 text-xs font-bold text-stone-600 flex items-center justify-center shrink-0">
+                        ${String.fromCharCode(65 + idx)}
+                    </span>
+                </button>
+            `).join('');
+        }
+
+        function selectAdjectiveOption(idx) {
+            if (adjAnswered || !currentAdjQuestion) return;
+            adjAnswered = true;
+
+            const chosen = currentAdjQuestion.options[idx];
+            const isCorrect = chosen.value === currentAdjQuestion.correctValue;
+            const fbBox = document.getElementById('adj-feedback-box');
+            const fbTitle = document.getElementById('adj-fb-title');
+            const fbExample = document.getElementById('adj-fb-example');
+
+            currentAdjQuestion.options.forEach((opt, i) => {
+                const btn = document.getElementById(`adj-opt-${i}`);
+                if (!btn) return;
+                btn.disabled = true;
+                if (opt.value === currentAdjQuestion.correctValue) {
+                    btn.className = 'text-left p-4 rounded-2xl border-2 border-resort-emerald bg-emerald-50 text-resort-emerald transition flex items-center justify-between gap-2';
+                } else if (i === idx && !isCorrect) {
+                    btn.className = 'text-left p-4 rounded-2xl border-2 border-rose-400 bg-rose-50 text-rose-800 transition flex items-center justify-between gap-2 animate-shake';
+                } else {
+                    btn.className = 'text-left p-4 rounded-2xl border-2 border-stone-200 bg-stone-50 opacity-50 flex items-center justify-between gap-2';
                 }
-            } catch (e) {
-                console.warn('Gagal memuat state:', e);
-            }
-            updateStatsUI();
-        }
+            });
 
-        function saveState() {
-            try {
-                localStorage.setItem('kaura_complete_academy_v1', JSON.stringify(userState));
-            } catch (e) {
-                console.warn('Gagal menyimpan state:', e);
-            }
-            updateStatsUI();
-        }
+            fbBox.classList.remove('hidden');
+            const item = currentAdjQuestion.item;
+            fbExample.innerHTML = `<b>${item.en}</b> (≈ <b>${item.synEn}</b>) ↔ Opposite: <b>${item.oppEn}</b><br><span class="text-stone-600">Example: "${item.ex}"</span>`;
 
-        function populateModuleDropdowns() {
-            const vocabSelect = document.getElementById('vocab-module-filter');
-            const hbSelect = document.getElementById('handbook-module-select');
+            if (isCorrect) {
+                playCorrectSound();
+                speakText(item.ex, 0.95);
+                adjStreak += 1;
+                const pts = 15 + Math.min(30, adjStreak * 3);
+                adjScore += pts;
 
-            if (vocabSelect) {
-                vocabSelect.innerHTML = `<option value="all">Hospitality & General (Semua)</option>` +
-                    modulesData.map(m => `<option value="${m.id}">${m.code}: ${m.shortTitle}</option>`).join('');
-            }
-            if (hbSelect) {
-                hbSelect.innerHTML = modulesData.map((m, idx) => `<option value="${idx}">${m.code}: ${m.title}</option>`).join('');
+                if (adjScore > (userState.adjBestScore || 0)) {
+                    userState.adjBestScore = adjScore;
+                    saveState();
+                }
+
+                document.getElementById('adj-streak').textContent = adjStreak;
+                document.getElementById('adj-score').textContent = adjScore;
+                const bestEl = document.getElementById('adj-best');
+                if (bestEl) bestEl.textContent = userState.adjBestScore || 0;
+
+                if (adjStreak === 5) {
+                    triggerMilestoneIfEligible('adj_5', true, true);
+                }
+
+                fbBox.className = 'p-4 rounded-2xl border-2 space-y-2 bg-emerald-50/80 border-emerald-300 text-resort-charcoal';
+                fbTitle.className = 'font-bold text-sm sm:text-base text-resort-emerald';
+                fbTitle.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i> Correct! (+${pts} pts) • Moving to next in 3.5s...`;
+
+                if (adjAutoNextTimer) clearTimeout(adjAutoNextTimer);
+                adjAutoNextTimer = setTimeout(() => {
+                    nextAdjectiveQuestion();
+                }, 3500);
+            } else {
+                playWrongSound();
+                adjStreak = 0;
+                document.getElementById('adj-streak').textContent = '0';
+
+                fbBox.className = 'p-4 rounded-2xl border-2 space-y-2 bg-rose-50 border-rose-300 text-resort-charcoal';
+                fbTitle.className = 'font-bold text-sm sm:text-base text-rose-800';
+                fbTitle.innerHTML = `<i class="fa-solid fa-circle-xmark mr-1"></i> Not quite! Answer: ${currentAdjQuestion.correctValue}`;
             }
         }
 
@@ -5737,12 +6117,24 @@
 
         function syncWordBlasterViewportHeight() {
             const container = document.getElementById('wb-arena-container');
+            const secondaryControls = document.getElementById('wb-secondary-controls');
+            const fsToggleWrap = document.getElementById('wb-fs-toggle-wrap');
             if (!container || !wbIsFullscreen) return;
             const vv = window.visualViewport;
             const visibleH = vv ? vv.height : window.innerHeight;
             const offsetTop = vv ? vv.offsetTop : 0;
             container.style.height = `${Math.floor(visibleH)}px`;
             container.style.top = `${Math.floor(offsetTop)}px`;
+
+            // Deteksi jika keyboard HP muncul (tinggi layar terlihat menyusut drastis)
+            const isKeyboardOpen = visibleH < window.innerHeight * 0.72;
+            if (secondaryControls) {
+                secondaryControls.classList.toggle('hidden', isKeyboardOpen);
+            }
+            if (fsToggleWrap) {
+                fsToggleWrap.classList.toggle('hidden', isKeyboardOpen);
+            }
+
             resizeWordBlasterCanvas();
             renderWordBlasterScene();
         }
@@ -5752,15 +6144,17 @@
             const fsHeader = document.getElementById('wb-fs-header');
             const canvasWrap = document.getElementById('wb-canvas-wrapper');
             const fsBtn = document.getElementById('wb-fs-toggle-btn');
+            const secondaryControls = document.getElementById('wb-secondary-controls');
+            const fsToggleWrap = document.getElementById('wb-fs-toggle-wrap');
             if (!container || !canvasWrap) return;
 
             wbIsFullscreen = typeof forceState === 'boolean' ? forceState : !wbIsFullscreen;
 
             if (wbIsFullscreen) {
-                container.className = 'fixed inset-x-0 top-0 z-50 w-full bg-[#050814] text-slate-100 p-2.5 sm:p-4 flex flex-col justify-between gap-2 overflow-hidden';
+                container.className = 'fixed inset-x-0 top-0 z-50 w-full bg-[#050814] text-slate-100 p-2 sm:p-4 flex flex-col justify-between gap-1.5 overflow-hidden';
                 fsHeader?.classList.remove('hidden');
                 fsHeader?.classList.add('flex');
-                canvasWrap.className = 'relative flex-1 min-h-[150px] w-full rounded-2xl overflow-hidden border border-slate-800 bg-[#070B19] cursor-text select-none shadow-inner';
+                canvasWrap.className = 'relative flex-1 min-h-[110px] w-full rounded-2xl overflow-hidden border border-slate-800 bg-[#070B19] cursor-text select-none shadow-inner';
                 if (fsBtn) {
                     fsBtn.innerHTML = `<i class="fa-solid fa-compress"></i> <span>Keluar Mode Layar Penuh</span>`;
                 }
@@ -5772,6 +6166,8 @@
                 container.style.top = '';
                 fsHeader?.classList.add('hidden');
                 fsHeader?.classList.remove('flex');
+                secondaryControls?.classList.remove('hidden');
+                fsToggleWrap?.classList.remove('hidden');
                 canvasWrap.className = 'relative h-[340px] sm:h-[440px] w-full rounded-2xl sm:rounded-3xl overflow-hidden border border-slate-800 bg-[#070B19] cursor-text select-none shadow-inner';
                 if (fsBtn) {
                     fsBtn.innerHTML = `<i class="fa-solid fa-expand"></i> <span>Mode Layar Penuh (Anti-Terpotong Keyboard HP)</span>`;
@@ -5938,6 +6334,8 @@
             document.getElementById('wb-score').textContent = wbScore;
             document.getElementById('wb-best').textContent = userState.wbBestScore || 0;
             document.getElementById('wb-emp-count').textContent = wbEmpCharges;
+            const inlineEmpEl = document.getElementById('wb-emp-count-inline');
+            if (inlineEmpEl) inlineEmpEl.textContent = wbEmpCharges;
 
             const acc = wbTotalKeys > 0 ? Math.round((wbHitKeys / wbTotalKeys) * 100) : 100;
             document.getElementById('wb-accuracy').textContent = `${acc}%`;
@@ -6125,7 +6523,7 @@
             const w = wrapper ? wrapper.clientWidth : 360;
             const h = wrapper ? wrapper.clientHeight : 340;
             const shipX = w / 2;
-            const shipY = h - 30;
+            const shipY = h - (h < 230 ? 20 : 30);
 
             if (!wbLockedEnemy || !wbEnemies.includes(wbLockedEnemy)) {
                 if (char === ' ') {
@@ -6261,7 +6659,7 @@
             const wrapper = document.getElementById('wb-canvas-wrapper');
             const w = wrapper ? wrapper.clientWidth : 360;
             const h = wrapper ? wrapper.clientHeight : 340;
-            const shipY = h - 30;
+            const shipY = h - (h < 230 ? 20 : 30);
 
             wbStars.forEach(s => {
                 s.y += s.speed * dt;
@@ -6329,8 +6727,11 @@
 
             const w = wrapper.clientWidth || 360;
             const h = wrapper.clientHeight || 340;
+            const isCompactH = h < 230;
+            const shipOffsetBottom = isCompactH ? 20 : 30;
+            const dangerLineOffset = isCompactH ? 34 : 48;
             const shipX = w / 2;
-            const shipY = h - 30 + wbShipRecoil;
+            const shipY = h - shipOffsetBottom + wbShipRecoil;
 
             ctx.fillStyle = '#070B19';
             ctx.fillRect(0, 0, w, h);
@@ -6345,8 +6746,8 @@
             ctx.strokeStyle = 'rgba(16, 185, 129, 0.28)';
             ctx.setLineDash([6, 6]);
             ctx.beginPath();
-            ctx.moveTo(14, h - 48);
-            ctx.lineTo(w - 14, h - 48);
+            ctx.moveTo(14, h - dangerLineOffset);
+            ctx.lineTo(w - 14, h - dangerLineOffset);
             ctx.stroke();
             ctx.setLineDash([]);
 
@@ -6479,7 +6880,7 @@
 
         function updateActiveDrawerNav(activeKey) {
             document.querySelectorAll('.dnav-btn').forEach(btn => {
-                const isMiniGame = ['dnav-jumble', 'dnav-speedword', 'dnav-storytranslate', 'dnav-wordblaster'].includes(btn.id);
+                const isMiniGame = ['dnav-jumble', 'dnav-speedword', 'dnav-storytranslate', 'dnav-wordblaster', 'dnav-adjectivegame'].includes(btn.id);
                 const isHelp = btn.id === 'dnav-help';
                 if (btn.id === `dnav-${activeKey}`) {
                     btn.className = 'dnav-btn w-full text-left px-4 py-3.5 rounded-2xl text-sm font-bold bg-resort-emerald text-white shadow-xs transition flex items-center gap-3';
@@ -6557,6 +6958,10 @@
 
             if (tabName !== 'jumble') stopJumbleMusic();
             if (tabName !== 'speedword') stopSpeedWordTimer();
+            if (tabName !== 'adjectivegame' && adjAutoNextTimer) {
+                clearTimeout(adjAutoNextTimer);
+                adjAutoNextTimer = null;
+            }
             if (tabName !== 'wordblaster') {
                 stopWordBlasterLoop();
                 stopWordBlasterMusic();
@@ -6574,6 +6979,7 @@
                 speedword: 'Mini-Game: Speed Word',
                 storytranslate: 'Mini-Game: Story Translate',
                 wordblaster: 'Mini-Game: Word Blaster',
+                adjectivegame: 'Mini-Game: Adjective Match',
                 roleplay: 'Simulasi Roleplay',
                 help: 'Bantuan & Panduan'
             };
@@ -6587,9 +6993,20 @@
             if (tabName === 'speedword') resetSpeedWordSession();
             if (tabName === 'storytranslate') initStoryTranslate();
             if (tabName === 'wordblaster') resetWordBlasterSession();
+            if (tabName === 'adjectivegame') initAdjectiveGame(false);
             if (tabName === 'roleplay') renderRoleplay();
 
             window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function speakAdjectivePrompt(rate = 0.95) {
+            if (!currentAdjQuestion) return;
+            speakText(currentAdjQuestion.speechText, rate);
+        }
+
+        function speakAdjectiveExample() {
+            if (!currentAdjQuestion) return;
+            speakText(currentAdjQuestion.item.ex, 0.95);
         }
 
         function renderLearningPath() {
@@ -7153,6 +7570,11 @@
 
             const optionsEl = document.getElementById('quiz-options');
             const wbArea = document.getElementById('quiz-wordbank-area');
+            const audioBox = document.getElementById('quiz-audio-box');
+            if (audioBox) {
+                if (q.audio) audioBox.classList.remove('hidden');
+                else audioBox.classList.add('hidden');
+            }
 
             if (q.type === 'mcq') {
                 optionsEl.classList.remove('hidden');
@@ -7353,6 +7775,7 @@
         function speakText(text, rate = 0.95) {
             try {
                 if (!('speechSynthesis' in window) || !text) return;
+                isRoleplayPlayingAll = false;
                 window.speechSynthesis.cancel();
                 const clean = String(text).replace(/\[.*?\]/g, '').trim();
                 const u = new SpeechSynthesisUtterance(clean);
