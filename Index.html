@@ -8879,13 +8879,19 @@
     let liveClassUid = null;
 
     async function ensureLiveClassAuth() {
-      if (liveAuth.currentUser) {
-        liveClassUid = liveAuth.currentUser.uid;
+      try {
+        if (liveAuth.currentUser) {
+          liveClassUid = liveAuth.currentUser.uid;
+          return liveClassUid;
+        }
+        const cred = await signInAnonymously(liveAuth);
+        liveClassUid = cred.user.uid;
+        return liveClassUid;
+      } catch (authErr) {
+        console.warn("Firebase Anonymous Auth unavailable, falling back to guest session:", authErr);
+        liveClassUid = "guest_" + Math.random().toString(36).slice(2, 10);
         return liveClassUid;
       }
-      const cred = await signInAnonymously(liveAuth);
-      liveClassUid = cred.user.uid;
-      return liveClassUid;
     }
 
     function escapeHtml(str) {
@@ -9287,7 +9293,7 @@
         listenJoinRequests();
         listenHandRaises();
       } catch (err) {
-        alert("Failed to connect to Firebase. Please make sure Realtime Database is enabled and Rules allow access.");
+        alert("Failed to connect to Firebase (" + (err?.code || err?.message || "unknown error") + "). Please make sure Realtime Database Rules allow read/write.");
         console.error(err);
       }
     });
