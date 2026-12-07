@@ -1621,27 +1621,48 @@
             <!-- TEACHER VIEW (ADMIN) -->
             <div id="teacherView" class="hidden flex-col gap-4">
                 <!-- Info & Upload Bar -->
-                <div class="bg-white p-4 rounded-3xl border border-stone-200 shadow-2xs flex flex-wrap items-center justify-between gap-3">
-                    <div class="flex items-center gap-3">
-                        <span class="px-3 py-1 bg-emerald-50 border border-emerald-200 text-resort-emerald rounded-full text-xs font-bold">TEACHER PANEL</span>
-                        <span class="text-sm text-stone-600">Slide <strong id="teacherSlideNum">1</strong> of <strong id="teacherTotalSlides">1</strong></span>
+                <div class="bg-white p-4 rounded-3xl border border-stone-200 shadow-2xs space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <span class="px-3 py-1 bg-emerald-50 border border-emerald-200 text-resort-emerald rounded-full text-xs font-bold">TEACHER PANEL</span>
+                            <span class="text-sm text-stone-600">Slide <strong id="teacherSlideNum">1</strong> of <strong id="teacherTotalSlides">1</strong></span>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2">
+                            <label id="uploadLabel" class="btn-pill cursor-pointer bg-emerald-50 hover:bg-emerald-100 text-resort-emerald border border-emerald-200 text-xs font-bold px-4 py-2.5 rounded-full transition flex items-center gap-2">
+                                <i class="fa-solid fa-file-arrow-up"></i>
+                                <span id="uploadBtnText">Upload PDF / Image / HTML</span>
+                                <input type="file" id="uploadSlidesInput" accept="application/pdf,image/*,.html,.htm,text/html" multiple class="hidden" />
+                            </label>
+                            <button id="btnTeacherFullscreen" class="btn-pill bg-resort-charcoal hover:bg-stone-800 text-white text-xs font-bold px-4 py-2.5 rounded-full transition flex items-center gap-1.5" title="Full Screen View">
+                                <i class="fa-solid fa-expand"></i> <span class="hidden sm:inline">Full Screen</span>
+                            </button>
+                            <button id="btnResetSlides" class="btn-pill bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-bold px-3.5 py-2.5 rounded-full transition" title="Reset to default slides">
+                                <i class="fa-solid fa-rotate-left"></i>
+                            </button>
+                            <button id="btnEndClass" class="btn-pill bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold px-4 py-2.5 rounded-full transition flex items-center gap-1.5" title="End session and clear database">
+                                <i class="fa-solid fa-power-off"></i> <span class="hidden sm:inline">End Class</span>
+                            </button>
+                        </div>
                     </div>
 
-                    <div class="flex flex-wrap items-center gap-2">
-                        <label id="uploadLabel" class="btn-pill cursor-pointer bg-emerald-50 hover:bg-emerald-100 text-resort-emerald border border-emerald-200 text-xs font-bold px-4 py-2.5 rounded-full transition flex items-center gap-2">
-                            <i class="fa-solid fa-file-arrow-up"></i>
-                            <span id="uploadBtnText">Upload PDF / Image / HTML</span>
-                            <input type="file" id="uploadSlidesInput" accept="application/pdf,image/*,.html,.htm,text/html" multiple class="hidden" />
-                        </label>
-                        <button id="btnTeacherFullscreen" class="btn-pill bg-resort-charcoal hover:bg-stone-800 text-white text-xs font-bold px-4 py-2.5 rounded-full transition flex items-center gap-1.5" title="Full Screen View">
-                            <i class="fa-solid fa-expand"></i> <span class="hidden sm:inline">Full Screen</span>
-                        </button>
-                        <button id="btnResetSlides" class="btn-pill bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-bold px-3.5 py-2.5 rounded-full transition" title="Reset to default slides">
-                            <i class="fa-solid fa-rotate-left"></i>
-                        </button>
-                        <button id="btnEndClass" class="btn-pill bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold px-4 py-2.5 rounded-full transition flex items-center gap-1.5" title="End session and clear database">
-                            <i class="fa-solid fa-power-off"></i> <span class="hidden sm:inline">End Class</span>
-                        </button>
+                    <!-- Google Drive Public Link Loader -->
+                    <div class="pt-3 border-t border-stone-100 flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                        <div class="relative flex-1 min-w-0">
+                            <i class="fa-brands fa-google-drive absolute left-3.5 top-1/2 -translate-y-1/2 text-resort-emerald text-sm"></i>
+                            <input type="url" id="inputGdriveLink"
+                                onkeydown="if(event.key==='Enter'){ event.preventDefault(); document.getElementById('btnLoadGdrive').click(); }"
+                                placeholder="Paste public Google Drive / Docs / Slides / Sheets link (Anyone with the link)..."
+                                class="w-full pl-9 pr-3.5 py-2 bg-resort-sand/70 border border-stone-300 rounded-full text-xs sm:text-sm font-medium text-resort-charcoal focus:outline-none focus:border-resort-emerald" />
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button type="button" id="btnLoadGdrive" class="btn-pill flex-1 sm:flex-none px-4 py-2 rounded-full bg-resort-emerald hover:bg-emerald-800 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-2xs transition" title="Replace slides with this Google Drive file">
+                                <i class="fa-solid fa-link"></i> <span>Load Link</span>
+                            </button>
+                            <button type="button" id="btnAppendGdrive" class="btn-pill flex-1 sm:flex-none px-3.5 py-2 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 text-xs font-bold flex items-center justify-center gap-1 transition" title="Append as a new slide at the end">
+                                <i class="fa-solid fa-plus"></i> <span>Add Slide</span>
+                            </button>
+                        </div>
                     </div>
                 </div>
 
@@ -9344,6 +9365,59 @@ ${clone.outerHTML}
       }];
     }
 
+    function parseGoogleDriveUrl(rawUrl) {
+      const urlStr = String(rawUrl || "").trim();
+      if (!urlStr) return null;
+
+      let parsed;
+      try {
+        parsed = new URL(urlStr);
+      } catch (_) {
+        return null;
+      }
+
+      const host = parsed.hostname.toLowerCase();
+      if (!host.includes("google.com")) return null;
+
+      // Extract File ID from /d/<ID>/ or ?id=<ID>
+      const pathMatch = parsed.pathname.match(/\/d\/([a-zA-Z0-9_-]{10,})/);
+      const queryId = parsed.searchParams.get("id");
+      const fileId = (pathMatch && pathMatch[1]) || (queryId && /^[a-zA-Z0-9_-]{10,}$/.test(queryId) ? queryId : null);
+      if (!fileId) return null;
+
+      if (host.includes("docs.google.com")) {
+        if (parsed.pathname.includes("/presentation/")) {
+          return {
+            title: "Google Slides Presentation",
+            embedUrl: `https://docs.google.com/presentation/d/${fileId}/embed?start=false&loop=false&delayms=3000`
+          };
+        }
+        if (parsed.pathname.includes("/document/")) {
+          return {
+            title: "Google Docs Document",
+            embedUrl: `https://docs.google.com/document/d/${fileId}/preview`
+          };
+        }
+        if (parsed.pathname.includes("/spreadsheets/")) {
+          return {
+            title: "Google Sheets Spreadsheet",
+            embedUrl: `https://docs.google.com/spreadsheets/d/${fileId}/preview`
+          };
+        }
+        if (parsed.pathname.includes("/forms/")) {
+          return {
+            title: "Google Form",
+            embedUrl: `https://docs.google.com/forms/d/${fileId}/viewform?embedded=true`
+          };
+        }
+      }
+
+      return {
+        title: "Google Drive File",
+        embedUrl: `https://drive.google.com/file/d/${fileId}/preview`
+      };
+    }
+
     function renderSlideContent(container, slide) {
       if (!slide) return;
       if (slide.type === "image") {
@@ -9354,6 +9428,15 @@ ${clone.outerHTML}
         iframe.setAttribute("sandbox", "allow-scripts allow-same-origin");
         iframe.className = "slide-html-frame w-full h-[64vh] sm:h-[70vh] max-w-5xl rounded-xl shadow-lg bg-white border-0 transition-all duration-200";
         iframe.srcdoc = slide.html || "";
+        container.innerHTML = "";
+        container.appendChild(iframe);
+      } else if (slide.type === "gdrive") {
+        const iframe = document.createElement("iframe");
+        iframe.title = slide.title || "Google Drive Document";
+        iframe.src = slide.src || "";
+        iframe.setAttribute("allow", "autoplay; fullscreen");
+        iframe.setAttribute("referrerpolicy", "no-referrer-when-downgrade");
+        iframe.className = "slide-html-frame w-full h-[64vh] sm:h-[70vh] max-w-5xl rounded-xl shadow-lg bg-white border-0 transition-all duration-200";
         container.innerHTML = "";
         container.appendChild(iframe);
       } else {
@@ -9813,6 +9896,54 @@ ${clone.outerHTML}
         e.target.value = "";
       }
     });
+
+    async function handleGoogleDriveLinkSubmit(appendMode = false) {
+      if (!isTeacherMode || !currentRoom) return;
+      const inputEl = document.getElementById("inputGdriveLink");
+      const rawVal = (inputEl?.value || "").trim();
+      const parsed = parseGoogleDriveUrl(rawVal);
+
+      if (!parsed) {
+        alert("Link Google Drive tidak valid. Pastikan Anda menempelkan link Google Drive / Docs / Slides / Sheets yang sudah diatur ke 'Anyone with the link'.");
+        inputEl?.focus();
+        return;
+      }
+
+      const newSlide = {
+        title: parsed.title,
+        type: "gdrive",
+        src: parsed.embedUrl
+      };
+
+      try {
+        if (appendMode) {
+          slidesData = [...slidesData, newSlide];
+          currentSlideIndex = slidesData.length - 1;
+          await update(ref(db, `rooms/${currentRoom}`), {
+            currentSlide: currentSlideIndex,
+            slides: slidesData
+          });
+        } else {
+          slidesData = [newSlide];
+          currentSlideIndex = 0;
+          slideAnnotationsMap = {};
+          await update(ref(db, `rooms/${currentRoom}`), {
+            currentSlide: 0,
+            slides: slidesData,
+            annotations: {}
+          });
+        }
+
+        if (inputEl) inputEl.value = "";
+        updateTeacherUI();
+      } catch (err) {
+        alert("Gagal memuat link Google Drive ke ruang kelas (" + (err?.message || "unknown error") + ").");
+        console.error(err);
+      }
+    }
+
+    document.getElementById("btnLoadGdrive").addEventListener("click", () => handleGoogleDriveLinkSubmit(false));
+    document.getElementById("btnAppendGdrive").addEventListener("click", () => handleGoogleDriveLinkSubmit(true));
 
     document.getElementById("btnResetSlides").addEventListener("click", async () => {
       slidesData = [...defaultSlides];
