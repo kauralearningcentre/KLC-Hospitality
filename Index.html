@@ -1651,20 +1651,20 @@
                         </div>
                     </div>
 
-                    <!-- Google Drive Public Link Loader -->
+                    <!-- Google Drive Public Link Loader (Simple Instant Preview) -->
                     <div class="pt-3 border-t border-stone-100 flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
                         <div class="relative flex-1 min-w-0">
                             <i class="fa-brands fa-google-drive absolute left-3.5 top-1/2 -translate-y-1/2 text-resort-emerald text-sm"></i>
                             <input type="url" id="inputGdriveLink"
                                 onkeydown="if(event.key==='Enter'){ event.preventDefault(); document.getElementById('btnLoadGdrive').click(); }"
-                                placeholder="Paste public Google Drive / Docs / Slides / Sheets link (Anyone with the link)..."
+                                placeholder="Paste Google Drive / Docs / Slides / Sheets link (Anyone with the link)..."
                                 class="w-full pl-9 pr-3.5 py-2 bg-resort-sand/70 border border-stone-300 rounded-full text-xs sm:text-sm font-medium text-resort-charcoal focus:outline-none focus:border-resort-emerald" />
                         </div>
                         <div class="flex items-center gap-1.5 shrink-0">
-                            <button type="button" id="btnLoadGdrive" class="btn-pill flex-1 sm:flex-none px-4 py-2 rounded-full bg-resort-emerald hover:bg-emerald-800 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-2xs transition" title="Replace slides with this Google Drive file">
-                                <i class="fa-solid fa-link"></i> <span>Load Link</span>
+                            <button type="button" id="btnLoadGdrive" class="btn-pill flex-1 sm:flex-none px-4 py-2 rounded-full bg-resort-emerald hover:bg-emerald-800 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-2xs transition" title="Show Google Drive document on screen">
+                                <i class="fa-solid fa-link"></i> <span>Show Page</span>
                             </button>
-                            <button type="button" id="btnAppendGdrive" class="btn-pill flex-1 sm:flex-none px-3.5 py-2 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 text-xs font-bold flex items-center justify-center gap-1 transition" title="Append as a new slide at the end">
+                            <button type="button" id="btnAppendGdrive" class="btn-pill flex-1 sm:flex-none px-3.5 py-2 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 text-xs font-bold flex items-center justify-center gap-1 transition" title="Add as another slide">
                                 <i class="fa-solid fa-plus"></i> <span>Add Slide</span>
                             </button>
                         </div>
@@ -9388,6 +9388,7 @@ ${clone.outerHTML}
       const host = parsed.hostname.toLowerCase();
       if (!host.includes("google.com")) return null;
 
+      // Extract File ID from /d/<ID>/ or ?id=<ID>
       const pathMatch = parsed.pathname.match(/\/d\/([a-zA-Z0-9_-]{10,})/);
       const queryId = parsed.searchParams.get("id");
       const fileId = (pathMatch && pathMatch[1]) || (queryId && /^[a-zA-Z0-9_-]{10,}$/.test(queryId) ? queryId : null);
@@ -9396,141 +9397,34 @@ ${clone.outerHTML}
       if (host.includes("docs.google.com")) {
         if (parsed.pathname.includes("/presentation/")) {
           return {
-            title: "Google Slides",
-            gdriveKind: "slides",
-            fileId,
-            downloadUrls: [
-              `https://docs.google.com/presentation/d/${fileId}/export/pdf`,
-              `https://drive.google.com/uc?export=download&id=${fileId}`
-            ]
+            title: "Google Slides Presentation",
+            src: `https://docs.google.com/presentation/d/${fileId}/embed?start=false&loop=false&delayms=60000`
           };
         }
         if (parsed.pathname.includes("/document/")) {
           return {
             title: "Google Docs",
-            gdriveKind: "doc",
-            fileId,
-            downloadUrls: [
-              `https://docs.google.com/document/d/${fileId}/export?format=pdf`,
-              `https://drive.google.com/uc?export=download&id=${fileId}`
-            ]
+            src: `https://docs.google.com/document/d/${fileId}/preview`
           };
         }
         if (parsed.pathname.includes("/spreadsheets/")) {
           return {
             title: "Google Sheets",
-            gdriveKind: "sheet",
-            fileId,
-            downloadUrls: [
-              `https://docs.google.com/spreadsheets/d/${fileId}/export?format=pdf&portrait=false&fitw=true`,
-              `https://drive.google.com/uc?export=download&id=${fileId}`
-            ]
+            src: `https://docs.google.com/spreadsheets/d/${fileId}/preview`
+          };
+        }
+        if (parsed.pathname.includes("/forms/")) {
+          return {
+            title: "Google Form",
+            src: `https://docs.google.com/forms/d/${fileId}/viewform?embedded=true`
           };
         }
       }
 
       return {
-        title: "Google Drive Document",
-        gdriveKind: "file",
-        fileId,
-        downloadUrls: [
-          `https://drive.usercontent.google.com/download?id=${fileId}&export=download&confirm=t`,
-          `https://drive.google.com/uc?export=download&confirm=t&id=${fileId}`,
-          `https://drive.google.com/uc?export=download&id=${fileId}`,
-          `https://docs.google.com/presentation/d/${fileId}/export/pdf`,
-          `https://docs.google.com/document/d/${fileId}/export?format=pdf`
-        ]
+        title: "Google Drive File",
+        src: `https://drive.google.com/file/d/${fileId}/preview`
       };
-    }
-
-    async function fetchBinaryWithProxies(targetUrl) {
-      const endpoints = [
-        targetUrl,
-        `https://corsproxy.io/?url=${encodeURIComponent(targetUrl)}`,
-        `https://corsproxy.io/?${encodeURIComponent(targetUrl)}`,
-        `https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`,
-        `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(targetUrl)}`
-      ];
-
-      for (const ep of endpoints) {
-        try {
-          const resp = await fetch(ep, { mode: "cors" });
-          if (!resp.ok) continue;
-          const blob = await resp.blob();
-          if (!blob || blob.size < 100) continue;
-
-          const mime = (blob.type || "").toLowerCase();
-          if (mime.includes("text/html")) {
-            // Check if Google returned a large-file virus scan confirmation HTML page with a real download form/link
-            const htmlText = await blob.text();
-            const confirmMatch = htmlText.match(/name="confirm"\s+value="([^"]+)"/i) || htmlText.match(/[?&]confirm=([a-zA-Z0-9_-]+)/i);
-            const uuidMatch = htmlText.match(/name="uuid"\s+value="([^"]+)"/i);
-            const idMatch = targetUrl.match(/[?&]id=([a-zA-Z0-9_-]+)/);
-            if (confirmMatch && idMatch) {
-              const confirmedUrl = `https://drive.usercontent.google.com/download?id=${idMatch[1]}&export=download&confirm=${encodeURIComponent(confirmMatch[1])}${uuidMatch ? `&uuid=${encodeURIComponent(uuidMatch[1])}` : ""}`;
-              const retryEp = ep.startsWith("https://corsproxy.io/?url=")
-                ? `https://corsproxy.io/?url=${encodeURIComponent(confirmedUrl)}`
-                : ep.startsWith("https://api.allorigins.win")
-                ? `https://api.allorigins.win/raw?url=${encodeURIComponent(confirmedUrl)}`
-                : confirmedUrl;
-              const resp2 = await fetch(retryEp, { mode: "cors" });
-              if (resp2.ok) {
-                const blob2 = await resp2.blob();
-                if (blob2 && blob2.size > 100 && !(blob2.type || "").toLowerCase().includes("text/html")) {
-                  return blob2;
-                }
-              }
-            }
-            continue;
-          }
-          return blob;
-        } catch (_) {
-          // Try next proxy
-        }
-      }
-      return null;
-    }
-
-    async function downloadGoogleDriveAsSlides(parsedInfo, onStatus) {
-      let downloadedBlob = null;
-
-      for (const url of parsedInfo.downloadUrls) {
-        if (onStatus) onStatus("Downloading file...");
-        downloadedBlob = await fetchBinaryWithProxies(url);
-        if (downloadedBlob) break;
-      }
-
-      if (!downloadedBlob) {
-        throw new Error("Tidak dapat mengunduh file dari Google Drive. Pastikan link sudah diatur ke 'Anyone with the link' (Siapa saja yang memiliki link) dan berformat PDF, Gambar, Google Slides, atau Google Docs.");
-      }
-
-      const mime = (downloadedBlob.type || "").toLowerCase();
-      const headerBytes = new Uint8Array(await downloadedBlob.slice(0, 8).arrayBuffer());
-      const isPdfMagic = headerBytes[0] === 0x25 && headerBytes[1] === 0x50 && headerBytes[2] === 0x44 && headerBytes[3] === 0x46; // %PDF
-      const isPngMagic = headerBytes[0] === 0x89 && headerBytes[1] === 0x50 && headerBytes[2] === 0x4E && headerBytes[3] === 0x47;
-      const isJpgMagic = headerBytes[0] === 0xFF && headerBytes[1] === 0xD8 && headerBytes[2] === 0xFF;
-      const isWebpMagic = headerBytes[0] === 0x52 && headerBytes[1] === 0x49 && headerBytes[2] === 0x46 && headerBytes[3] === 0x46;
-
-      // Feed directly into the exact same extractPdfSlides / compressImage pipeline used for local file uploads!
-      if (mime.includes("pdf") || isPdfMagic) {
-        const pdfFile = new File([downloadedBlob], `${parsedInfo.title}.pdf`, { type: "application/pdf" });
-        return await extractPdfSlides(pdfFile, (curr, total) => {
-          if (onStatus) onStatus(`Page ${curr}/${total}...`);
-        });
-      }
-
-      if (mime.startsWith("image/") || isPngMagic || isJpgMagic || isWebpMagic) {
-        if (onStatus) onStatus("Processing image...");
-        const imgFile = new File([downloadedBlob], `${parsedInfo.title}.jpg`, { type: mime || "image/jpeg" });
-        const compressedBase64 = await compressImage(imgFile);
-        return [{
-          title: parsedInfo.title,
-          type: "image",
-          src: compressedBase64
-        }];
-      }
-
-      throw new Error("Format file Google Drive tidak didukung untuk tampilan slide halaman per halaman. Gunakan file PDF, Gambar (JPG/PNG), Google Slides, atau Google Docs.");
     }
 
     function renderSlideContent(container, slide) {
@@ -9543,6 +9437,15 @@ ${clone.outerHTML}
         iframe.setAttribute("sandbox", "allow-scripts allow-same-origin");
         iframe.className = "slide-html-frame relative z-10 w-full h-full rounded-xl shadow-lg bg-white border-0 transition-all duration-200";
         iframe.srcdoc = slide.html || "";
+        container.innerHTML = "";
+        container.appendChild(iframe);
+      } else if (slide.type === "gdrive") {
+        const iframe = document.createElement("iframe");
+        iframe.title = slide.title || "Google Drive Document";
+        iframe.src = slide.src || "";
+        iframe.setAttribute("allow", "autoplay; fullscreen");
+        iframe.setAttribute("referrerpolicy", "no-referrer-when-downgrade");
+        iframe.className = "slide-html-frame relative z-10 w-full h-full rounded-xl shadow-lg bg-white border-0 transition-all duration-200";
         container.innerHTML = "";
         container.appendChild(iframe);
       } else {
@@ -9617,7 +9520,13 @@ ${clone.outerHTML}
       });
     });
 
-    const TEACHER_ACCESS_PIN = "081226";
+    function getTodayTeacherPin() {
+      const now = new Date();
+      const dd = String(now.getDate()).padStart(2, "0");
+      const mm = String(now.getMonth() + 1).padStart(2, "0");
+      const yy = String(now.getFullYear()).slice(-2);
+      return `${dd}${mm}${yy}`;
+    }
 
     // ================= LIVE ANNOTATION & HIGHLIGHTER ENGINE =================
     let annoTool = "cursor"; // cursor | pen | highlighter | eraser
@@ -9871,7 +9780,7 @@ ${clone.outerHTML}
       const pinErrorEl = document.getElementById("teacherPinError");
       const enteredPin = (pinInputEl?.value || "").trim();
 
-      if (enteredPin !== TEACHER_ACCESS_PIN) {
+      if (enteredPin !== getTodayTeacherPin()) {
         if (pinErrorEl) pinErrorEl.classList.remove("hidden");
         if (pinInputEl) {
           pinInputEl.classList.add("border-rose-500", "animate-shake");
@@ -10012,49 +9921,34 @@ ${clone.outerHTML}
       }
     });
 
-    let isDownloadingGdrive = false;
-
     async function handleGoogleDriveLinkSubmit(appendMode = false) {
-      if (!isTeacherMode || !currentRoom || isDownloadingGdrive) return;
+      if (!isTeacherMode || !currentRoom) return;
       const inputEl = document.getElementById("inputGdriveLink");
-      const btnLoad = document.getElementById("btnLoadGdrive");
-      const btnAppend = document.getElementById("btnAppendGdrive");
       const rawVal = (inputEl?.value || "").trim();
       const parsed = parseGoogleDriveUrl(rawVal);
 
       if (!parsed) {
-        alert("Link Google Drive tidak valid. Pastikan Anda menempelkan link Google Drive / Docs / Slides / Sheets yang sudah diatur ke 'Anyone with the link'.");
+        alert("Link Google Drive tidak valid. Tempel link Google Drive / Docs / Slides / Sheets yang diatur ke 'Anyone with the link'.");
         inputEl?.focus();
         return;
       }
 
-      isDownloadingGdrive = true;
-      const prevLoadHtml = btnLoad ? btnLoad.innerHTML : "";
-      const prevAppendHtml = btnAppend ? btnAppend.innerHTML : "";
-      if (btnLoad) btnLoad.disabled = true;
-      if (btnAppend) btnAppend.disabled = true;
-      if (inputEl) inputEl.disabled = true;
-
-      const setStatus = (msg) => {
-        if (btnLoad) {
-          btnLoad.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>${escapeHtml(msg)}</span>`;
-        }
+      const newSlide = {
+        title: parsed.title,
+        type: "gdrive",
+        src: parsed.src
       };
 
       try {
-        const convertedSlides = await downloadGoogleDriveAsSlides(parsed, setStatus);
-        setStatus("Sending to room...");
-
         if (appendMode) {
-          const startIdx = slidesData.length;
-          slidesData = [...slidesData, ...convertedSlides];
-          currentSlideIndex = startIdx;
+          slidesData = [...slidesData, newSlide];
+          currentSlideIndex = slidesData.length - 1;
           await update(ref(db, `rooms/${currentRoom}`), {
             currentSlide: currentSlideIndex,
             slides: slidesData
           });
         } else {
-          slidesData = convertedSlides;
+          slidesData = [newSlide];
           currentSlideIndex = 0;
           slideAnnotationsMap = {};
           await update(ref(db, `rooms/${currentRoom}`), {
@@ -10067,33 +9961,22 @@ ${clone.outerHTML}
         if (inputEl) inputEl.value = "";
         updateTeacherUI();
       } catch (err) {
-        alert(err?.message || "Gagal mengunduh dokumen dari Google Drive.");
+        alert("Gagal menampilkan link Google Drive (" + (err?.message || "unknown error") + ").");
         console.error(err);
-      } finally {
-        isDownloadingGdrive = false;
-        if (inputEl) inputEl.disabled = false;
-        if (btnLoad) {
-          btnLoad.disabled = false;
-          btnLoad.innerHTML = prevLoadHtml;
-        }
-        if (btnAppend) {
-          btnAppend.disabled = false;
-          btnAppend.innerHTML = prevAppendHtml;
-        }
       }
     }
 
     document.getElementById("btnLoadGdrive").addEventListener("click", () => handleGoogleDriveLinkSubmit(false));
     document.getElementById("btnAppendGdrive").addEventListener("click", () => handleGoogleDriveLinkSubmit(true));
 
-    // Automatically download & convert into page-by-page slides as soon as a Google Drive link is pasted
+    // Immediately show the page as soon as a Google Drive link is pasted
     document.getElementById("inputGdriveLink").addEventListener("paste", () => {
       setTimeout(() => {
         const val = (document.getElementById("inputGdriveLink")?.value || "").trim();
         if (parseGoogleDriveUrl(val)) {
           handleGoogleDriveLinkSubmit(false);
         }
-      }, 60);
+      }, 50);
     });
 
     document.getElementById("btnResetSlides").addEventListener("click", async () => {
