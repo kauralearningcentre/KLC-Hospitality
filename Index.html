@@ -470,7 +470,7 @@
             <!-- MODE FLASHCARD -->
             <div id="vocab-flashcard-area" class="flex flex-col items-center py-1">
                 <div class="w-full max-w-lg perspective-1000 mb-5">
-                    <div id="flashcard-inner" onclick="flipFlashcard()" class="relative w-full h-80 sm:h-84 transform-style-3d cursor-pointer">
+                    <div id="flashcard-inner" onclick="flipFlashcard()" class="relative w-full h-80 sm:h-[21rem] transform-style-3d cursor-pointer">
                         <!-- Depan (Inggris) -->
                         <div class="absolute inset-0 backface-hidden bg-white border border-stone-300 rounded-3xl p-5 sm:p-7 flex flex-col items-center justify-between shadow-md">
                             <div class="w-full flex items-center justify-between gap-2">
@@ -510,11 +510,11 @@
 
                 <!-- Navigasi Flashcard -->
                 <div class="flex items-center justify-between w-full max-w-xs gap-4">
-                    <button onclick="prevFlashcard()" class="btn-pill w-13 h-13 p-3.5 rounded-full bg-white border border-stone-300 text-resort-charcoal hover:bg-stone-100 flex items-center justify-center shadow-2xs" aria-label="Sebelumnya">
+                    <button onclick="prevFlashcard()" class="btn-pill w-12 h-12 p-3.5 rounded-full bg-white border border-stone-300 text-resort-charcoal hover:bg-stone-100 flex items-center justify-center shadow-2xs" aria-label="Sebelumnya">
                         <i class="fa-solid fa-arrow-left text-base"></i>
                     </button>
                     <span id="fc-counter" class="font-bold text-sm sm:text-base text-resort-charcoal text-center">1 / 180</span>
-                    <button onclick="nextFlashcard()" class="btn-pill w-13 h-13 p-3.5 rounded-full bg-resort-emerald text-white hover:bg-emerald-800 flex items-center justify-center shadow-sm" aria-label="Berikutnya">
+                    <button onclick="nextFlashcard()" class="btn-pill w-12 h-12 p-3.5 rounded-full bg-resort-emerald text-white hover:bg-emerald-800 flex items-center justify-center shadow-sm" aria-label="Berikutnya">
                         <i class="fa-solid fa-arrow-right text-base"></i>
                     </button>
                 </div>
@@ -624,7 +624,6 @@
                 </div>
             </div>
         </section>
-
         <!-- TAB 3C: SPEED WORD MINIGAME (TEBAK KATA CEPAT + TIMER + LIVE TYPING BOXES) -->
         <section id="tab-speedword" class="tab-content hidden">
             <div id="sw-header-intro" class="mb-5">
@@ -817,8 +816,7 @@
                 </div>
             </div>
         </section>
-
-        <!-- TAB 3D: STORY TRANSLATE MINIGAME (TERJEMAH CERITA EN -> ID) -->
+   <!-- TAB 3D: STORY TRANSLATE MINIGAME (TERJEMAH CERITA EN -> ID) -->
         <section id="tab-storytranslate" class="tab-content hidden">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5">
                 <div>
@@ -1066,7 +1064,7 @@
                         </button>
                     </div>
 
-                    <!-- OVERLAY GAME OVER + KUNCI JAWABAN TERJEMAHAN -->
+ <!-- OVERLAY GAME OVER + KUNCI JAWABAN TERJEMAHAN -->
                     <div id="wb-gameover-overlay" class="hidden absolute inset-0 bg-slate-950/94 backdrop-blur-sm flex flex-col items-center justify-center p-4 sm:p-6 text-center z-10 overflow-y-auto">
                         <span class="px-3 py-1 rounded-full bg-rose-500/20 border border-rose-500/40 text-rose-300 text-[10px] font-extrabold uppercase tracking-wider">
                             Kapal Tertabrak!
@@ -1108,7 +1106,7 @@
                         <div class="relative flex-1 min-w-0">
                             <i class="fa-solid fa-language absolute left-3 top-1/2 -translate-y-1/2 text-amber-300 text-sm"></i>
                             <input type="text" id="wb-mobile-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
-                                oninput="handleWordBlasterMobileInput(this)"
+                                oninput="handleWordBlasterMobileInput(this, event)" oncompositionstart="wbIsComposing = true" oncompositionend="wbIsComposing = false; handleWordBlasterMobileInput(this)" enterkeyhint="done"
                                 onfocus="handleWbMobileInputFocus()"
                                 placeholder="Ketik arti Indonesianya..."
                                 class="w-full pl-9 pr-3 py-2 sm:py-3 rounded-xl bg-slate-950 border-2 border-slate-700 focus:border-amber-400 focus:outline-none font-mono font-bold text-sm sm:text-base text-white placeholder:text-slate-500 uppercase tracking-wider">
@@ -1488,7 +1486,7 @@
                     </div>
                 </div>
 
-                <!-- Tips Santai Footer Card -->
+  <!-- Tips Santai Footer Card -->
                 <div class="rounded-3xl bg-amber-50 border-2 border-amber-300 p-5 sm:p-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                     <div class="space-y-1.5">
                         <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-amber-900 bg-amber-200/80 px-2.5 py-0.5 rounded-full">
@@ -1774,7 +1772,7 @@
     </main>
 
     <!-- MODAL POP-UP KUALITAS TERJEMAHAN (STORY TRANSLATE) -->
-    <div id="st-eval-modal" class="fixed inset-0 z-50 bg-stone-900/75 backdrop-blur-sm hidden items-center justify-center p-4 overflow-y-auto">
+    <div id="st-eval-modal" role="dialog" aria-modal="true" class="fixed inset-0 z-50 bg-stone-900/75 backdrop-blur-sm hidden items-center justify-center p-4 overflow-y-auto">
         <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-stone-200 my-auto relative">
             <button onclick="closeStoryEvalModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full hover:bg-stone-100 text-stone-500 flex items-center justify-center transition" aria-label="Tutup Pop-up">
                 <i class="fa-solid fa-xmark text-base"></i>
@@ -1866,7 +1864,7 @@
     </div>
 
     <!-- MODAL KUIS INTERAKTIF -->
-    <div id="quiz-modal" class="fixed inset-0 z-50 bg-resort-sand hidden flex-col">
+    <div id="quiz-modal" role="dialog" aria-modal="true" class="fixed inset-0 z-50 bg-resort-sand hidden flex-col">
         <!-- Header Kuis -->
         <div class="bg-white border-b border-stone-200 shrink-0">
             <div class="max-w-3xl w-full mx-auto px-3.5 sm:px-4 py-3.5 flex items-center gap-3">
@@ -1932,9 +1930,8 @@
             </div>
         </div>
     </div>
-
-    <!-- MODAL SELESAI MODUL -->
-    <div id="complete-modal" class="fixed inset-0 z-50 bg-resort-sand hidden flex-col items-center justify-center p-6 text-center">
+   <!-- MODAL SELESAI MODUL -->
+    <div id="complete-modal" role="dialog" aria-modal="true" class="fixed inset-0 z-50 bg-resort-sand hidden flex-col items-center justify-center p-6 text-center">
         <div class="bg-white border border-stone-200 rounded-3xl p-8 sm:p-10 max-w-md w-full shadow-xl">
             <div class="w-20 h-20 mx-auto rounded-full bg-amber-100 text-amber-600 flex items-center justify-center text-4xl mb-4">
                 <i class="fa-solid fa-trophy"></i>
@@ -1960,7 +1957,7 @@
     </div>
 
     <!-- MODAL PETA JALUR BELAJAR -->
-    <div id="habits-modal" class="fixed inset-0 z-50 bg-stone-900/60 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div id="habits-modal" role="dialog" aria-modal="true" class="fixed inset-0 z-50 bg-stone-900/60 backdrop-blur-sm hidden items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-stone-200 max-h-[85vh] overflow-y-auto">
             <div class="flex items-center justify-between mb-4">
                 <h3 class="font-serif font-bold text-xl text-resort-charcoal flex items-center gap-2">
@@ -2005,7 +2002,7 @@
     </div>
 
     <!-- MODAL SELAMAT DATANG & PILIH MODUL UTAMA -->
-    <div id="welcome-track-modal" class="fixed inset-0 z-50 bg-stone-900/75 backdrop-blur-sm hidden items-center justify-center p-4 overflow-y-auto">
+    <div id="welcome-track-modal" role="dialog" aria-modal="true" class="fixed inset-0 z-50 bg-stone-900/75 backdrop-blur-sm hidden items-center justify-center p-4 overflow-y-auto">
         <div class="bg-white rounded-3xl max-w-2xl w-full p-5 sm:p-8 shadow-2xl border border-stone-200 my-auto">
             <!-- Header Selamat Datang -->
             <div class="text-center mb-6">
@@ -2723,6 +2720,7 @@
                 ]
             },
 
+
             // ================= TAHAP 1: ENGLISH KICKSTART (1-11) =================
             {
                 id: 1, track: "lvl1", code: "Module 01", shortTitle: "Warm Greetings",
@@ -3304,8 +3302,7 @@
                     { type: "wordbank", question: "Susun kalimat informasi jadwal kedatangan berikut:", words: ["We", "will", "arrive", "on", "Friday", "at", "2", "PM."], answerText: "We will arrive on Friday at 2 PM." }
                 ]
             },
-
-            // ================= TAHAP 2: EVERYDAY TALK (12-21) =================
+ // ================= TAHAP 2: EVERYDAY TALK (12-21) =================
             {
                 id: 12, track: "lvl2", code: "Module 12", shortTitle: "Telling Time",
                 title: "Telling Time: Menyebutkan Jam & Jadwal Kegiatan",
@@ -3857,8 +3854,7 @@
                     { type: "wordbank", question: "Susun kalimat menerima apresiasi dengan sopan:", words: ["Thank", "you", "very", "much!", "I", "really", "appreciate", "it."], answerText: "Thank you very much! I really appreciate it." }
                 ]
             },
-
-            // ================= TAHAP 3: STORIES, PLANS & COMPARISONS (22-29) =================
+ // ================= TAHAP 3: STORIES, PLANS & COMPARISONS (22-29) =================
             {
                 id: 22, track: "lvl3", code: "Module 22", shortTitle: "Talking Future",
                 title: "Talking Future: Rencana Terjadwal vs Janji Spontan",
@@ -4878,8 +4874,7 @@
                 ]
             }
         ];
-
-        // Daftar Ucapan Semangat & Apresiasi Berdasarkan Pencapaian (Threshold)
+    // Daftar Ucapan Semangat & Apresiasi Berdasarkan Pencapaian (Threshold)
         const milestoneDefinitions = {
             mod_1: {
                 badge: "Langkah Pertama!",
@@ -5507,8 +5502,7 @@
                 toast.classList.add('hidden');
             }, 300);
         }
-
-        // ==========================================
+ // ==========================================
         // SPEED WORD MINIGAME (FIRST-LETTER + LIVE TYPING BOXES + SUMMARY)
         // ==========================================
         const customWordDefinitions = {
@@ -6146,13 +6140,13 @@
                 }
                 if (tile) {
                     slotsHtml += `
-                        <button onclick="removeJumbleSlot(${idx})" class="btn-pill w-10 h-11 sm:w-12 sm:h-13 rounded-xl bg-resort-emerald text-white font-mono font-extrabold text-lg sm:text-xl shadow-xs flex items-center justify-center border border-emerald-900">
+                        <button onclick="removeJumbleSlot(${idx})" class="btn-pill w-10 h-11 sm:w-12 sm:h-12 rounded-xl bg-resort-emerald text-white font-mono font-extrabold text-lg sm:text-xl shadow-xs flex items-center justify-center border border-emerald-900">
                             ${tile.char}
                         </button>
                     `;
                 } else {
                     slotsHtml += `
-                        <span class="w-10 h-11 sm:w-12 sm:h-13 rounded-xl bg-white border-2 border-stone-300 text-stone-300 font-mono font-bold text-lg flex items-center justify-center">
+                        <span class="w-10 h-11 sm:w-12 sm:h-12 rounded-xl bg-white border-2 border-stone-300 text-stone-300 font-mono font-bold text-lg flex items-center justify-center">
                             _
                         </span>
                     `;
@@ -6162,10 +6156,10 @@
 
             lettersEl.innerHTML = jumbleScrambledTiles.map((tile, idx) => {
                 if (tile.used) {
-                    return `<span class="w-10 h-11 sm:w-12 sm:h-13 rounded-xl bg-stone-200/70 border border-stone-300/60 opacity-35"></span>`;
+                    return `<span class="w-10 h-11 sm:w-12 sm:h-12 rounded-xl bg-stone-200/70 border border-stone-300/60 opacity-35"></span>`;
                 }
                 return `
-                    <button onclick="pickJumbleTile(${idx})" class="btn-pill w-10 h-11 sm:w-12 sm:h-13 rounded-xl bg-white hover:bg-amber-50 border-2 border-stone-300 hover:border-resort-gold text-resort-charcoal font-mono font-extrabold text-lg sm:text-xl shadow-2xs flex items-center justify-center">
+                    <button onclick="pickJumbleTile(${idx})" class="btn-pill w-10 h-11 sm:w-12 sm:h-12 rounded-xl bg-white hover:bg-amber-50 border-2 border-stone-300 hover:border-resort-gold text-resort-charcoal font-mono font-extrabold text-lg sm:text-xl shadow-2xs flex items-center justify-center">
                         ${tile.char}
                     </button>
                 `;
@@ -6336,8 +6330,7 @@
             const btn = document.getElementById('jumble-bgm-btn');
             if (btn) btn.innerHTML = `<i class="fa-solid fa-music text-resort-gold"></i> <span>Musik: Off</span>`;
         }
-
-        // ==========================================
+    // ==========================================
         // STORY TRANSLATE MINIGAME (AI MEANING CHECKER)
         // ==========================================
         function initStoryTranslate() {
@@ -7041,9 +7034,12 @@
             }, 220);
         }
 
-        function handleWordBlasterMobileInput(inp) {
+        let wbIsComposing = false;
+        function handleWordBlasterMobileInput(inp, evt) {
             if (!inp) return;
+            if ((evt && evt.isComposing) || wbIsComposing) return;
             const val = inp.value || '';
+            if (!val) return;
             for (let i = 0; i < val.length; i++) {
                 handleWordBlasterLetter(val[i]);
             }
@@ -7510,7 +7506,7 @@
             ctx.fillStyle = '#F59E0B';
             ctx.beginPath();
             ctx.moveTo(-5, 13);
-            ctx.lineTo(0, 21 + Math.random() * 5);
+            ctx.lineTo(0, 21 + (Math.sin(performance.now() * 0.03) + 1) * 2.5);
             ctx.lineTo(5, 13);
             ctx.closePath();
             ctx.fill();
@@ -7578,7 +7574,7 @@
             ctx.globalAlpha = 1;
         }
 
-        // ==========================================
+ // ==========================================
         // NAVIGASI TAB, BURGER MENU & RENDER MODUL
         // ==========================================
         function toggleBurgerMenu() {
@@ -7980,7 +7976,7 @@
             }
         }
 
-        // ==========================================
+    // ==========================================
         // BUKU SAKU (HANDBOOK)
         // ==========================================
         let currentHandbookIdx = 0;
@@ -8047,14 +8043,20 @@
             `;
         }
 
-        function copyPhraseText(text) {
+        async function copyPhraseText(text) {
             try {
-                const ta = document.createElement('textarea');
-                ta.value = text;
-                document.body.appendChild(ta);
-                ta.select();
-                document.execCommand('copy');
-                document.body.removeChild(ta);
+                if (navigator.clipboard && window.isSecureContext) {
+                    await navigator.clipboard.writeText(text);
+                } else {
+                    const ta = document.createElement('textarea');
+                    ta.value = text;
+                    ta.style.position = 'fixed';
+                    ta.style.opacity = '0';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(ta);
+                }
                 showToast('Kalimat berhasil disalin!');
             } catch (e) {
                 showToast('Gagal menyalin teks.');
@@ -8505,7 +8507,7 @@
             if (q) speakText(q.audioText || q.question, rate);
         }
 
-        // ==========================================
+    // ==========================================
         // AUDIO & MODAL HELPERS
         // ==========================================
         function parseFormulaBranches(formula) {
@@ -8713,6 +8715,23 @@
             return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;');
         }
 
+        let preferredEnglishVoice = null;
+        function resolveEnglishVoice() {
+            if (!('speechSynthesis' in window)) return null;
+            const voices = window.speechSynthesis.getVoices() || [];
+            if (!voices.length) return null;
+            preferredEnglishVoice =
+                voices.find(v => /en-US/i.test(v.lang) && /Google|Samantha|Microsoft|Natural/i.test(v.name)) ||
+                voices.find(v => /en-US/i.test(v.lang)) ||
+                voices.find(v => /^en/i.test(v.lang)) ||
+                null;
+            return preferredEnglishVoice;
+        }
+        if ('speechSynthesis' in window) {
+            resolveEnglishVoice();
+            window.speechSynthesis.onvoiceschanged = resolveEnglishVoice;
+        }
+
         function speakText(text, rate = 0.95) {
             try {
                 if (!('speechSynthesis' in window) || !text) return;
@@ -8721,6 +8740,8 @@
                 const clean = String(text).replace(/\[.*?\]/g, '').trim();
                 const u = new SpeechSynthesisUtterance(clean);
                 u.lang = 'en-US';
+                const voice = preferredEnglishVoice || resolveEnglishVoice();
+                if (voice) u.voice = voice;
                 u.rate = rate;
                 window.speechSynthesis.speak(u);
             } catch (e) {}
@@ -8836,8 +8857,9 @@
     </script>
     <script type="module">
 
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getDatabase, ref, set, get, update, onValue, push, remove, onChildAdded } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getDatabase, ref, set, get, update, onValue, push, remove, onChildAdded } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
 
     pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 
@@ -8852,7 +8874,28 @@
     };
 
     const liveClassApp = initializeApp(firebaseConfig, "liveClass");
+    const liveAuth = getAuth(liveClassApp);
     const db = getDatabase(liveClassApp);
+    let liveClassUid = null;
+
+    async function ensureLiveClassAuth() {
+      if (liveAuth.currentUser) {
+        liveClassUid = liveAuth.currentUser.uid;
+        return liveClassUid;
+      }
+      const cred = await signInAnonymously(liveAuth);
+      liveClassUid = cred.user.uid;
+      return liveClassUid;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
 
     const defaultSlides = [
       {
@@ -9041,9 +9084,9 @@
           <i class="fa-solid ${isJoin ? "fa-user-plus" : "fa-hand"}"></i>
         </div>
         <div class="min-w-0 flex-1">
-          <p class="text-xs font-bold ${isJoin ? "text-indigo-400" : "text-amber-400"} uppercase tracking-wider">${title}</p>
-          <p class="text-sm font-bold text-white truncate">${name}</p>
-          <p class="text-[10px] text-slate-400">${subtitle}</p>
+          <p class="text-xs font-bold ${isJoin ? "text-indigo-400" : "text-amber-400"} uppercase tracking-wider">${escapeHtml(title)}</p>
+          <p class="text-sm font-bold text-white truncate">${escapeHtml(name)}</p>
+          <p class="text-[10px] text-slate-400">${escapeHtml(subtitle)}</p>
         </div>
         <button class="text-slate-400 hover:text-white text-xs p-1" onclick="this.parentElement.remove()">
           <i class="fa-solid fa-xmark"></i>
@@ -9058,7 +9101,7 @@
       }, 6000);
     }
 
-    // Updates persistent fullscreen banners for Join Requests & Hand Raises
+ // Updates persistent fullscreen banners for Join Requests & Hand Raises
     function updateFullscreenBanners() {
       const handReminderEl = document.getElementById("teacherFsHandReminder");
       const handTextEl = document.getElementById("teacherFsReminderText");
@@ -9147,13 +9190,13 @@
     function renderSlideContent(container, slide) {
       if (!slide) return;
       if (slide.type === "image") {
-        container.innerHTML = `<img src="${slide.src}" alt="${slide.title}" draggable="false" class="slide-img max-h-[72vh] w-auto object-contain rounded-lg shadow-md select-none bg-white transition-all duration-200" />`;
+        container.innerHTML = `<img src="${escapeHtml(slide.src)}" alt="${escapeHtml(slide.title)}" draggable="false" class="slide-img max-h-[72vh] w-auto object-contain rounded-lg shadow-md select-none bg-white transition-all duration-200" />`;
       } else {
         container.innerHTML = `
           <div class="max-w-2xl text-center p-6 sm:p-12 bg-gradient-to-br from-indigo-600 to-slate-800 rounded-2xl text-white shadow-xl border border-indigo-400/30 select-none">
             <span class="inline-block px-3 py-1 bg-white/15 rounded-full text-xs font-semibold mb-4 tracking-wide uppercase">Presentation Slide</span>
-            <h2 class="text-2xl sm:text-4xl font-extrabold mb-4 leading-tight">${slide.heading}</h2>
-            <p class="text-sm sm:text-base text-indigo-100 leading-relaxed">${slide.body}</p>
+            <h2 class="text-2xl sm:text-4xl font-extrabold mb-4 leading-tight">${escapeHtml(slide.heading)}</h2>
+            <p class="text-sm sm:text-base text-indigo-100 leading-relaxed">${escapeHtml(slide.body)}</p>
           </div>
         `;
       }
@@ -9225,7 +9268,9 @@
       isTeacherMode = true;
 
       try {
+        const uid = await ensureLiveClassAuth();
         await set(ref(db, `rooms/${currentRoom}`), {
+          teacherUid: uid,
           currentSlide: 0,
           slides: slidesData,
           createdAt: Date.now()
@@ -9424,15 +9469,15 @@
         listEl.innerHTML = pendingRequestsList.map((item) => `
           <div class="flex items-center justify-between bg-indigo-50 border border-indigo-200 px-3 py-2 rounded-xl gap-2">
             <div class="min-w-0 flex-1">
-              <p class="font-bold text-indigo-950 text-xs truncate">${item.name}</p>
-              <p class="text-[10px] text-indigo-600">${item.time || ""}</p>
+              <p class="font-bold text-indigo-950 text-xs truncate">${escapeHtml(item.name)}</p>
+              <p class="text-[10px] text-indigo-600">${escapeHtml(item.time || "")}</p>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
-              <button onclick="approveStudentRequest('${item.id}')" title="Accept Student"
+              <button onclick="approveStudentRequest('${escapeHtml(item.id)}')" title="Accept Student"
                 class="w-7 h-7 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white flex items-center justify-center text-xs shadow-sm transition">
                 <i class="fa-solid fa-check"></i>
               </button>
-              <button onclick="declineStudentRequest('${item.id}')" title="Decline Student"
+              <button onclick="declineStudentRequest('${escapeHtml(item.id)}')" title="Decline Student"
                 class="w-7 h-7 rounded-lg bg-rose-100 hover:bg-rose-600 text-rose-600 hover:text-white flex items-center justify-center text-xs transition">
                 <i class="fa-solid fa-xmark"></i>
               </button>
@@ -9473,9 +9518,9 @@
           <div class="flex items-center justify-between bg-amber-50 border border-amber-200 px-3 py-2 rounded-xl">
             <div class="flex items-center gap-2 min-w-0">
               <i class="fa-solid fa-hand text-amber-500 text-xs shrink-0"></i>
-              <span class="font-semibold text-amber-900 text-xs truncate">${item.name}</span>
+              <span class="font-semibold text-amber-900 text-xs truncate">${escapeHtml(item.name)}</span>
             </div>
-            <span class="text-[10px] text-amber-600 shrink-0 ml-2">${item.time}</span>
+            <span class="text-[10px] text-amber-600 shrink-0 ml-2">${escapeHtml(item.time || "")}</span>
           </div>
         `).join("");
       });
@@ -9531,6 +9576,7 @@
       btnJoin.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Checking room...`;
 
       try {
+        const uid = await ensureLiveClassAuth();
         const roomSnap = await get(ref(db, `rooms/${codeInput}`));
         if (!roomSnap.exists()) {
           alert("Room code not found! Please check the code provided by your teacher.");
@@ -9546,6 +9592,7 @@
         const newReqRef = push(ref(db, `rooms/${currentRoom}/requests`));
         studentRequestId = newReqRef.key;
         await set(newReqRef, {
+          uid: uid,
           name: studentName,
           status: "pending",
           time: now
