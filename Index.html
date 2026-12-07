@@ -103,15 +103,20 @@
             z-index: 9998 !important;
             margin: 0 !important;
         }
+        .is-fullscreen #teacherSlideStageBox,
+        .is-fullscreen #studentSlideStageBox {
+            max-width: min(96vw, calc(84vh * 16 / 9)) !important;
+            max-height: 84vh !important;
+        }
         .is-fullscreen .slide-img {
-            max-height: 92vh !important;
-            max-width: 96vw !important;
+            max-height: 100% !important;
+            max-width: 100% !important;
         }
         .is-fullscreen .slide-html-frame {
-            height: 82vh !important;
-            max-height: 82vh !important;
-            width: 96vw !important;
-            max-width: 96vw !important;
+            height: 100% !important;
+            max-height: 100% !important;
+            width: 100% !important;
+            max-width: 100% !important;
         }
         #teacherStage.is-fullscreen #teacherAnnotateBar {
             border-radius: 0 !important;
@@ -1749,10 +1754,12 @@
                         </div>
 
                         <!-- Teacher Zoom Viewport -->
-                        <div id="teacherZoomViewport" class="zoom-viewport flex-1 relative flex items-center justify-center p-4">
+                        <div id="teacherZoomViewport" class="zoom-viewport flex-1 relative flex items-center justify-center p-2 sm:p-4">
                             <div id="teacherZoomCanvas" class="zoom-canvas relative flex items-center justify-center w-full h-full">
-                                <div id="teacherSlideContainer" class="flex items-center justify-center w-full h-full"></div>
-                                <canvas id="teacherAnnotationCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-20"></canvas>
+                                <div id="teacherSlideStageBox" class="relative w-full max-w-5xl aspect-video max-h-full flex items-center justify-center overflow-hidden rounded-xl">
+                                    <div id="teacherSlideContainer" class="flex items-center justify-center w-full h-full"></div>
+                                    <canvas id="teacherAnnotationCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-20"></canvas>
+                                </div>
                             </div>
 
                             <div class="absolute bottom-3 right-3 z-30 flex items-center gap-1 bg-stone-900/60 hover:bg-stone-900/90 backdrop-blur-md border border-white/15 px-1.5 py-1 rounded-full shadow-lg transition-all duration-300">
@@ -1769,7 +1776,7 @@
                         </div>
 
                         <!-- Teacher Navigation Controls -->
-                        <div class="bg-stone-800/90 hover:bg-stone-800 backdrop-blur px-4 py-3 flex items-center justify-between border-t border-stone-700 transition-colors z-20">
+                        <div class="bg-stone-800/90 hover:bg-stone-800 backdrop-blur px-4 py-3 flex flex-wrap items-center justify-between gap-2 border-t border-stone-700 transition-colors z-20">
                             <button id="btnPrevSlide" class="btn-pill px-4 py-2 bg-stone-700 hover:bg-stone-600 disabled:opacity-40 text-white rounded-full text-xs sm:text-sm font-bold flex items-center gap-2 transition">
                                 <i class="fa-solid fa-chevron-left"></i> Previous
                             </button>
@@ -1853,10 +1860,12 @@
                     </div>
 
                     <!-- Student Zoom Viewport -->
-                    <div id="studentZoomViewport" class="zoom-viewport flex-1 relative flex items-center justify-center p-2 sm:p-5">
+                    <div id="studentZoomViewport" class="zoom-viewport flex-1 relative flex items-center justify-center p-2 sm:p-4">
                         <div id="studentZoomCanvas" class="zoom-canvas relative flex items-center justify-center w-full h-full">
-                            <div id="studentSlideContainer" class="flex items-center justify-center w-full h-full"></div>
-                            <canvas id="studentAnnotationCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-20"></canvas>
+                            <div id="studentSlideStageBox" class="relative w-full max-w-5xl aspect-video max-h-full flex items-center justify-center overflow-hidden rounded-xl">
+                                <div id="studentSlideContainer" class="flex items-center justify-center w-full h-full"></div>
+                                <canvas id="studentAnnotationCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-20"></canvas>
+                            </div>
                         </div>
 
                         <div class="absolute bottom-3 right-3 z-30 flex items-center gap-1 bg-stone-900/60 hover:bg-stone-900/90 backdrop-blur-md border border-white/15 px-1.5 py-1 rounded-full shadow-lg transition-all duration-300">
@@ -9379,7 +9388,6 @@ ${clone.outerHTML}
       const host = parsed.hostname.toLowerCase();
       if (!host.includes("google.com")) return null;
 
-      // Extract File ID from /d/<ID>/ or ?id=<ID>
       const pathMatch = parsed.pathname.match(/\/d\/([a-zA-Z0-9_-]{10,})/);
       const queryId = parsed.searchParams.get("id");
       const fileId = (pathMatch && pathMatch[1]) || (queryId && /^[a-zA-Z0-9_-]{10,}$/.test(queryId) ? queryId : null);
@@ -9388,63 +9396,161 @@ ${clone.outerHTML}
       if (host.includes("docs.google.com")) {
         if (parsed.pathname.includes("/presentation/")) {
           return {
-            title: "Google Slides Presentation",
-            embedUrl: `https://docs.google.com/presentation/d/${fileId}/embed?start=false&loop=false&delayms=3000`
+            title: "Google Slides",
+            gdriveKind: "slides",
+            fileId,
+            downloadUrls: [
+              `https://docs.google.com/presentation/d/${fileId}/export/pdf`,
+              `https://drive.google.com/uc?export=download&id=${fileId}`
+            ]
           };
         }
         if (parsed.pathname.includes("/document/")) {
           return {
-            title: "Google Docs Document",
-            embedUrl: `https://docs.google.com/document/d/${fileId}/preview`
+            title: "Google Docs",
+            gdriveKind: "doc",
+            fileId,
+            downloadUrls: [
+              `https://docs.google.com/document/d/${fileId}/export?format=pdf`,
+              `https://drive.google.com/uc?export=download&id=${fileId}`
+            ]
           };
         }
         if (parsed.pathname.includes("/spreadsheets/")) {
           return {
-            title: "Google Sheets Spreadsheet",
-            embedUrl: `https://docs.google.com/spreadsheets/d/${fileId}/preview`
-          };
-        }
-        if (parsed.pathname.includes("/forms/")) {
-          return {
-            title: "Google Form",
-            embedUrl: `https://docs.google.com/forms/d/${fileId}/viewform?embedded=true`
+            title: "Google Sheets",
+            gdriveKind: "sheet",
+            fileId,
+            downloadUrls: [
+              `https://docs.google.com/spreadsheets/d/${fileId}/export?format=pdf&portrait=false&fitw=true`,
+              `https://drive.google.com/uc?export=download&id=${fileId}`
+            ]
           };
         }
       }
 
       return {
-        title: "Google Drive File",
-        embedUrl: `https://drive.google.com/file/d/${fileId}/preview`
+        title: "Google Drive Document",
+        gdriveKind: "file",
+        fileId,
+        downloadUrls: [
+          `https://drive.usercontent.google.com/download?id=${fileId}&export=download&confirm=t`,
+          `https://drive.google.com/uc?export=download&confirm=t&id=${fileId}`,
+          `https://drive.google.com/uc?export=download&id=${fileId}`,
+          `https://docs.google.com/presentation/d/${fileId}/export/pdf`,
+          `https://docs.google.com/document/d/${fileId}/export?format=pdf`
+        ]
       };
+    }
+
+    async function fetchBinaryWithProxies(targetUrl) {
+      const endpoints = [
+        targetUrl,
+        `https://corsproxy.io/?url=${encodeURIComponent(targetUrl)}`,
+        `https://corsproxy.io/?${encodeURIComponent(targetUrl)}`,
+        `https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`,
+        `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(targetUrl)}`
+      ];
+
+      for (const ep of endpoints) {
+        try {
+          const resp = await fetch(ep, { mode: "cors" });
+          if (!resp.ok) continue;
+          const blob = await resp.blob();
+          if (!blob || blob.size < 100) continue;
+
+          const mime = (blob.type || "").toLowerCase();
+          if (mime.includes("text/html")) {
+            // Check if Google returned a large-file virus scan confirmation HTML page with a real download form/link
+            const htmlText = await blob.text();
+            const confirmMatch = htmlText.match(/name="confirm"\s+value="([^"]+)"/i) || htmlText.match(/[?&]confirm=([a-zA-Z0-9_-]+)/i);
+            const uuidMatch = htmlText.match(/name="uuid"\s+value="([^"]+)"/i);
+            const idMatch = targetUrl.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+            if (confirmMatch && idMatch) {
+              const confirmedUrl = `https://drive.usercontent.google.com/download?id=${idMatch[1]}&export=download&confirm=${encodeURIComponent(confirmMatch[1])}${uuidMatch ? `&uuid=${encodeURIComponent(uuidMatch[1])}` : ""}`;
+              const retryEp = ep.startsWith("https://corsproxy.io/?url=")
+                ? `https://corsproxy.io/?url=${encodeURIComponent(confirmedUrl)}`
+                : ep.startsWith("https://api.allorigins.win")
+                ? `https://api.allorigins.win/raw?url=${encodeURIComponent(confirmedUrl)}`
+                : confirmedUrl;
+              const resp2 = await fetch(retryEp, { mode: "cors" });
+              if (resp2.ok) {
+                const blob2 = await resp2.blob();
+                if (blob2 && blob2.size > 100 && !(blob2.type || "").toLowerCase().includes("text/html")) {
+                  return blob2;
+                }
+              }
+            }
+            continue;
+          }
+          return blob;
+        } catch (_) {
+          // Try next proxy
+        }
+      }
+      return null;
+    }
+
+    async function downloadGoogleDriveAsSlides(parsedInfo, onStatus) {
+      let downloadedBlob = null;
+
+      for (const url of parsedInfo.downloadUrls) {
+        if (onStatus) onStatus("Downloading file...");
+        downloadedBlob = await fetchBinaryWithProxies(url);
+        if (downloadedBlob) break;
+      }
+
+      if (!downloadedBlob) {
+        throw new Error("Tidak dapat mengunduh file dari Google Drive. Pastikan link sudah diatur ke 'Anyone with the link' (Siapa saja yang memiliki link) dan berformat PDF, Gambar, Google Slides, atau Google Docs.");
+      }
+
+      const mime = (downloadedBlob.type || "").toLowerCase();
+      const headerBytes = new Uint8Array(await downloadedBlob.slice(0, 8).arrayBuffer());
+      const isPdfMagic = headerBytes[0] === 0x25 && headerBytes[1] === 0x50 && headerBytes[2] === 0x44 && headerBytes[3] === 0x46; // %PDF
+      const isPngMagic = headerBytes[0] === 0x89 && headerBytes[1] === 0x50 && headerBytes[2] === 0x4E && headerBytes[3] === 0x47;
+      const isJpgMagic = headerBytes[0] === 0xFF && headerBytes[1] === 0xD8 && headerBytes[2] === 0xFF;
+      const isWebpMagic = headerBytes[0] === 0x52 && headerBytes[1] === 0x49 && headerBytes[2] === 0x46 && headerBytes[3] === 0x46;
+
+      // Feed directly into the exact same extractPdfSlides / compressImage pipeline used for local file uploads!
+      if (mime.includes("pdf") || isPdfMagic) {
+        const pdfFile = new File([downloadedBlob], `${parsedInfo.title}.pdf`, { type: "application/pdf" });
+        return await extractPdfSlides(pdfFile, (curr, total) => {
+          if (onStatus) onStatus(`Page ${curr}/${total}...`);
+        });
+      }
+
+      if (mime.startsWith("image/") || isPngMagic || isJpgMagic || isWebpMagic) {
+        if (onStatus) onStatus("Processing image...");
+        const imgFile = new File([downloadedBlob], `${parsedInfo.title}.jpg`, { type: mime || "image/jpeg" });
+        const compressedBase64 = await compressImage(imgFile);
+        return [{
+          title: parsedInfo.title,
+          type: "image",
+          src: compressedBase64
+        }];
+      }
+
+      throw new Error("Format file Google Drive tidak didukung untuk tampilan slide halaman per halaman. Gunakan file PDF, Gambar (JPG/PNG), Google Slides, atau Google Docs.");
     }
 
     function renderSlideContent(container, slide) {
       if (!slide) return;
       if (slide.type === "image") {
-        container.innerHTML = `<img src="${escapeHtml(slide.src)}" alt="${escapeHtml(slide.title)}" draggable="false" class="slide-img max-h-[72vh] w-auto object-contain rounded-lg shadow-md select-none bg-white transition-all duration-200" />`;
+        container.innerHTML = `<img src="${escapeHtml(slide.src)}" alt="${escapeHtml(slide.title)}" draggable="false" class="slide-img w-full h-full object-contain rounded-xl shadow-md select-none bg-white transition-all duration-200" />`;
       } else if (slide.type === "html") {
         const iframe = document.createElement("iframe");
         iframe.title = slide.title || "HTML Presentation Slide";
         iframe.setAttribute("sandbox", "allow-scripts allow-same-origin");
-        iframe.className = "slide-html-frame w-full h-[64vh] sm:h-[70vh] max-w-5xl rounded-xl shadow-lg bg-white border-0 transition-all duration-200";
+        iframe.className = "slide-html-frame relative z-10 w-full h-full rounded-xl shadow-lg bg-white border-0 transition-all duration-200";
         iframe.srcdoc = slide.html || "";
-        container.innerHTML = "";
-        container.appendChild(iframe);
-      } else if (slide.type === "gdrive") {
-        const iframe = document.createElement("iframe");
-        iframe.title = slide.title || "Google Drive Document";
-        iframe.src = slide.src || "";
-        iframe.setAttribute("allow", "autoplay; fullscreen");
-        iframe.setAttribute("referrerpolicy", "no-referrer-when-downgrade");
-        iframe.className = "slide-html-frame w-full h-[64vh] sm:h-[70vh] max-w-5xl rounded-xl shadow-lg bg-white border-0 transition-all duration-200";
         container.innerHTML = "";
         container.appendChild(iframe);
       } else {
         container.innerHTML = `
-          <div class="max-w-2xl text-center p-6 sm:p-12 bg-gradient-to-br from-indigo-600 to-slate-800 rounded-2xl text-white shadow-xl border border-indigo-400/30 select-none">
+          <div class="w-full h-full flex flex-col items-center justify-center text-center p-6 sm:p-12 bg-gradient-to-br from-indigo-600 to-slate-800 rounded-xl text-white shadow-xl border border-indigo-400/30 select-none">
             <span class="inline-block px-3 py-1 bg-white/15 rounded-full text-xs font-semibold mb-4 tracking-wide uppercase">Presentation Slide</span>
             <h2 class="text-2xl sm:text-4xl font-extrabold mb-4 leading-tight">${escapeHtml(slide.heading)}</h2>
-            <p class="text-sm sm:text-base text-indigo-100 leading-relaxed">${escapeHtml(slide.body)}</p>
+            <p class="text-sm sm:text-base text-indigo-100 leading-relaxed max-w-xl">${escapeHtml(slide.body)}</p>
           </div>
         `;
       }
@@ -9744,12 +9850,21 @@ ${clone.outerHTML}
       teacherAnnoCanvas.addEventListener("pointercancel", finishAnnoStroke);
     }
 
-    window.addEventListener("resize", () => {
+    const handleAnnotationCanvasResize = () => {
       if (isTeacherMode) redrawTeacherAnnotations();
       if (studentAnnoCanvas && window._lastStudentAnnotations) {
         renderAnnotationsOnCanvas(studentAnnoCanvas, window._lastStudentAnnotations);
       }
-    });
+    };
+    window.addEventListener("resize", handleAnnotationCanvasResize);
+
+    if (typeof ResizeObserver !== "undefined") {
+      const annoResizeObserver = new ResizeObserver(() => handleAnnotationCanvasResize());
+      const tBox = document.getElementById("teacherSlideStageBox");
+      const sBox = document.getElementById("studentSlideStageBox");
+      if (tBox) annoResizeObserver.observe(tBox);
+      if (sBox) annoResizeObserver.observe(sBox);
+    }
 
     document.getElementById("btnStartTeacher").addEventListener("click", async () => {
       const pinInputEl = document.getElementById("inputTeacherPin");
@@ -9897,9 +10012,13 @@ ${clone.outerHTML}
       }
     });
 
+    let isDownloadingGdrive = false;
+
     async function handleGoogleDriveLinkSubmit(appendMode = false) {
-      if (!isTeacherMode || !currentRoom) return;
+      if (!isTeacherMode || !currentRoom || isDownloadingGdrive) return;
       const inputEl = document.getElementById("inputGdriveLink");
+      const btnLoad = document.getElementById("btnLoadGdrive");
+      const btnAppend = document.getElementById("btnAppendGdrive");
       const rawVal = (inputEl?.value || "").trim();
       const parsed = parseGoogleDriveUrl(rawVal);
 
@@ -9909,22 +10028,33 @@ ${clone.outerHTML}
         return;
       }
 
-      const newSlide = {
-        title: parsed.title,
-        type: "gdrive",
-        src: parsed.embedUrl
+      isDownloadingGdrive = true;
+      const prevLoadHtml = btnLoad ? btnLoad.innerHTML : "";
+      const prevAppendHtml = btnAppend ? btnAppend.innerHTML : "";
+      if (btnLoad) btnLoad.disabled = true;
+      if (btnAppend) btnAppend.disabled = true;
+      if (inputEl) inputEl.disabled = true;
+
+      const setStatus = (msg) => {
+        if (btnLoad) {
+          btnLoad.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>${escapeHtml(msg)}</span>`;
+        }
       };
 
       try {
+        const convertedSlides = await downloadGoogleDriveAsSlides(parsed, setStatus);
+        setStatus("Sending to room...");
+
         if (appendMode) {
-          slidesData = [...slidesData, newSlide];
-          currentSlideIndex = slidesData.length - 1;
+          const startIdx = slidesData.length;
+          slidesData = [...slidesData, ...convertedSlides];
+          currentSlideIndex = startIdx;
           await update(ref(db, `rooms/${currentRoom}`), {
             currentSlide: currentSlideIndex,
             slides: slidesData
           });
         } else {
-          slidesData = [newSlide];
+          slidesData = convertedSlides;
           currentSlideIndex = 0;
           slideAnnotationsMap = {};
           await update(ref(db, `rooms/${currentRoom}`), {
@@ -9937,13 +10067,34 @@ ${clone.outerHTML}
         if (inputEl) inputEl.value = "";
         updateTeacherUI();
       } catch (err) {
-        alert("Gagal memuat link Google Drive ke ruang kelas (" + (err?.message || "unknown error") + ").");
+        alert(err?.message || "Gagal mengunduh dokumen dari Google Drive.");
         console.error(err);
+      } finally {
+        isDownloadingGdrive = false;
+        if (inputEl) inputEl.disabled = false;
+        if (btnLoad) {
+          btnLoad.disabled = false;
+          btnLoad.innerHTML = prevLoadHtml;
+        }
+        if (btnAppend) {
+          btnAppend.disabled = false;
+          btnAppend.innerHTML = prevAppendHtml;
+        }
       }
     }
 
     document.getElementById("btnLoadGdrive").addEventListener("click", () => handleGoogleDriveLinkSubmit(false));
     document.getElementById("btnAppendGdrive").addEventListener("click", () => handleGoogleDriveLinkSubmit(true));
+
+    // Automatically download & convert into page-by-page slides as soon as a Google Drive link is pasted
+    document.getElementById("inputGdriveLink").addEventListener("paste", () => {
+      setTimeout(() => {
+        const val = (document.getElementById("inputGdriveLink")?.value || "").trim();
+        if (parseGoogleDriveUrl(val)) {
+          handleGoogleDriveLinkSubmit(false);
+        }
+      }, 60);
+    });
 
     document.getElementById("btnResetSlides").addEventListener("click", async () => {
       slidesData = [...defaultSlides];
@@ -10236,7 +10387,10 @@ ${clone.outerHTML}
         renderSlideContent(document.getElementById("studentSlideContainer"), slides[idx]);
         const slideAnnos = (data.annotations && data.annotations[idx]) ? data.annotations[idx] : [];
         window._lastStudentAnnotations = slideAnnos;
-        requestAnimationFrame(() => renderAnnotationsOnCanvas(studentAnnoCanvas, slideAnnos));
+        requestAnimationFrame(() => {
+          renderAnnotationsOnCanvas(studentAnnoCanvas, slideAnnos);
+          requestAnimationFrame(() => renderAnnotationsOnCanvas(studentAnnoCanvas, slideAnnos));
+        });
         document.getElementById("studentSlideNum").textContent = idx + 1;
         document.getElementById("studentTotalSlides").textContent = slides.length;
       });
