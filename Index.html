@@ -1651,20 +1651,20 @@
                         </div>
                     </div>
 
-                    <!-- Google Drive Public Link Loader (Simple Instant Preview) -->
+                    <!-- Google Drive Instant Preview Iframe Loader -->
                     <div class="pt-3 border-t border-stone-100 flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
                         <div class="relative flex-1 min-w-0">
                             <i class="fa-brands fa-google-drive absolute left-3.5 top-1/2 -translate-y-1/2 text-resort-emerald text-sm"></i>
                             <input type="url" id="inputGdriveLink"
                                 onkeydown="if(event.key==='Enter'){ event.preventDefault(); document.getElementById('btnLoadGdrive').click(); }"
-                                placeholder="Paste Google Drive / Docs / Slides / Sheets link (Anyone with the link)..."
+                                placeholder="Paste public Google Drive / Docs / Slides / Sheets link (Anyone with the link)..."
                                 class="w-full pl-9 pr-3.5 py-2 bg-resort-sand/70 border border-stone-300 rounded-full text-xs sm:text-sm font-medium text-resort-charcoal focus:outline-none focus:border-resort-emerald" />
                         </div>
                         <div class="flex items-center gap-1.5 shrink-0">
-                            <button type="button" id="btnLoadGdrive" class="btn-pill flex-1 sm:flex-none px-4 py-2 rounded-full bg-resort-emerald hover:bg-emerald-800 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-2xs transition" title="Show Google Drive document on screen">
-                                <i class="fa-solid fa-link"></i> <span>Show Page</span>
+                            <button type="button" id="btnLoadGdrive" class="btn-pill flex-1 sm:flex-none px-4 py-2 rounded-full bg-resort-emerald hover:bg-emerald-800 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-2xs transition" title="Preview Google Drive file immediately">
+                                <i class="fa-solid fa-eye"></i> <span>Preview Link</span>
                             </button>
-                            <button type="button" id="btnAppendGdrive" class="btn-pill flex-1 sm:flex-none px-3.5 py-2 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 text-xs font-bold flex items-center justify-center gap-1 transition" title="Add as another slide">
+                            <button type="button" id="btnAppendGdrive" class="btn-pill flex-1 sm:flex-none px-3.5 py-2 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 text-xs font-bold flex items-center justify-center gap-1 transition" title="Add as a new slide">
                                 <i class="fa-solid fa-plus"></i> <span>Add Slide</span>
                             </button>
                         </div>
@@ -9291,13 +9291,14 @@
       const arrayBuffer = await file.arrayBuffer();
       const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
       const totalPages = pdf.numPages;
-      const extracted = [];
+      const extracted = new Array(totalPages);
+      const baseName = file.name.replace(/\.pdf$/i, "");
+      let completedCount = 0;
 
-      for (let pageNum = 1; pageNum <= totalPages; pageNum++) {
-        if (onProgress) onProgress(pageNum, totalPages);
+      const renderSinglePage = async (pageNum) => {
         const page = await pdf.getPage(pageNum);
         const unscaledViewport = page.getViewport({ scale: 1 });
-        const scale = Math.min(1.8, 1280 / unscaledViewport.width);
+        const scale = Math.min(1.6, 1080 / unscaledViewport.width);
         const viewport = page.getViewport({ scale });
 
         const canvas = document.createElement("canvas");
@@ -9306,12 +9307,24 @@
         const ctx = canvas.getContext("2d");
 
         await page.render({ canvasContext: ctx, viewport }).promise;
-        extracted.push({
-          title: `${file.name.replace(/\.pdf$/i, "")} - Page ${pageNum}`,
+        extracted[pageNum - 1] = {
+          title: `${baseName} - Page ${pageNum}`,
           type: "image",
-          src: canvas.toDataURL("image/jpeg", 0.72)
-        });
+          src: canvas.toDataURL("image/jpeg", 0.68)
+        };
+        completedCount++;
+        if (onProgress) onProgress(completedCount, totalPages);
+      };
+
+      const BATCH_SIZE = 4;
+      for (let start = 1; start <= totalPages; start += BATCH_SIZE) {
+        const batch = [];
+        for (let p = start; p < start + BATCH_SIZE && p <= totalPages; p++) {
+          batch.push(renderSinglePage(p));
+        }
+        await Promise.all(batch);
       }
+
       return extracted;
     }
 
@@ -9388,7 +9401,6 @@ ${clone.outerHTML}
       const host = parsed.hostname.toLowerCase();
       if (!host.includes("google.com")) return null;
 
-      // Extract File ID from /d/<ID>/ or ?id=<ID>
       const pathMatch = parsed.pathname.match(/\/d\/([a-zA-Z0-9_-]{10,})/);
       const queryId = parsed.searchParams.get("id");
       const fileId = (pathMatch && pathMatch[1]) || (queryId && /^[a-zA-Z0-9_-]{10,}$/.test(queryId) ? queryId : null);
@@ -9397,7 +9409,7 @@ ${clone.outerHTML}
       if (host.includes("docs.google.com")) {
         if (parsed.pathname.includes("/presentation/")) {
           return {
-            title: "Google Slides Presentation",
+            title: "Google Slides",
             src: `https://docs.google.com/presentation/d/${fileId}/embed?start=false&loop=false&delayms=60000`
           };
         }
@@ -9422,7 +9434,7 @@ ${clone.outerHTML}
       }
 
       return {
-        title: "Google Drive File",
+        title: "Google Drive Preview",
         src: `https://drive.google.com/file/d/${fileId}/preview`
       };
     }
@@ -9441,7 +9453,7 @@ ${clone.outerHTML}
         container.appendChild(iframe);
       } else if (slide.type === "gdrive") {
         const iframe = document.createElement("iframe");
-        iframe.title = slide.title || "Google Drive Document";
+        iframe.title = slide.title || "Google Drive Preview";
         iframe.src = slide.src || "";
         iframe.setAttribute("allow", "autoplay; fullscreen");
         iframe.setAttribute("referrerpolicy", "no-referrer-when-downgrade");
@@ -9928,7 +9940,7 @@ ${clone.outerHTML}
       const parsed = parseGoogleDriveUrl(rawVal);
 
       if (!parsed) {
-        alert("Link Google Drive tidak valid. Tempel link Google Drive / Docs / Slides / Sheets yang diatur ke 'Anyone with the link'.");
+        alert("Invalid Google Drive link. Paste a Google Drive / Docs / Slides / Sheets URL set to 'Anyone with the link'.");
         inputEl?.focus();
         return;
       }
@@ -9961,7 +9973,7 @@ ${clone.outerHTML}
         if (inputEl) inputEl.value = "";
         updateTeacherUI();
       } catch (err) {
-        alert("Gagal menampilkan link Google Drive (" + (err?.message || "unknown error") + ").");
+        alert("Failed to sync Google Drive preview (" + (err?.message || "unknown error") + ").");
         console.error(err);
       }
     }
@@ -9969,14 +9981,13 @@ ${clone.outerHTML}
     document.getElementById("btnLoadGdrive").addEventListener("click", () => handleGoogleDriveLinkSubmit(false));
     document.getElementById("btnAppendGdrive").addEventListener("click", () => handleGoogleDriveLinkSubmit(true));
 
-    // Immediately show the page as soon as a Google Drive link is pasted
     document.getElementById("inputGdriveLink").addEventListener("paste", () => {
       setTimeout(() => {
         const val = (document.getElementById("inputGdriveLink")?.value || "").trim();
         if (parseGoogleDriveUrl(val)) {
           handleGoogleDriveLinkSubmit(false);
         }
-      }, 50);
+      }, 40);
     });
 
     document.getElementById("btnResetSlides").addEventListener("click", async () => {
