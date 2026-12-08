@@ -97,7 +97,7 @@
     <header class="sticky top-0 z-40 bg-[#0b1712]/95 backdrop-blur-md border-b border-emerald-800/60">
         <div class="max-w-6xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
             <!-- Brand & Hero Avatar -->
-            <div class="flex items-center gap-2 min-w-0">
+            <div class="flex items-center gap-2.5 min-w-0">
                 <button onclick="openShopModal('skins')" title="Ganti Kostum / Avatar Hero" id="hud-avatar-btn" class="w-10 h-10 rounded-xl bg-amber-400 text-stone-950 flex items-center justify-center text-xl font-extrabold shadow-sm shrink-0 border-2 border-white/60 hover:scale-105 transition">
                     🧑‍🎓
                 </button>
@@ -144,6 +144,17 @@
                     <i class="fa-solid fa-store"></i>
                     <span class="hidden sm:inline">Shop</span>
                 </button>
+
+                <span class="h-5 w-[1px] bg-emerald-800/80 mx-0.5 hidden sm:inline-block"></span>
+
+                <!-- Stylish RPG Portal Back Button -->
+                <a href="https://kauralearningcentre.github.io/KLC-Hospitality/Index.html"
+                   onclick="return handleBackToPortal(event)"
+                   title="Simpan Progres & Kembali ke Halaman Utama"
+                   class="group btn-rpg px-3 py-1.5 rounded-full bg-gradient-to-r from-emerald-900 to-teal-900 hover:from-emerald-800 hover:to-teal-800 text-emerald-100 border border-amber-400/50 hover:border-amber-300 font-extrabold text-xs flex items-center gap-1.5 shadow-md transition-all">
+                    <i class="fa-solid fa-dungeon text-amber-300 group-hover:-translate-x-0.5 transition-transform"></i>
+                    <span class="hidden md:inline">Portal Utama</span>
+                </a>
             </div>
         </div>
     </header>
@@ -555,6 +566,33 @@
                 </div>
             </div>
         </div>
+
+        <!-- BOTTOM RPG PORTAL RETURN CARD -->
+        <div class="rpg-panel rounded-3xl p-4 sm:p-5 border-2 border-emerald-700/70 bg-gradient-to-r from-[#13261f] via-[#162d24] to-[#13261f] flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5 text-center sm:text-left">
+                <div class="w-12 h-12 rounded-2xl bg-amber-400/15 border border-amber-400/40 text-amber-300 flex items-center justify-center text-2xl shrink-0 shadow-inner">
+                    🏯
+                </div>
+                <div>
+                    <span class="text-[10px] font-extrabold uppercase tracking-widest text-amber-300 block">
+                        Gerbang Desa Kaura
+                    </span>
+                    <h3 class="font-serif font-extrabold text-sm sm:text-base text-white">
+                        Selesai Berpetualang Hari Ini?
+                    </h3>
+                    <p class="text-xs text-stone-300 mt-0.5">
+                        Progres belajarmu tersimpan otomatis. Kembali ke beranda utama untuk memilih modul pembelajaran lainnya.
+                    </p>
+                </div>
+            </div>
+
+            <a href="https://kauralearningcentre.github.io/KLC-Hospitality/Index.html"
+               onclick="return handleBackToPortal(event)"
+               class="group btn-rpg w-full sm:w-auto px-6 py-3 rounded-2xl bg-gradient-to-r from-amber-400 to-amber-300 hover:from-amber-300 hover:to-yellow-200 text-stone-950 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2.5 shadow-lg border border-white/50 shrink-0">
+                <i class="fa-solid fa-arrow-left-long group-hover:-translate-x-1 transition-transform"></i>
+                <span>Kembali ke Halaman Utama</span>
+            </a>
+        </div>
     </main>
 
     <!-- CREATIVE COMMONS MUSIC ATTRIBUTION FOOTER -->
@@ -752,10 +790,13 @@
                         <strong id="auth-profile-fullname" class="text-base text-stone-900">Siswa Kaura</strong>
                         <span id="auth-profile-username" class="text-xs text-stone-600 block">@username</span>
                     </div>
-                    <button onclick="logoutRpgUser()" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs">
+                    <button onclick="logoutRpgUser(false)" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs">
                         Logout
                     </button>
                 </div>
+                <p class="text-[11px] text-amber-900/80 pt-1 border-t border-amber-200">
+                    <i class="fa-solid fa-clock mr-1"></i> Demi keamanan akun di perangkat kelas, akun akan <b>logout otomatis</b> jika tidak aktif selama 15 menit.
+                </p>
             </div>
 
             <div id="auth-form-view" class="space-y-3 text-xs">
@@ -5316,6 +5357,7 @@
                     username: prof.username,
                     fullName: prof.fullName
                 };
+                recordUserActivity();
                 rpgState.level = prof.level;
                 rpgState.xp = prof.xp;
                 rpgState.gold = prof.gold;
@@ -5351,12 +5393,51 @@
             }
         }
 
-        function logoutRpgUser() {
+        function logoutRpgUser(isAuto = false) {
+            if (!rpgState.user) return;
+            const prevName = rpgState.user.fullName || rpgState.user.username;
+            // Sync latest state to cloud before logging out
+            syncBattleResultToCloud({ chapter: rpgState.activeChapter, logBattle: false });
             rpgState.user = null;
+            localStorage.removeItem("kaura_rpg_last_active_ts");
             saveRpgState();
             updateAllHud();
             closeAuthModal();
-            showRpgToast("Kamu keluar dari akun Cloud (Mode Lokal aktif).");
+            if (isAuto) {
+                showRpgToast(`⏱️ Sesi ${prevName} otomatis logout karena tidak ada aktivitas (15 menit).`);
+            } else {
+                showRpgToast("Kamu keluar dari akun Cloud (Mode Lokal aktif).");
+            }
+        }
+
+        function handleBackToPortal(e) {
+            saveRpgState();
+            if (rpgState.user && rpgState.gasUrl) {
+                syncBattleResultToCloud({ chapter: rpgState.activeChapter, logBattle: false });
+            }
+            return true;
+        }
+
+        // ================= AUTO-LOGOUT INACTIVITY GUARD (15 MENIT) =================
+        const AUTO_LOGOUT_IDLE_MS = 15 * 60 * 1000; // 15 menit tidak aktif -> auto logout
+        let lastUserActivityTs = Date.now();
+
+        function recordUserActivity() {
+            lastUserActivityTs = Date.now();
+            if (rpgState.user) {
+                try {
+                    localStorage.setItem("kaura_rpg_last_active_ts", String(lastUserActivityTs));
+                } catch (_) {}
+            }
+        }
+
+        function checkAutoLogoutIdle() {
+            if (!rpgState.user) return;
+            const storedTs = Number(localStorage.getItem("kaura_rpg_last_active_ts") || 0);
+            const effectiveLastTs = Math.max(lastUserActivityTs, storedTs);
+            if (effectiveLastTs > 0 && Date.now() - effectiveLastTs >= AUTO_LOGOUT_IDLE_MS) {
+                logoutRpgUser(true);
+            }
         }
 
         function syncBattleResultToCloud(summary) {
@@ -5448,6 +5529,12 @@
         // ================= INITIALIZE RPG v4 =================
         window.addEventListener("DOMContentLoaded", () => {
             loadRpgState();
+            checkAutoLogoutIdle();
+            recordUserActivity();
+            ["click", "keydown", "touchstart", "mousemove"].forEach((evt) => {
+                window.addEventListener(evt, recordUserActivity, { passive: true });
+            });
+            setInterval(checkAutoLogoutIdle, 15000);
             const highestUnlocked = getHighestUnlockedChapter();
             if (!isChapterUnlocked(rpgState.activeChapter)) {
                 rpgState.activeChapter = highestUnlocked;
