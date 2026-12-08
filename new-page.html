@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
     <title>Kaura Quest RPG v4 — Legends of East Bali</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23064E3B' stroke='%23FCD34D' stroke-width='3'/%3E%3Ctext x='32' y='42' font-size='30' text-anchor='middle'%3E⚔️%3C/text%3E%3C/svg%3E">
     <script src="https://cdn.tailwindcss.com"></script>
@@ -23,13 +23,17 @@
         }
     </script>
     <style>
-        body {
+        html, body {
             background: #0a120f;
             color: #f5f5f4;
             font-family: 'Inter', system-ui, sans-serif;
             overflow-x: hidden;
+            max-width: 100vw;
             -webkit-tap-highlight-color: transparent;
         }
+        /* Hide scrollbars on horizontal pill bars while keeping touch scroll */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
         .rpg-panel {
             background: linear-gradient(180deg, #14231d 0%, #0d1713 100%);
             border: 2px solid #29463a;
@@ -93,68 +97,92 @@
         <source src="https://raw.githubusercontent.com/kauralearningcentre/KLC-Hospitality/main/battle-bgm.mp3" type="audio/mpeg">
     </audio>
 
-    <!-- TOP RPG TRAINER HUD -->
+    <!-- TOP RPG TRAINER HUD (RESPONSIVE MOBILE + DESKTOP) -->
     <header class="sticky top-0 z-40 bg-[#0b1712]/95 backdrop-blur-md border-b border-emerald-800/60">
-        <div class="max-w-6xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
-            <!-- Brand & Hero Avatar -->
-            <div class="flex items-center gap-2.5 min-w-0">
-                <button onclick="openShopModal('skins')" title="Ganti Kostum / Avatar Hero" id="hud-avatar-btn" class="w-10 h-10 rounded-xl bg-amber-400 text-stone-950 flex items-center justify-center text-xl font-extrabold shadow-sm shrink-0 border-2 border-white/60 hover:scale-105 transition">
-                    🧑‍🎓
-                </button>
-                <div class="truncate">
-                    <h1 class="font-serif font-extrabold text-sm sm:text-base text-white tracking-tight truncate">
-                        KAURA QUEST RPG
-                    </h1>
-                    <div class="flex items-center gap-1.5 text-[10px] sm:text-[11px] font-bold text-emerald-300 truncate">
-                        <span id="hud-lvl" class="px-1.5 py-0.2 rounded bg-amber-400 text-stone-950 font-mono font-extrabold">Lv.1</span>
-                        <span id="hud-rank" class="truncate">Novice Traveler</span>
+        <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2 sm:py-0 sm:h-16 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <!-- Row 1: Brand, Hero Avatar & Mobile Quick Actions -->
+            <div class="flex items-center justify-between gap-2 min-w-0">
+                <div class="flex items-center gap-2 min-w-0">
+                    <button onclick="openShopModal('skins')" title="Ganti Kostum / Avatar Hero" id="hud-avatar-btn" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-amber-400 text-stone-950 flex items-center justify-center text-lg sm:text-xl font-extrabold shadow-sm shrink-0 border-2 border-white/60 hover:scale-105 transition">
+                        🧑‍🎓
+                    </button>
+                    <div class="min-w-0">
+                        <h1 class="font-serif font-extrabold text-xs sm:text-base text-white tracking-tight truncate">
+                            KAURA QUEST RPG
+                        </h1>
+                        <div class="flex items-center gap-1.5 text-[10px] sm:text-[11px] font-bold text-emerald-300 truncate">
+                            <span id="hud-lvl" class="px-1.5 py-0.2 rounded bg-amber-400 text-stone-950 font-mono font-extrabold">Lv.1</span>
+                            <span id="hud-rank" class="truncate">Novice Traveler</span>
+                        </div>
                     </div>
+                </div>
+
+                <!-- Mobile-only right controls (Musik, Akun, Portal) -->
+                <div class="flex sm:hidden items-center gap-1.5 shrink-0">
+                    <button onclick="toggleBgmMusic()" id="btn-bgm-toggle-mob" title="Musik Latar RPG" class="btn-rpg w-8 h-8 rounded-full bg-stone-800 hover:bg-stone-700 text-stone-200 border border-stone-600 flex items-center justify-center text-xs">
+                        <i id="bgm-icon-mob" class="fa-solid fa-volume-xmark text-stone-400"></i>
+                    </button>
+                    <button onclick="openAuthModal()" title="Akun Siswa & Cloud Sync" class="btn-rpg px-2.5 h-8 rounded-full bg-emerald-800 text-emerald-100 border border-emerald-500/40 font-bold text-[11px] flex items-center gap-1">
+                        <i class="fa-solid fa-user-shield text-amber-300"></i>
+                        <span id="hud-username-mob" class="max-w-[56px] truncate">Guest</span>
+                    </button>
+                    <a href="https://kauralearningcentre.github.io/KLC-Hospitality/Index.html"
+                       onclick="return handleBackToPortal(event)"
+                       title="Kembali ke Halaman Utama"
+                       class="btn-rpg px-2.5 h-8 rounded-full bg-emerald-950 text-emerald-100 border border-amber-400/50 font-extrabold text-[11px] flex items-center gap-1">
+                        <i class="fa-solid fa-dungeon text-amber-300"></i>
+                        <span>Portal</span>
+                    </a>
                 </div>
             </div>
 
-            <!-- Stamina, XP, Gold, Music & Menu Controls -->
-            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                <!-- Stamina Pill + Live Regen Timer -->
-                <button onclick="openShopModal('stamina')" title="Stamina Energi Duel (Klik untuk Refill)" class="btn-rpg flex items-center gap-1.5 bg-sky-950/90 hover:bg-sky-900 border border-sky-500/50 px-2.5 py-1.5 rounded-full text-xs">
-                    <i class="fa-solid fa-bolt text-sky-400"></i>
-                    <span id="hud-stamina" class="font-mono font-extrabold text-sky-200">100/100</span>
-                    <span id="hud-stamina-timer" class="hidden lg:inline font-mono text-[10px] text-sky-400">FULL</span>
-                </button>
+            <!-- Row 2 on Mobile / Right Side on Desktop: Stamina, Gold, Shop & Desktop Controls -->
+            <div class="flex items-center justify-between sm:justify-end gap-1.5 sm:gap-2 pt-1.5 sm:pt-0 border-t border-emerald-900/60 sm:border-t-0">
+                <div class="flex items-center gap-1.5">
+                    <!-- Stamina Pill + Live Regen Timer -->
+                    <button onclick="openShopModal('stamina')" title="Stamina Energi Duel (Klik untuk Refill)" class="btn-rpg flex items-center gap-1.5 bg-sky-950/90 hover:bg-sky-900 border border-sky-500/50 px-2.5 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-xs">
+                        <i class="fa-solid fa-bolt text-sky-400"></i>
+                        <span id="hud-stamina" class="font-mono font-extrabold text-sky-200">100/100</span>
+                        <span id="hud-stamina-timer" class="font-mono text-[10px] text-sky-400">FULL</span>
+                    </button>
 
-                <!-- Gold Coins -->
-                <button onclick="openShopModal('items')" title="Buka Village Merchant Shop" class="btn-rpg flex items-center gap-1 bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 px-2.5 py-1.5 rounded-full text-amber-300 font-mono font-extrabold text-xs">
-                    <i class="fa-solid fa-coins text-amber-400"></i>
-                    <span id="hud-gold">60</span>
-                </button>
+                    <!-- Gold Coins -->
+                    <button onclick="openShopModal('items')" title="Buka Village Merchant Shop" class="btn-rpg flex items-center gap-1 bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 px-2.5 py-1 sm:py-1.5 rounded-full text-amber-300 font-mono font-extrabold text-[11px] sm:text-xs">
+                        <i class="fa-solid fa-coins text-amber-400"></i>
+                        <span id="hud-gold">60</span>
+                    </button>
+                </div>
 
-                <!-- BGM Music Toggle -->
-                <button onclick="toggleBgmMusic()" id="btn-bgm-toggle" title="Musik Latar RPG" class="btn-rpg px-2.5 py-1.5 rounded-full bg-stone-800 hover:bg-stone-700 text-stone-200 border border-stone-600 font-bold text-xs flex items-center gap-1">
-                    <i id="bgm-icon" class="fa-solid fa-volume-xmark text-stone-400"></i>
-                    <span id="bgm-label" class="hidden md:inline">Musik</span>
-                </button>
+                <div class="flex items-center gap-1.5 sm:gap-2">
+                    <!-- Desktop BGM Toggle -->
+                    <button onclick="toggleBgmMusic()" id="btn-bgm-toggle" title="Musik Latar RPG" class="hidden sm:flex btn-rpg px-2.5 py-1.5 rounded-full bg-stone-800 hover:bg-stone-700 text-stone-200 border border-stone-600 font-bold text-xs items-center gap-1">
+                        <i id="bgm-icon" class="fa-solid fa-volume-xmark text-stone-400"></i>
+                        <span id="bgm-label" class="hidden md:inline">Musik</span>
+                    </button>
 
-                <!-- Account / Cloud Sync -->
-                <button onclick="openAuthModal()" title="Akun Siswa & Cloud Sync" class="btn-rpg px-2.5 py-1.5 rounded-full bg-emerald-800 hover:bg-emerald-700 text-emerald-100 border border-emerald-500/40 font-bold text-xs flex items-center gap-1">
-                    <i class="fa-solid fa-user-shield text-amber-300"></i>
-                    <span id="hud-username" class="hidden sm:inline max-w-[74px] truncate">Guest</span>
-                </button>
+                    <!-- Desktop Account / Cloud Sync -->
+                    <button onclick="openAuthModal()" title="Akun Siswa & Cloud Sync" class="hidden sm:flex btn-rpg px-2.5 py-1.5 rounded-full bg-emerald-800 hover:bg-emerald-700 text-emerald-100 border border-emerald-500/40 font-bold text-xs items-center gap-1">
+                        <i class="fa-solid fa-user-shield text-amber-300"></i>
+                        <span id="hud-username" class="max-w-[74px] truncate">Guest</span>
+                    </button>
 
-                <!-- Shop Shortcut -->
-                <button onclick="openShopModal('items')" class="btn-rpg px-3 py-1.5 rounded-full bg-amber-400 hover:bg-amber-300 text-stone-950 font-extrabold text-xs flex items-center gap-1 shadow-xs">
-                    <i class="fa-solid fa-store"></i>
-                    <span class="hidden sm:inline">Shop</span>
-                </button>
+                    <!-- Shop Shortcut (Always visible) -->
+                    <button onclick="openShopModal('items')" class="btn-rpg px-3 py-1 sm:py-1.5 rounded-full bg-amber-400 hover:bg-amber-300 text-stone-950 font-extrabold text-[11px] sm:text-xs flex items-center gap-1 shadow-xs">
+                        <i class="fa-solid fa-store"></i>
+                        <span>Shop</span>
+                    </button>
 
-                <span class="h-5 w-[1px] bg-emerald-800/80 mx-0.5 hidden sm:inline-block"></span>
+                    <span class="h-5 w-[1px] bg-emerald-800/80 mx-0.5 hidden sm:inline-block"></span>
 
-                <!-- Stylish RPG Portal Back Button -->
-                <a href="https://kauralearningcentre.github.io/KLC-Hospitality/Index.html"
-                   onclick="return handleBackToPortal(event)"
-                   title="Simpan Progres & Kembali ke Halaman Utama"
-                   class="group btn-rpg px-3 py-1.5 rounded-full bg-gradient-to-r from-emerald-900 to-teal-900 hover:from-emerald-800 hover:to-teal-800 text-emerald-100 border border-amber-400/50 hover:border-amber-300 font-extrabold text-xs flex items-center gap-1.5 shadow-md transition-all">
-                    <i class="fa-solid fa-dungeon text-amber-300 group-hover:-translate-x-0.5 transition-transform"></i>
-                    <span class="hidden md:inline">Portal Utama</span>
-                </a>
+                    <!-- Desktop Stylish RPG Portal Back Button -->
+                    <a href="https://kauralearningcentre.github.io/KLC-Hospitality/Index.html"
+                       onclick="return handleBackToPortal(event)"
+                       title="Simpan Progres & Kembali ke Halaman Utama"
+                       class="hidden sm:flex group btn-rpg px-3 py-1.5 rounded-full bg-gradient-to-r from-emerald-900 to-teal-900 hover:from-emerald-800 hover:to-teal-800 text-emerald-100 border border-amber-400/50 hover:border-amber-300 font-extrabold text-xs items-center gap-1.5 shadow-md transition-all">
+                        <i class="fa-solid fa-dungeon text-amber-300 group-hover:-translate-x-0.5 transition-transform"></i>
+                        <span class="hidden md:inline">Portal Utama</span>
+                    </a>
+                </div>
             </div>
         </div>
     </header>
@@ -218,6 +246,10 @@
                     <span class="text-[10px] font-mono font-bold text-emerald-200 bg-black/30 px-2.5 py-0.5 rounded-full border border-white/10">
                         XP: <b id="banner-xp-text">0 / 100</b>
                     </span>
+                    <button id="guest-limit-pill" onclick="openAuthModal()" class="text-[10px] font-extrabold text-amber-200 bg-amber-500/20 hover:bg-amber-500/30 px-2.5 py-0.5 rounded-full border border-amber-400/40 flex items-center gap-1">
+                        <i class="fa-solid fa-lock text-amber-300"></i>
+                        <span>Mode Guest: Maks. Ch. 03 (Login untuk Full 36 Ch)</span>
+                    </button>
                 </div>
                 <h2 id="active-quest-title" class="font-serif font-extrabold text-lg sm:text-2xl text-white">
                     Active Quest: Chapter 01 — Warm Greetings
@@ -228,7 +260,7 @@
             </div>
 
             <!-- 4 Region Selector Tabs -->
-            <div class="flex flex-wrap gap-1.5 shrink-0">
+            <div class="grid grid-cols-2 sm:flex sm:flex-wrap gap-1.5 shrink-0">
                 <button onclick="selectRegion(1)" id="reg-btn-1" class="reg-btn btn-rpg px-3 py-2 rounded-xl text-xs font-extrabold bg-amber-400 text-stone-950">
                     1. Kickstart (1-11)
                 </button>
@@ -269,19 +301,19 @@
                     </div>
 
                     <!-- 2D CANVAS OVERWORLD -->
-                    <div class="relative w-full aspect-[16/10] min-h-[340px] sm:min-h-[430px] rounded-2xl overflow-hidden border-2 border-emerald-700/70 bg-[#183829] select-none">
-                        <canvas id="overworldCanvas" class="w-full h-full block cursor-pointer"></canvas>
+                    <div class="relative w-full aspect-[16/11] sm:aspect-[16/10] min-h-[250px] sm:min-h-[430px] rounded-2xl overflow-hidden border-2 border-emerald-700/70 bg-[#183829] select-none">
+                        <canvas id="overworldCanvas" class="w-full h-full block cursor-pointer touch-manipulation"></canvas>
 
                         <!-- Floating Talk Prompt on Map -->
-                        <div id="map-talk-prompt" class="hidden absolute bottom-3 left-1/2 -translate-x-1/2 z-20">
-                            <button onclick="interactNearestNpc()" class="btn-rpg px-5 py-2.5 rounded-full bg-amber-400 hover:bg-amber-300 text-stone-950 font-extrabold text-xs sm:text-sm shadow-xl border-2 border-white flex items-center gap-2 animate-bounce">
-                                <i class="fa-solid fa-comment-dots"></i>
-                                <span id="map-talk-label">Bicara dengan NPC</span>
+                        <div id="map-talk-prompt" class="hidden absolute bottom-2.5 left-1/2 -translate-x-1/2 z-20 w-[92%] sm:w-auto flex justify-center">
+                            <button onclick="interactNearestNpc()" class="btn-rpg px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-amber-400 hover:bg-amber-300 text-stone-950 font-extrabold text-xs sm:text-sm shadow-xl border-2 border-white flex items-center gap-2 animate-bounce max-w-full">
+                                <i class="fa-solid fa-comment-dots shrink-0"></i>
+                                <span id="map-talk-label" class="truncate">Bicara dengan NPC</span>
                             </button>
                         </div>
 
-                        <!-- IN-UNIVERSE DUEL PREPARATION OVERLAY (ZERO TECHNICAL JARGON) -->
-                        <div id="prep-duel-overlay" class="hidden absolute inset-0 z-50 bg-stone-950/92 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center">
+                        <!-- IN-UNIVERSE DUEL PREPARATION OVERLAY (FULLSCREEN ON MOBILE) -->
+                        <div id="prep-duel-overlay" class="hidden fixed sm:absolute inset-0 z-50 bg-stone-950/95 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center">
                             <div id="prep-npc-emoji" class="w-20 h-20 rounded-3xl bg-emerald-900 border-2 border-amber-400 flex items-center justify-center text-4xl animate-bounce mb-3 shadow-xl">
                                 🧙‍♂️
                             </div>
@@ -296,8 +328,8 @@
                             </p>
                         </div>
 
-                        <!-- MULTI-LINE RPG STORY DIALOGUE CUTSCENE OVERLAY -->
-                        <div id="dialogue-overlay" class="hidden absolute inset-0 z-30 bg-black/75 backdrop-blur-xs p-4 sm:p-6 flex flex-col justify-end">
+                        <!-- MULTI-LINE RPG STORY DIALOGUE CUTSCENE OVERLAY (FULLSCREEN ON MOBILE) -->
+                        <div id="dialogue-overlay" class="hidden fixed sm:absolute inset-0 z-50 sm:z-30 bg-black/85 sm:bg-black/75 backdrop-blur-xs p-4 sm:p-6 flex flex-col justify-center sm:justify-end">
                             <div class="pkmn-box rounded-2xl p-4 sm:p-5 space-y-3">
                                 <div class="flex items-center justify-between gap-3 border-b-2 border-slate-200 pb-2.5">
                                     <div class="flex items-center gap-3 min-w-0">
@@ -341,11 +373,11 @@
                             </div>
                         </div>
 
-                        <!-- POKEMON-STYLE PROGRESSIVE TURN-BASED BATTLE ARENA OVERLAY -->
-                        <div id="battle-overlay" class="hidden absolute inset-0 z-40 bg-gradient-to-b from-sky-900 via-emerald-950 to-stone-950 flex flex-col justify-between p-3 sm:p-4 overflow-y-auto">
+                        <!-- POKEMON-STYLE PROGRESSIVE TURN-BASED BATTLE ARENA OVERLAY (FULLSCREEN ON MOBILE) -->
+                        <div id="battle-overlay" class="hidden fixed sm:absolute inset-0 z-50 sm:z-40 bg-gradient-to-b from-sky-900 via-emerald-950 to-stone-950 flex flex-col justify-between p-3 sm:p-4 overflow-y-auto">
                             <!-- TOP ARENA: OPPONENT STATUS BOX & SPRITE -->
                             <div class="flex items-start justify-between gap-2 shrink-0 relative">
-                                <div class="pkmn-box rounded-2xl px-3 py-2 w-56 sm:w-72 shrink-0">
+                                <div class="pkmn-box rounded-2xl px-2.5 sm:px-3 py-2 flex-1 min-w-0 max-w-[225px] sm:max-w-[288px]">
                                     <div class="flex items-center justify-between gap-1">
                                         <span id="btl-enemy-name" class="font-extrabold text-xs sm:text-sm text-slate-900 truncate">Elder Wayan</span>
                                         <span id="btl-enemy-lvl" class="font-mono font-extrabold text-[11px] text-emerald-800">Ch.01</span>
@@ -389,7 +421,7 @@
                                     <div class="w-16 sm:w-20 h-3 bg-amber-400/25 rounded-full blur-[1px] -mt-1 border border-amber-300/30"></div>
                                 </div>
 
-                                <div class="pkmn-box rounded-2xl px-3 py-2 w-56 sm:w-72 shrink-0">
+                                <div class="pkmn-box rounded-2xl px-2.5 sm:px-3 py-2 flex-1 min-w-0 max-w-[225px] sm:max-w-[288px]">
                                     <div class="flex items-center justify-between gap-1">
                                         <span class="font-extrabold text-xs sm:text-sm text-slate-900">Hero (You)</span>
                                         <div class="flex items-center gap-1">
@@ -519,17 +551,14 @@
                         </div>
                     </div>
 
-                    <!-- D-PAD & QUICK ACTION BAR BELOW MAP -->
-                    <div class="flex flex-wrap items-center justify-between gap-3 pt-3">
-                        <div class="flex items-center gap-1.5">
-                            <button onclick="moveHero(-1,0)" class="btn-rpg w-10 h-10 rounded-xl bg-emerald-950 hover:bg-emerald-800 border border-emerald-700 text-white flex items-center justify-center"><i class="fa-solid fa-arrow-left"></i></button>
-                            <button onclick="moveHero(0,-1)" class="btn-rpg w-10 h-10 rounded-xl bg-emerald-950 hover:bg-emerald-800 border border-emerald-700 text-white flex items-center justify-center"><i class="fa-solid fa-arrow-up"></i></button>
-                            <button onclick="moveHero(0,1)" class="btn-rpg w-10 h-10 rounded-xl bg-emerald-950 hover:bg-emerald-800 border border-emerald-700 text-white flex items-center justify-center"><i class="fa-solid fa-arrow-down"></i></button>
-                            <button onclick="moveHero(1,0)" class="btn-rpg w-10 h-10 rounded-xl bg-emerald-950 hover:bg-emerald-800 border border-emerald-700 text-white flex items-center justify-center"><i class="fa-solid fa-arrow-right"></i></button>
-                            <span class="text-[11px] text-stone-400 ml-2 hidden sm:inline">Gunakan <b>WASD / Panah</b> atau tap pada peta</span>
+                    <!-- TOUCH ACTION BAR BELOW MAP (D-PAD ARROWS REMOVED) -->
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pt-3">
+                        <div class="flex items-center gap-2 text-[11px] sm:text-xs text-emerald-200/90 bg-emerald-950/60 border border-emerald-800/70 px-3 py-2 rounded-2xl">
+                            <i class="fa-solid fa-hand-pointer text-amber-300 animate-pulse"></i>
+                            <span>Sentuh / geser layar peta untuk berjalan &amp; ganti scene quest</span>
                         </div>
 
-                        <button onclick="startCurrentChapterQuest()" class="btn-rpg px-5 py-2.5 rounded-full bg-amber-400 hover:bg-amber-300 text-stone-950 font-extrabold text-xs sm:text-sm flex items-center gap-2 shadow-md">
+                        <button onclick="startCurrentChapterQuest()" class="btn-rpg w-full sm:w-auto justify-center px-5 py-3 sm:py-2.5 rounded-full bg-amber-400 hover:bg-amber-300 text-stone-950 font-extrabold text-xs sm:text-sm flex items-center gap-2 shadow-md">
                             <i class="fa-solid fa-play"></i>
                             <span id="btn-play-active-ch">Mainkan Quest Chapter 01 (-20⚡)</span>
                         </button>
@@ -538,7 +567,7 @@
             </div>
 
             <!-- RIGHT COL: SEQUENTIAL 36-CHAPTER QUEST CHRONICLE LIST -->
-            <div class="rpg-panel rounded-3xl p-4 sm:p-5 flex flex-col justify-between gap-4 max-h-[680px]">
+            <div class="rpg-panel rounded-3xl p-4 sm:p-5 flex flex-col justify-between gap-4 max-h-[520px] lg:max-h-[680px]">
                 <div class="flex items-center justify-between border-b border-emerald-800/70 pb-3 shrink-0">
                     <div>
                         <h3 class="font-serif font-extrabold text-base text-white flex items-center gap-2">
@@ -3157,13 +3186,19 @@
             const icon = document.getElementById("bgm-icon");
             const btn = document.getElementById("btn-bgm-toggle");
 
+            const iconMob = document.getElementById("bgm-icon-mob");
+            const btnMob = document.getElementById("btn-bgm-toggle-mob");
             if (bgmRuntime.enabled) {
                 if (icon) icon.className = "fa-solid fa-volume-high text-amber-300";
                 if (btn) btn.classList.add("border-amber-400/60");
+                if (iconMob) iconMob.className = "fa-solid fa-volume-high text-amber-300";
+                if (btnMob) btnMob.classList.add("border-amber-400/60");
                 startBgmTrack(bgmRuntime.mode);
             } else {
                 if (icon) icon.className = "fa-solid fa-volume-xmark text-stone-400";
                 if (btn) btn.classList.remove("border-amber-400/60");
+                if (iconMob) iconMob.className = "fa-solid fa-volume-xmark text-stone-400";
+                if (btnMob) btnMob.classList.remove("border-amber-400/60");
                 stopBgmTrack();
                 showRpgToast("🔇 Musik Latar Dimatikan");
             }
@@ -3253,14 +3288,31 @@
             }, 3400);
         }
 
-        // ================= SEQUENTIAL LOCK & HERO SKIN HELPERS =================
+        // ================= SEQUENTIAL LOCK, GUEST 3-CHAPTER LIMIT & HERO SKIN HELPERS =================
+        const GUEST_MAX_CHAPTER = 3;
+
+        function isGuestMode() {
+            return !rpgState.user;
+        }
+
+        function isGuestChapterBlocked(chNum) {
+            return isGuestMode() && chNum > GUEST_MAX_CHAPTER;
+        }
+
+        function promptGuestLoginForMoreChapters(chNum = 4) {
+            showRpgToast(`🔒 Mode Tamu (Guest) maksimal sampai Chapter 03! Login / Daftar gratis untuk membuka Chapter ${String(chNum).padStart(2, "0")}–36.`);
+            openAuthModal();
+        }
+
         function getHighestUnlockedChapter() {
+            const cap = isGuestMode() ? GUEST_MAX_CHAPTER : 36;
             if (!rpgState.clearedChapters.length) return 1;
             const maxCleared = Math.max(...rpgState.clearedChapters);
-            return Math.min(36, maxCleared + 1);
+            return Math.min(cap, maxCleared + 1);
         }
 
         function isChapterUnlocked(chNum) {
+            if (isGuestChapterBlocked(chNum)) return false;
             return chNum <= getHighestUnlockedChapter();
         }
 
@@ -3278,7 +3330,49 @@
             return skin.emoji;
         }
 
-        // ================= ANIMATED 2D PROCEDURAL VILLAGE OVERWORLD =================
+        // ================= 36 DISTINCT CHAPTER VISUAL SCENES & TOUCH OVERWORLD =================
+        const CHAPTER_SCENES = {
+            1:  { title: "Gerbang Kickstart Village", skyTop: "#38bdf8", skyBot: "#bae6fd", groundA: "#235c3e", groundB: "#2a6d4a", path: "#e7d3b5", pathEdge: "#b89f7d", arch: "candi", prop: "🌺", particle: "petal", water: "#0284c7" },
+            2:  { title: "Balai Bahasa Lontar", skyTop: "#0ea5e9", skyBot: "#e0f2fe", groundA: "#1e5945", groundB: "#256b53", path: "#f1f5f9", pathEdge: "#94a3b8", arch: "pavilion", prop: "📚", particle: "sparkle", water: "#0369a1" },
+            3:  { title: "Jalur Hutan & Mata Air", skyTop: "#10b981", skyBot: "#a7f3d0", groundA: "#164e36", groundB: "#1c5e42", path: "#d6c3a5", pathEdge: "#927858", arch: "forest", prop: "🌲", particle: "firefly", water: "#0d9488" },
+            4:  { title: "Taman Pagi Desa Manggis", skyTop: "#f59e0b", skyBot: "#fef3c7", groundA: "#2d6a3e", groundB: "#357a48", path: "#fde68a", pathEdge: "#d97706", arch: "garden", prop: "🌻", particle: "petal", water: "#0284c7" },
+            5:  { title: "Beranda Keluarga Agung", skyTop: "#fb923c", skyBot: "#ffedd5", groundA: "#3b5e3c", groundB: "#466e47", path: "#fed7aa", pathEdge: "#c2410c", arch: "villa", prop: "🏡", particle: "petal", water: "#0ea5e9" },
+            6:  { title: "Pos Penjagaan & Menara Kunci", skyTop: "#64748b", skyBot: "#cbd5e1", groundA: "#2b4c3f", groundB: "#345b4b", path: "#e2e8f0", pathEdge: "#64748b", arch: "tower", prop: "🗝️", particle: "sparkle", water: "#1d4ed8" },
+            7:  { title: "Perpustakaan Gulungan Suci", skyTop: "#d97706", skyBot: "#fef3c7", groundA: "#3f4e3c", groundB: "#4b5d48", path: "#fef9c3", pathEdge: "#ca8a04", arch: "library", prop: "📜", particle: "sparkle", water: "#0369a1" },
+            8:  { title: "Sanggar Ukiran & Tenun Warna", skyTop: "#ec4899", skyBot: "#fce7f3", groundA: "#28594c", groundB: "#316b5b", path: "#fbcfe8", pathEdge: "#db2777", arch: "studio", prop: "🎨", particle: "petal", water: "#0284c7" },
+            9:  { title: "Persimpangan Kompas Penjelajah", skyTop: "#0284c7", skyBot: "#bae6fd", groundA: "#2c5e3b", groundB: "#346e46", path: "#e0f2fe", pathEdge: "#0284c7", arch: "compass", prop: "🧭", particle: "leaf", water: "#0369a1" },
+            10: { title: "Candi Bentar Kesopanan", skyTop: "#f97316", skyBot: "#ffedd5", groundA: "#24543c", groundB: "#2c6448", path: "#fde68a", pathEdge: "#b45309", arch: "candi", prop: "🏮", particle: "petal", water: "#0284c7" },
+            11: { title: "Arena Boss • Gerbang Waktu", skyTop: "#7f1d1d", skyBot: "#fca5a5", groundA: "#3b1d2a", groundB: "#4a2435", path: "#fecdd3", pathEdge: "#e11d48", arch: "bossgate", prop: "🔥", particle: "ember", water: "#be123c" },
+
+            12: { title: "Dermaga Utama Everyday Harbor", skyTop: "#0369a1", skyBot: "#bae6fd", groundA: "#164e63", groundB: "#1b5e78", path: "#e0f2fe", pathEdge: "#0284c7", arch: "pier", prop: "⚓", particle: "spray", water: "#0284c7" },
+            13: { title: "Menara Siaran Pelabuhan", skyTop: "#0284c7", skyBot: "#e0f2fe", groundA: "#155e75", groundB: "#1a708c", path: "#f1f5f9", pathEdge: "#64748b", arch: "tower", prop: "📡", particle: "spray", water: "#0369a1" },
+            14: { title: "Warung Kuliner Pesisir", skyTop: "#ea580c", skyBot: "#ffedd5", groundA: "#1e565c", groundB: "#256970", path: "#fed7aa", pathEdge: "#c2410c", arch: "warung", prop: "🍜", particle: "ember", water: "#0284c7" },
+            15: { title: "Pasar Tenun & Butik Bali", skyTop: "#9333ea", skyBot: "#f3e8ff", groundA: "#1f5366", groundB: "#26647a", path: "#f3e8ff", pathEdge: "#9333ea", arch: "market", prop: "👘", particle: "petal", water: "#0369a1" },
+            16: { title: "Bundaran Kota & Persimpangan", skyTop: "#2563eb", skyBot: "#dbeafe", groundA: "#1e4e5f", groundB: "#245e73", path: "#cbd5e1", pathEdge: "#475569", arch: "compass", prop: "🚦", particle: "leaf", water: "#1d4ed8" },
+            17: { title: "Gardu Pandang Angin & Cuaca", skyTop: "#38bdf8", skyBot: "#f0f9ff", groundA: "#1a5c61", groundB: "#217075", path: "#e0f2fe", pathEdge: "#0284c7", arch: "pavilion", prop: "⛅", particle: "spray", water: "#0284c7" },
+            18: { title: "Teluk Selancar Blue Lagoon", skyTop: "#06b6d4", skyBot: "#cffafe", groundA: "#134e5e", groundB: "#186073", path: "#fef08a", pathEdge: "#ca8a04", arch: "pier", prop: "🏄", particle: "spray", water: "#0891b2" },
+            19: { title: "Klinik Herbal & Apotek Desa", skyTop: "#059669", skyBot: "#d1fae5", groundA: "#175454", groundB: "#1d6666", path: "#d1fae5", pathEdge: "#059669", arch: "villa", prop: "🩺", particle: "firefly", water: "#0d9488" },
+            20: { title: "Taman Villa Manggis Indah", skyTop: "#10b981", skyBot: "#ecfdf5", groundA: "#1b5954", groundB: "#226b65", path: "#fef3c7", pathEdge: "#d97706", arch: "villa", prop: "🏡", particle: "petal", water: "#0284c7" },
+            21: { title: "Arena Boss • Istana Duta", skyTop: "#831843", skyBot: "#fbcfe8", groundA: "#3b1838", groundB: "#4a1e46", path: "#fce7f3", pathEdge: "#db2777", arch: "bossgate", prop: "🌺", particle: "petal", water: "#9d174d" },
+
+            22: { title: "Menara Ramalan Chrono", skyTop: "#4f46e5", skyBot: "#e0e7ff", groundA: "#283266", groundB: "#313d7a", path: "#e0e7ff", pathEdge: "#6366f1", arch: "tower", prop: "🔮", particle: "sparkle", water: "#1d4ed8" },
+            23: { title: "Lembah Prasasti Kuno", skyTop: "#4338ca", skyBot: "#c7d2fe", groundA: "#2c355e", groundB: "#364173", path: "#ddd6fe", pathEdge: "#7c3aed", arch: "candi", prop: "🏛️", particle: "firefly", water: "#1e40af" },
+            24: { title: "Jembatan Sungai Waktu", skyTop: "#3b82f6", skyBot: "#dbeafe", groundA: "#253863", groundB: "#2d4478", path: "#bfdbfe", pathEdge: "#2563eb", arch: "pier", prop: "🕰️", particle: "sparkle", water: "#1d4ed8" },
+            25: { title: "Pos Logistik Dataran Tinggi", skyTop: "#6d28d9", skyBot: "#ede9fe", groundA: "#312e66", groundB: "#3b387a", path: "#ede9fe", pathEdge: "#7c3aed", arch: "market", prop: "⚖️", particle: "leaf", water: "#3730a3" },
+            26: { title: "Puncak Kembar Bukit Asah", skyTop: "#f59e0b", skyBot: "#fef3c7", groundA: "#363366", groundB: "#423e7a", path: "#fde68a", pathEdge: "#d97706", arch: "garden", prop: "⛰️", particle: "sparkle", water: "#1d4ed8" },
+            27: { title: "Pelabuhan Cepat Nusa Penida", skyTop: "#0284c7", skyBot: "#bae6fd", groundA: "#1e3a6e", groundB: "#254785", path: "#bae6fd", pathEdge: "#0284c7", arch: "pier", prop: "🚤", particle: "spray", water: "#0369a1" },
+            28: { title: "Suaka Burung Hantu Kebijaksanaan", skyTop: "#312e81", skyBot: "#c7d2fe", groundA: "#232959", groundB: "#2b326b", path: "#ddd6fe", pathEdge: "#6d28d9", arch: "forest", prop: "🦉", particle: "firefly", water: "#1e3a8a" },
+            29: { title: "Arena Boss • Gerbang Voyager", skyTop: "#4c1d95", skyBot: "#ddd6fe", groundA: "#2e1654", groundB: "#391c69", path: "#ede9fe", pathEdge: "#8b5cf6", arch: "bossgate", prop: "🌍", particle: "sparkle", water: "#4338ca" },
+
+            30: { title: "Gerbang Bintang Summit", skyTop: "#b45309", skyBot: "#fef3c7", groundA: "#4d2b16", groundB: "#5e351b", path: "#fef08a", pathEdge: "#ca8a04", arch: "candi", prop: "⭐", particle: "sparkle", water: "#0284c7" },
+            31: { title: "Teras Angin Puncak", skyTop: "#0369a1", skyBot: "#e0f2fe", groundA: "#472d1c", groundB: "#573722", path: "#e0f2fe", pathEdge: "#0284c7", arch: "pavilion", prop: "🎧", particle: "leaf", water: "#0369a1" },
+            32: { title: "Pos Penyelamat Helipad", skyTop: "#dc2626", skyBot: "#fee2e2", groundA: "#4a2518", groundB: "#592d1d", path: "#fecaca", pathEdge: "#dc2626", arch: "tower", prop: "🚁", particle: "ember", water: "#0284c7" },
+            33: { title: "Hutan Bambu Alami", skyTop: "#15803d", skyBot: "#dcfce7", groundA: "#363b1c", groundB: "#424822", path: "#dcfce7", pathEdge: "#16a34a", arch: "forest", prop: "🎋", particle: "leaf", water: "#0d9488" },
+            34: { title: "Balai Kurs & Perbendaharaan", skyTop: "#ca8a04", skyBot: "#fef9c3", groundA: "#4f3214", groundB: "#613e19", path: "#fef08a", pathEdge: "#eab308", arch: "market", prop: "💰", particle: "sparkle", water: "#0284c7" },
+            35: { title: "Menara Sinyal Komunikasi", skyTop: "#1d4ed8", skyBot: "#dbeafe", groundA: "#3d2b24", groundB: "#4a342c", path: "#dbeafe", pathEdge: "#2563eb", arch: "tower", prop: "📞", particle: "sparkle", water: "#1d4ed8" },
+            36: { title: "FINAL BOSS • Singgasana Grandmaster", skyTop: "#78350f", skyBot: "#fde68a", groundA: "#3d1a10", groundB: "#4d2114", path: "#fef08a", pathEdge: "#f59e0b", arch: "bossgate", prop: "👑", particle: "ember", water: "#b45309" }
+        };
+
         let mapRuntime = {
             heroX: 3,
             heroY: 5,
@@ -3294,8 +3388,14 @@
             dialogueContext: null,
             battle: null,
             prefetchedChapter: null,
-            prefetchedTurns: null
+            prefetchedTurns: null,
+            tapMarker: null,
+            pendingTalkChapter: null
         };
+
+        function getChapterScene(chNum) {
+            return CHAPTER_SCENES[chNum] || CHAPTER_SCENES[1];
+        }
 
         function seededRandom(seed) {
             let s = seed % 2147483647;
@@ -3307,7 +3407,9 @@
         }
 
         function generateVillageScenery() {
-            const rng = seededRandom(rpgState.activeRegion * 97 + rpgState.villageSeed * 31);
+            const ch = rpgState.activeChapter || 1;
+            const scene = getChapterScene(ch);
+            const rng = seededRandom(ch * 131 + rpgState.villageSeed * 37);
             const props = [];
             const occupied = new Set();
 
@@ -3325,20 +3427,20 @@
             });
 
             const hutSpots = [[1, 1], [6, 1], [12, 1], [3, 8], [13, 8]];
-            hutSpots.forEach(([hx, hy]) => {
+            hutSpots.forEach(([hx, hy], idx) => {
                 if (!occupied.has(`${hx},${hy}`)) {
-                    props.push({ kind: "hut", x: hx, y: hy });
+                    props.push({ kind: "arch", archType: scene.arch, x: hx, y: hy, variant: idx });
                     occupied.add(`${hx},${hy}`);
                 }
             });
 
-            const flora = ["🌴", "🌺", "🌿", "🏮", "🪨"];
+            const regFlora = ["🌴", "🌿", "🪨", scene.prop, scene.prop];
             for (let r = 1; r < mapRuntime.rows - 1; r++) {
                 for (let c = 0; c < mapRuntime.cols; c++) {
                     if (occupied.has(`${c},${r}`)) continue;
                     const roll = rng();
-                    if (roll < 0.34) {
-                        const icon = flora[Math.floor(rng() * flora.length)];
+                    if (roll < 0.36) {
+                        const icon = regFlora[Math.floor(rng() * regFlora.length)];
                         props.push({ kind: "flora", x: c, y: r, icon });
                     }
                 }
@@ -3346,12 +3448,12 @@
             mapRuntime.villageProps = props;
 
             if (!mapRuntime.petals.length) {
-                for (let i = 0; i < 14; i++) {
+                for (let i = 0; i < 16; i++) {
                     mapRuntime.petals.push({
                         x: Math.random(),
                         y: Math.random(),
-                        speedX: 0.0006 + Math.random() * 0.0008,
-                        speedY: 0.0004 + Math.random() * 0.0007,
+                        speedX: 0.0007 + Math.random() * 0.0009,
+                        speedY: 0.0004 + Math.random() * 0.0008,
                         phase: Math.random() * Math.PI * 2
                     });
                 }
@@ -3362,7 +3464,7 @@
             rpgState.villageSeed += 1;
             saveRpgState();
             generateVillageScenery();
-            showRpgToast("🗺️ Tata letak desa Kaura diperbarui!");
+            showRpgToast("🗺️ Tata letak scene diperbarui!");
         }
 
         function getChapterModule(chNum) {
@@ -3390,7 +3492,11 @@
             document.getElementById("hud-rank").textContent = RPG_RANKS[rankIdx];
             document.getElementById("hud-gold").textContent = rpgState.gold;
             document.getElementById("shop-gold-val").textContent = rpgState.gold;
-            document.getElementById("hud-username").textContent = rpgState.user ? rpgState.user.username : "Guest";
+            const dispUser = rpgState.user ? rpgState.user.username : "Guest";
+            const elUserDesk = document.getElementById("hud-username");
+            const elUserMob = document.getElementById("hud-username-mob");
+            if (elUserDesk) elUserDesk.textContent = dispUser;
+            if (elUserMob) elUserMob.textContent = dispUser;
 
             updateStaminaCountdownUi();
 
@@ -3417,19 +3523,22 @@
 
             const chMod = getChapterModule(rpgState.activeChapter);
             const chStory = getChapterStory(rpgState.activeChapter);
+            const chScene = getChapterScene(rpgState.activeChapter);
             const regMeta = REGIONS_META[rpgState.activeRegion];
             const stamCost = isBossChapter(rpgState.activeChapter) ? 30 : 20;
 
             document.getElementById("region-badge").textContent = regMeta.name;
             document.getElementById("chapter-progress-pill").textContent = `Cleared: ${rpgState.clearedChapters.length} / 36 Chapters`;
             document.getElementById("banner-xp-text").textContent = `${rpgState.xp} / ${xpNeed}`;
+            const guestPill = document.getElementById("guest-limit-pill");
+            if (guestPill) guestPill.classList.toggle("hidden", !isGuestMode());
             document.getElementById("active-quest-title").textContent = `Active Quest: Chapter ${String(chMod.id).padStart(2, "0")} — ${chMod.shortTitle}`;
             document.getElementById("active-quest-desc").textContent = chStory.lines[0];
+            document.getElementById("map-subtitle").textContent = `Scene Ch.${String(chMod.id).padStart(2, "0")}: ${chScene.title}`;
             document.getElementById("grimoire-ch-num").textContent = String(chMod.id).padStart(2, "0");
             document.getElementById("btn-play-active-ch").textContent = `Mainkan Quest Ch.${String(chMod.id).padStart(2, "0")} (-${stamCost}⚡)`;
             document.getElementById("quest-list-heading").textContent = `Region ${rpgState.activeRegion} Quests`;
 
-            // Update Top 4 Action Badges
             const b = rpgState.dailyBounty;
             document.getElementById("bounty-bar-status").textContent = b.claimed
                 ? "✓ Hadiah Diklaim!"
@@ -3464,6 +3573,11 @@
 
         function selectRegion(regionNum) {
             if (!isRegionUnlocked(regionNum)) {
+                const firstCh = REGIONS_META[regionNum].chapters[0];
+                if (isGuestChapterBlocked(firstCh)) {
+                    promptGuestLoginForMoreChapters(firstCh);
+                    return;
+                }
                 const prevBoss = REGIONS_META[regionNum - 1].chapters.slice(-1)[0];
                 showRpgToast(`🔒 Terkunci! Selesaikan dulu Boss Chapter ${prevBoss} untuk membuka Region ${regionNum}.`);
                 return;
@@ -3481,11 +3595,16 @@
             renderChapterQuestList();
         }
 
-        function selectChapter(chNum) {
+        function selectChapter(chNum, moveHeroToNpc = true) {
+            if (isGuestChapterBlocked(chNum)) {
+                promptGuestLoginForMoreChapters(chNum);
+                return;
+            }
             if (!isChapterUnlocked(chNum)) {
                 showRpgToast(`🔒 Chapter ${String(chNum).padStart(2, "0")} terkunci! Selesaikan Chapter ${String(chNum - 1).padStart(2, "0")} terlebih dahulu.`);
                 return;
             }
+            const changed = rpgState.activeChapter !== chNum;
             rpgState.activeChapter = chNum;
             rpgState.activeRegion = getRegionForChapter(chNum);
             saveRpgState();
@@ -3494,13 +3613,20 @@
             updateAllHud();
             renderChapterQuestList();
 
-            const targetNpc = mapRuntime.npcsOnMap.find((n) => n.ch === chNum);
-            if (targetNpc) {
-                mapRuntime.heroX = targetNpc.x;
-                mapRuntime.heroY = Math.min(mapRuntime.rows - 1, targetNpc.y + 1);
+            if (moveHeroToNpc) {
+                const targetNpc = mapRuntime.npcsOnMap.find((n) => n.ch === chNum);
+                if (targetNpc) {
+                    mapRuntime.heroX = targetNpc.x;
+                    mapRuntime.heroY = Math.min(mapRuntime.rows - 1, targetNpc.y + 1);
+                }
             }
             checkNearbyNpc();
             prefetchChapterQuestSilently(chNum);
+
+            if (changed) {
+                const sc = getChapterScene(chNum);
+                showRpgToast(`🗺️ Scene Ch.${String(chNum).padStart(2, "0")}: ${sc.title}`);
+            }
         }
 
         function buildRegionMapNpcs() {
@@ -3539,20 +3665,23 @@
                 const boss = isBossChapter(chNum);
 
                 if (!unlocked) {
+                    const guestBlocked = isGuestChapterBlocked(chNum);
                     return `
-                        <div onclick="selectChapter(${chNum})" class="p-3 rounded-2xl border border-stone-800/80 bg-stone-950/60 opacity-65 flex items-center justify-between gap-2.5 cursor-not-allowed">
+                        <div onclick="selectChapter(${chNum})" class="p-3 rounded-2xl border ${guestBlocked ? "border-amber-500/30 bg-amber-950/20 hover:border-amber-400/60 cursor-pointer" : "border-stone-800/80 bg-stone-950/60 opacity-65 cursor-not-allowed"} flex items-center justify-between gap-2.5">
                             <div class="flex items-center gap-2.5 min-w-0 flex-1">
-                                <span class="w-9 h-9 rounded-xl bg-black/50 border border-stone-800 flex items-center justify-center text-base shrink-0">
-                                    🔒
+                                <span class="w-9 h-9 rounded-xl bg-black/50 border ${guestBlocked ? "border-amber-500/40" : "border-stone-800"} flex items-center justify-center text-base shrink-0">
+                                    ${guestBlocked ? "🔑" : "🔒"}
                                 </span>
                                 <div class="min-w-0">
-                                    <span class="font-mono font-extrabold text-[11px] text-stone-500">Ch.${String(chNum).padStart(2, "0")} ${boss ? "• BOSS" : ""}</span>
-                                    <p class="font-bold text-xs sm:text-sm text-stone-400 truncate">${mod.shortTitle}</p>
-                                    <span class="text-[11px] text-stone-500 block truncate">Selesaikan Ch.${String(chNum - 1).padStart(2, "0")} dulu</span>
+                                    <span class="font-mono font-extrabold text-[11px] ${guestBlocked ? "text-amber-300/90" : "text-stone-500"}">Ch.${String(chNum).padStart(2, "0")} ${boss ? "• BOSS" : ""}</span>
+                                    <p class="font-bold text-xs sm:text-sm ${guestBlocked ? "text-stone-200" : "text-stone-400"} truncate">${mod.shortTitle}</p>
+                                    <span class="text-[11px] ${guestBlocked ? "text-amber-300/80" : "text-stone-500"} block truncate">
+                                        ${guestBlocked ? "Login akun siswa untuk buka" : `Selesaikan Ch.${String(chNum - 1).padStart(2, "0")} dulu`}
+                                    </span>
                                 </div>
                             </div>
-                            <span class="px-2.5 py-1 rounded-xl bg-stone-800 text-stone-400 font-bold text-[11px] shrink-0">
-                                Locked
+                            <span class="px-2.5 py-1 rounded-xl ${guestBlocked ? "bg-amber-400/20 text-amber-300 border border-amber-400/40" : "bg-stone-800 text-stone-400"} font-bold text-[11px] shrink-0">
+                                ${guestBlocked ? "Login" : "Locked"}
                             </span>
                         </div>
                     `;
@@ -3588,6 +3717,65 @@
             }).join("");
         }
 
+        function drawSceneLandmarkArchitecture(ctx, archType, cx, cy, tileW, tileH) {
+            const hw = tileW * 0.88;
+            const hh = tileH * 0.82;
+            ctx.save();
+            if (archType === "candi" || archType === "bossgate") {
+                const gateColor = archType === "bossgate" ? "#9f1239" : "#78350f";
+                const trimColor = archType === "bossgate" ? "#fda4af" : "#fcd34d";
+                ctx.fillStyle = gateColor;
+                ctx.fillRect(cx - hw * 0.44, cy - hh * 0.45, hw * 0.32, hh * 0.88);
+                ctx.fillRect(cx + hw * 0.12, cy - hh * 0.45, hw * 0.32, hh * 0.88);
+                ctx.strokeStyle = trimColor;
+                ctx.lineWidth = 1.6;
+                ctx.strokeRect(cx - hw * 0.44, cy - hh * 0.45, hw * 0.32, hh * 0.88);
+                ctx.strokeRect(cx + hw * 0.12, cy - hh * 0.45, hw * 0.32, hh * 0.88);
+            } else if (archType === "tower") {
+                ctx.fillStyle = "#334155";
+                ctx.fillRect(cx - hw * 0.25, cy - hh * 0.5, hw * 0.5, hh * 0.92);
+                ctx.fillStyle = "#f59e0b";
+                ctx.beginPath();
+                ctx.moveTo(cx, cy - hh * 0.72);
+                ctx.lineTo(cx - hw * 0.34, cy - hh * 0.48);
+                ctx.lineTo(cx + hw * 0.34, cy - hh * 0.48);
+                ctx.closePath();
+                ctx.fill();
+            } else if (archType === "pier") {
+                ctx.fillStyle = "#92400e";
+                ctx.fillRect(cx - hw * 0.45, cy + hh * 0.05, hw * 0.9, hh * 0.32);
+                ctx.fillStyle = "#f8fafc";
+                ctx.beginPath();
+                ctx.moveTo(cx, cy - hh * 0.55);
+                ctx.lineTo(cx - hw * 0.32, cy + hh * 0.02);
+                ctx.lineTo(cx + hw * 0.12, cy + hh * 0.02);
+                ctx.closePath();
+                ctx.fill();
+            } else if (archType === "forest" || archType === "garden") {
+                ctx.fillStyle = archType === "forest" ? "#065f46" : "#15803d";
+                ctx.beginPath();
+                ctx.arc(cx, cy - hh * 0.1, hw * 0.42, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.strokeStyle = "#fde68a";
+                ctx.lineWidth = 1.2;
+                ctx.stroke();
+            } else {
+                ctx.fillStyle = "#fef3c7";
+                ctx.fillRect(cx - hw * 0.38, cy - hh * 0.08, hw * 0.76, hh * 0.48);
+                ctx.fillStyle = archType === "market" ? "#7e22ce" : archType === "library" ? "#b45309" : "#0f766e";
+                ctx.beginPath();
+                ctx.moveTo(cx, cy - hh * 0.56);
+                ctx.lineTo(cx - hw * 0.54, cy);
+                ctx.lineTo(cx + hw * 0.54, cy);
+                ctx.closePath();
+                ctx.fill();
+                ctx.strokeStyle = "#fde68a";
+                ctx.lineWidth = 1.4;
+                ctx.stroke();
+            }
+            ctx.restore();
+        }
+
         function drawOverworldMap() {
             const canvas = document.getElementById("overworldCanvas");
             if (!canvas) return;
@@ -3608,23 +3796,87 @@
             const H = rect.height;
             const tileW = W / mapRuntime.cols;
             const tileH = H / mapRuntime.rows;
+            const activeCh = rpgState.activeChapter || 1;
+            const scene = getChapterScene(activeCh);
             const reg = REGIONS_META[rpgState.activeRegion];
             mapRuntime.animTick += 0.05;
 
-            // Smoothly interpolate hero position
-            mapRuntime.renderHeroX += (mapRuntime.heroX - mapRuntime.renderHeroX) * 0.25;
-            mapRuntime.renderHeroY += (mapRuntime.heroY - mapRuntime.renderHeroY) * 0.25;
+            mapRuntime.renderHeroX += (mapRuntime.heroX - mapRuntime.renderHeroX) * 0.24;
+            mapRuntime.renderHeroY += (mapRuntime.heroY - mapRuntime.renderHeroY) * 0.24;
 
-            // 1. Lush Village Grass Tiles
+            if (
+                mapRuntime.pendingTalkChapter &&
+                Math.hypot(mapRuntime.heroX - mapRuntime.renderHeroX, mapRuntime.heroY - mapRuntime.renderHeroY) < 0.25
+            ) {
+                const targetCh = mapRuntime.pendingTalkChapter;
+                mapRuntime.pendingTalkChapter = null;
+                openChapterDialogue(targetCh, "intro");
+            }
+
+            // 1. Chapter-Unique Ground Tiles
             for (let r = 0; r < mapRuntime.rows; r++) {
                 for (let c = 0; c < mapRuntime.cols; c++) {
-                    ctx.fillStyle = (r + c) % 2 === 0 ? reg.grassA : reg.grassB;
+                    ctx.fillStyle = (r + c) % 2 === 0 ? scene.groundA : scene.groundB;
                     ctx.fillRect(c * tileW, r * tileH, tileW + 0.5, tileH + 0.5);
                 }
             }
 
-            // 2. Winding Stream with Animated Water Ripples & Wooden Bridge
-            ctx.fillStyle = reg.waterFill;
+            // 2. Rich Multi-Layered Horizon Sky, Celestial Body & Chapter Silhouette Panorama
+            const skyGrad = ctx.createLinearGradient(0, 0, 0, tileH * 1.45);
+            skyGrad.addColorStop(0, scene.skyTop);
+            skyGrad.addColorStop(0.65, scene.skyBot);
+            skyGrad.addColorStop(1, "rgba(0,0,0,0)");
+            ctx.fillStyle = skyGrad;
+            ctx.fillRect(0, 0, W, tileH * 1.45);
+
+            // Celestial Sun / Moon / Star Glow in Horizon
+            ctx.save();
+            const celX = W * (0.14 + ((activeCh * 0.19) % 0.72));
+            const celY = tileH * 0.42;
+            ctx.beginPath();
+            ctx.arc(celX, celY, Math.min(tileW, tileH) * 0.28, 0, Math.PI * 2);
+            ctx.fillStyle = activeCh >= 22 && activeCh <= 29 ? "rgba(224, 231, 255, 0.85)" : "rgba(254, 240, 138, 0.82)";
+            ctx.fill();
+
+            // Distinct Region & Chapter Horizon Silhouettes (Mount Agung, Harbor Sailboats, Chrono Peaks, Summit Clouds)
+            ctx.fillStyle = "rgba(15, 23, 42, 0.22)";
+            ctx.beginPath();
+            ctx.moveTo(0, tileH * 1.1);
+            if (activeCh <= 11) {
+                // East Bali Volcanic Peaks & Temple Roofs
+                ctx.lineTo(W * 0.18, tileH * 0.35);
+                ctx.lineTo(W * 0.36, tileH * 0.95);
+                ctx.lineTo(W * 0.62, tileH * 0.28);
+                ctx.lineTo(W * 0.85, tileH * 0.92);
+                ctx.lineTo(W, tileH * 0.55);
+            } else if (activeCh <= 21) {
+                // Harbor Ocean Waves & Distant Island
+                for (let wx = 0; wx <= W; wx += 28) {
+                    ctx.lineTo(wx, tileH * 0.72 + Math.sin(wx * 0.04 + mapRuntime.animTick) * 4);
+                }
+            } else if (activeCh <= 29) {
+                // Chrono Highlands Floating Spires
+                ctx.lineTo(W * 0.15, tileH * 0.45);
+                ctx.lineTo(W * 0.25, tileH * 0.88);
+                ctx.lineTo(W * 0.50, tileH * 0.25);
+                ctx.lineTo(W * 0.75, tileH * 0.88);
+                ctx.lineTo(W * 0.88, tileH * 0.40);
+                ctx.lineTo(W, tileH * 0.95);
+            } else {
+                // Summit of Fluency Golden Clouds & Citadel
+                ctx.lineTo(W * 0.22, tileH * 0.52);
+                ctx.lineTo(W * 0.48, tileH * 0.30);
+                ctx.lineTo(W * 0.76, tileH * 0.48);
+                ctx.lineTo(W, tileH * 0.75);
+            }
+            ctx.lineTo(W, tileH * 1.15);
+            ctx.lineTo(0, tileH * 1.15);
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+
+            // 3. Winding Stream with Animated Water Ripples
+            ctx.fillStyle = scene.water;
             ctx.beginPath();
             ctx.roundRect(0.2 * tileW, 7.2 * tileH, 2.7 * tileW, 2.4 * tileH, 14);
             ctx.fill();
@@ -3632,8 +3884,7 @@
             ctx.lineWidth = 2;
             ctx.stroke();
 
-            // Water ripple lines
-            ctx.strokeStyle = "rgba(255,255,255,0.45)";
+            ctx.strokeStyle = "rgba(255,255,255,0.48)";
             ctx.lineWidth = 1.5;
             const rippleShift = Math.sin(mapRuntime.animTick * 1.5) * 4;
             ctx.beginPath();
@@ -3643,36 +3894,23 @@
             ctx.lineTo(2.3 * tileW - rippleShift, 8.8 * tileH);
             ctx.stroke();
 
-            // 3. Cobblestone Village Roads with Borders
-            ctx.fillStyle = reg.roadBorder;
+            // 4. Chapter-Themed Pathways
+            ctx.fillStyle = scene.pathEdge;
             ctx.fillRect(0.8 * tileW, 2.95 * tileH, 14.4 * tileW, 1.1 * tileH);
             ctx.fillRect(0.8 * tileW, 5.95 * tileH, 14.4 * tileW, 1.1 * tileH);
             ctx.fillRect(6.95 * tileW, 1.4 * tileH, 2.1 * tileW, 7.4 * tileH);
 
-            ctx.fillStyle = reg.roadFill;
+            ctx.fillStyle = scene.path;
             ctx.fillRect(1.0 * tileW, 3.08 * tileH, 14.0 * tileW, 0.84 * tileH);
             ctx.fillRect(1.0 * tileW, 6.08 * tileH, 14.0 * tileW, 0.84 * tileH);
             ctx.fillRect(7.1 * tileW, 1.5 * tileH, 1.8 * tileW, 7.2 * tileH);
 
-            // 4. Procedural Village Pavilions & Flora
+            // 5. Chapter-Specific Landmarks & Flora
             mapRuntime.villageProps.forEach((p) => {
                 const cx = (p.x + 0.5) * tileW;
                 const cy = (p.y + 0.5) * tileH;
-                if (p.kind === "hut") {
-                    const hw = tileW * 0.86;
-                    const hh = tileH * 0.78;
-                    ctx.fillStyle = "#fef3c7";
-                    ctx.fillRect(cx - hw * 0.4, cy - hh * 0.1, hw * 0.8, hh * 0.5);
-                    ctx.fillStyle = reg.roofColor;
-                    ctx.beginPath();
-                    ctx.moveTo(cx, cy - hh * 0.55);
-                    ctx.lineTo(cx - hw * 0.55, cy);
-                    ctx.lineTo(cx + hw * 0.55, cy);
-                    ctx.closePath();
-                    ctx.fill();
-                    ctx.strokeStyle = "#fde68a";
-                    ctx.lineWidth = 1.5;
-                    ctx.stroke();
+                if (p.kind === "arch") {
+                    drawSceneLandmarkArchitecture(ctx, p.archType, cx, cy, tileW, tileH);
                 } else {
                     ctx.font = `${Math.floor(Math.min(tileW, tileH) * 0.58)}px serif`;
                     ctx.textAlign = "center";
@@ -3681,21 +3919,39 @@
                 }
             });
 
-            // 5. Region Landmarks Banners
-            ctx.font = "bold 10px Inter, sans-serif";
+            // 6. Active Scene Title Pill at Top-Center of Canvas
+            const isMobileCanvas = W < 480;
+            const sceneBannerText = `${scene.prop} Ch.${String(activeCh).padStart(2, "0")} • ${scene.title}`;
+            ctx.font = isMobileCanvas ? "bold 10px Inter, sans-serif" : "bold 11px Inter, sans-serif";
+            const bannerW = Math.min(W - 20, ctx.measureText(sceneBannerText).width + 24);
+            ctx.fillStyle = "rgba(10, 18, 15, 0.82)";
+            ctx.beginPath();
+            ctx.roundRect((W - bannerW) / 2, 8, bannerW, 22, 11);
+            ctx.fill();
+            ctx.strokeStyle = "rgba(251, 191, 36, 0.55)";
+            ctx.lineWidth = 1;
+            ctx.stroke();
+            ctx.fillStyle = "#fde68a";
             ctx.textAlign = "center";
-            (reg.landmarks || []).forEach((lm) => {
-                const lx = lm.x * tileW;
-                const ly = lm.y * tileH;
-                ctx.fillStyle = "rgba(12, 20, 17, 0.75)";
-                ctx.beginPath();
-                ctx.roundRect(lx - 48, ly - 9, 96, 18, 9);
-                ctx.fill();
-                ctx.fillStyle = "#fef3c7";
-                ctx.fillText(lm.label, lx, ly + 0.5);
-            });
+            ctx.textBaseline = "middle";
+            ctx.fillText(sceneBannerText, W / 2, 19);
 
-            // 6. Chapter NPCs with Pulsing Target Marker
+            // 7. Touch Tap Destination Ring Feedback
+            if (mapRuntime.tapMarker && mapRuntime.tapMarker.alpha > 0.02) {
+                const tx = (mapRuntime.tapMarker.x + 0.5) * tileW;
+                const ty = (mapRuntime.tapMarker.y + 0.5) * tileH;
+                const ringRad = Math.min(tileW, tileH) * (0.28 + (1 - mapRuntime.tapMarker.alpha) * 0.35);
+                ctx.save();
+                ctx.strokeStyle = `rgba(251, 191, 36, ${mapRuntime.tapMarker.alpha})`;
+                ctx.lineWidth = 2.5;
+                ctx.beginPath();
+                ctx.arc(tx, ty, ringRad, 0, Math.PI * 2);
+                ctx.stroke();
+                ctx.restore();
+                mapRuntime.tapMarker.alpha *= 0.92;
+            }
+
+            // 8. Chapter NPCs with Pulsing Target Marker
             mapRuntime.npcsOnMap.forEach((item) => {
                 const cx = (item.x + 0.5) * tileW;
                 const cy = (item.y + 0.5) * tileH;
@@ -3711,7 +3967,7 @@
                     const pulse = 5 + Math.sin(mapRuntime.animTick * 2.5) * 3;
                     ctx.beginPath();
                     ctx.arc(cx, cy, rad + pulse, 0, Math.PI * 2);
-                    ctx.fillStyle = "rgba(251, 191, 36, 0.35)";
+                    ctx.fillStyle = "rgba(251, 191, 36, 0.38)";
                     ctx.fill();
                 }
 
@@ -3731,7 +3987,7 @@
                 ctx.font = `${Math.floor(rad * 1.15)}px serif`;
                 ctx.textAlign = "center";
                 ctx.textBaseline = "middle";
-                ctx.fillText(unlocked ? item.emoji : "🔒", cx, cy + 1);
+                ctx.fillText(unlocked ? item.emoji : (isGuestChapterBlocked(item.ch) ? "🔑" : "🔒"), cx, cy + 1);
 
                 ctx.fillStyle = !unlocked ? "#475569" : isCleared ? "#059669" : "#f59e0b";
                 ctx.beginPath();
@@ -3743,7 +3999,7 @@
                 ctx.restore();
             });
 
-            // 7. Player Hero Avatar (with Equipped Outfit Skin & Walk Bob)
+            // 9. Player Hero Avatar
             const px = (mapRuntime.renderHeroX + 0.5) * tileW;
             const bob = Math.sin(mapRuntime.animTick * 3) * 1.8;
             const py = (mapRuntime.renderHeroY + 0.5) * tileH + bob;
@@ -3767,15 +4023,22 @@
             ctx.textBaseline = "middle";
             ctx.fillText(getEquippedHeroEmoji(), px, py + 1);
 
-            // 8. Drifting Frangipani Flower Petals
-            ctx.fillStyle = "rgba(254, 243, 199, 0.55)";
+            // 10. Scene-Specific Ambient Weather Particles
+            const pColor =
+                scene.particle === "firefly" ? "rgba(190, 242, 100, 0.75)" :
+                scene.particle === "ember" ? "rgba(251, 146, 60, 0.75)" :
+                scene.particle === "spray" ? "rgba(186, 230, 253, 0.65)" :
+                scene.particle === "sparkle" ? "rgba(253, 224, 71, 0.75)" :
+                scene.particle === "leaf" ? "rgba(134, 239, 172, 0.65)" :
+                "rgba(254, 243, 199, 0.6)";
+            ctx.fillStyle = pColor;
             mapRuntime.petals.forEach((pt) => {
                 pt.x = (pt.x + pt.speedX) % 1;
                 pt.y = (pt.y + pt.speedY) % 1;
                 const fx = pt.x * W + Math.sin(mapRuntime.animTick + pt.phase) * 6;
                 const fy = pt.y * H;
                 ctx.beginPath();
-                ctx.arc(fx, fy, 2.3, 0, Math.PI * 2);
+                ctx.arc(fx, fy, scene.particle === "sparkle" ? 2.6 : 2.2, 0, Math.PI * 2);
                 ctx.fill();
             });
 
@@ -3806,8 +4069,11 @@
             const labelEl = document.getElementById("map-talk-label");
             if (found) {
                 const unlocked = isChapterUnlocked(found.ch);
+                const guestBlocked = isGuestChapterBlocked(found.ch);
                 labelEl.textContent = unlocked
                     ? `Ch.${found.ch}: Bicara dengan ${found.npc}`
+                    : guestBlocked
+                    ? `🔑 Ch.${found.ch}: Login Akun untuk Membuka`
                     : `🔒 Ch.${found.ch} Terkunci (Tuntaskan Ch.${found.ch - 1} dulu)`;
                 promptEl.classList.remove("hidden");
             } else {
@@ -3826,6 +4092,10 @@
         function interactNearestNpc() {
             if (!mapRuntime.nearestNpc) return;
             const ch = mapRuntime.nearestNpc.ch;
+            if (isGuestChapterBlocked(ch)) {
+                promptGuestLoginForMoreChapters(ch);
+                return;
+            }
             if (!isChapterUnlocked(ch)) {
                 showRpgToast(`🔒 Selesaikan dulu tantangan Chapter ${String(ch - 1).padStart(2, "0")} sebelum menemuiku!`);
                 return;
@@ -3886,10 +4156,14 @@
             } else if (ctx.phase === "intro") {
                 document.getElementById("dlg-next-label").textContent = `Mulai Duel (${turnCount} Turn • -${stamCost}⚡) ⚔️`;
             } else {
-                document.getElementById("dlg-next-label").textContent =
-                    ctx.chNum < 36
-                        ? `Lanjut ke Chapter ${String(ctx.chNum + 1).padStart(2, "0")} →`
-                        : "Selesai! Rayakan Kemenangan 🏆";
+                if (ctx.chNum < 36 && isGuestChapterBlocked(ctx.chNum + 1)) {
+                    document.getElementById("dlg-next-label").textContent = "🔑 Login untuk Buka Chapter 04–36 →";
+                } else {
+                    document.getElementById("dlg-next-label").textContent =
+                        ctx.chNum < 36
+                            ? `Lanjut ke Chapter ${String(ctx.chNum + 1).padStart(2, "0")} →`
+                            : "Selesai! Rayakan Kemenangan 🏆";
+                }
             }
         }
 
@@ -3915,7 +4189,11 @@
                 }
                 initiateChapterBattleWithPreparation(ctx.chNum, false);
             } else if (ctx.phase === "outro" && ctx.chNum < 36) {
-                selectChapter(ctx.chNum + 1);
+                if (isGuestChapterBlocked(ctx.chNum + 1)) {
+                    promptGuestLoginForMoreChapters(ctx.chNum + 1);
+                } else {
+                    selectChapter(ctx.chNum + 1);
+                }
             }
         }
 
@@ -4378,7 +4656,7 @@
             };
 
             const overlay = document.getElementById("battle-overlay");
-            overlay.className = `absolute inset-0 z-40 bg-gradient-to-b ${regMeta.battleGradient} flex flex-col justify-between p-3 sm:p-4 overflow-y-auto`;
+            overlay.className = `fixed sm:absolute inset-0 z-50 sm:z-40 bg-gradient-to-b ${regMeta.battleGradient} flex flex-col justify-between p-3 sm:p-4 overflow-y-auto`;
 
             document.getElementById("btl-enemy-name").textContent = isWeaknessMode ? "Shadow Trainer (Review)" : story.npc;
             document.getElementById("btl-enemy-lvl").textContent = isWeaknessMode ? "Review" : boss ? `BOSS Ch.${chNum}` : `Ch.${String(chNum).padStart(2, "0")}`;
@@ -4791,9 +5069,13 @@
             }
 
             if (isFirstClear && chNum < 36) {
-                rpgState.activeChapter = chNum + 1;
-                rpgState.activeRegion = getRegionForChapter(chNum + 1);
-                prefetchChapterQuestSilently(chNum + 1);
+                if (isGuestChapterBlocked(chNum + 1)) {
+                    rpgState.activeChapter = GUEST_MAX_CHAPTER;
+                } else {
+                    rpgState.activeChapter = chNum + 1;
+                    rpgState.activeRegion = getRegionForChapter(chNum + 1);
+                    prefetchChapterQuestSilently(chNum + 1);
+                }
             }
 
             saveRpgState();
@@ -5162,7 +5444,7 @@
 
             const grid = document.getElementById("lexicon-list-grid");
             grid.innerHTML = filtered.map((item) => `
-                <button onclick="speakText('${item.en.replace(/'/g, "'")}', 0.92)" class="text-left p-3 rounded-2xl bg-stone-50 hover:bg-emerald-50 border border-stone-200 flex items-center justify-between gap-2">
+                <button onclick="speakText('${item.en.replace(/'/g, "\'")}', 0.92)" class="text-left p-3 rounded-2xl bg-stone-50 hover:bg-emerald-50 border border-stone-200 flex items-center justify-between gap-2">
                     <div class="min-w-0">
                         <div class="flex items-center gap-1.5">
                             <span class="text-[10px] font-mono font-bold text-stone-500">Ch.${String(item.ch).padStart(2, "0")}</span>
@@ -5400,8 +5682,16 @@
             syncBattleResultToCloud({ chapter: rpgState.activeChapter, logBattle: false });
             rpgState.user = null;
             localStorage.removeItem("kaura_rpg_last_active_ts");
+            if (rpgState.activeChapter > GUEST_MAX_CHAPTER) {
+                rpgState.activeChapter = getHighestUnlockedChapter();
+                rpgState.activeRegion = getRegionForChapter(rpgState.activeChapter);
+            }
             saveRpgState();
+            buildRegionMapNpcs();
+            generateVillageScenery();
             updateAllHud();
+            renderChapterQuestList();
+            checkNearbyNpc();
             closeAuthModal();
             if (isAuto) {
                 showRpgToast(`⏱️ Sesi ${prevName} otomatis logout karena tidak ada aktivitas (15 menit).`);
@@ -5485,7 +5775,7 @@
             document.getElementById("grim-goal").textContent = mod.goal;
 
             document.getElementById("grim-wordbank").innerHTML = (mod.wordBank || []).map((w) => `
-                <button onclick="speakText('${w.en.replace(/'/g, "'")}', 0.92)" class="text-left p-2.5 rounded-xl bg-stone-50 hover:bg-emerald-50 border border-stone-200 flex items-center justify-between gap-2">
+                <button onclick="speakText('${w.en.replace(/'/g, "\'")}', 0.92)" class="text-left p-2.5 rounded-xl bg-stone-50 hover:bg-emerald-50 border border-stone-200 flex items-center justify-between gap-2">
                     <div>
                         <strong class="text-xs sm:text-sm text-emerald-950 block">${w.en}</strong>
                         <span class="text-[11px] text-stone-600">${w.id}</span>
@@ -5505,7 +5795,7 @@
             }
 
             document.getElementById("grim-phrases").innerHTML = (mod.keyPhrases || []).map((p) => `
-                <button onclick="speakText('${p.en.replace(/'/g, "'")}', 0.92)" class="w-full text-left p-3 rounded-xl bg-emerald-50/70 hover:bg-emerald-100/80 border border-emerald-200 flex items-center justify-between gap-2">
+                <button onclick="speakText('${p.en.replace(/'/g, "\'")}', 0.92)" class="w-full text-left p-3 rounded-xl bg-emerald-50/70 hover:bg-emerald-100/80 border border-emerald-200 flex items-center justify-between gap-2">
                     <div>
                         <span class="text-[10px] font-bold uppercase text-emerald-800 block">${p.situation}</span>
                         <strong class="text-xs sm:text-sm text-stone-900 block">${p.en}</strong>
@@ -5559,30 +5849,83 @@
 
             const canvas = document.getElementById("overworldCanvas");
             if (canvas) {
-                canvas.addEventListener("click", (e) => {
+                let isTouchDragging = false;
+
+                const handleMapPointInteraction = (clientX, clientY, isDragMove = false) => {
                     if (!document.getElementById("battle-overlay").classList.contains("hidden")) return;
                     if (!document.getElementById("dialogue-overlay").classList.contains("hidden")) return;
                     const rect = canvas.getBoundingClientRect();
-                    const col = Math.floor(((e.clientX - rect.left) / rect.width) * mapRuntime.cols);
-                    const row = Math.floor(((e.clientY - rect.top) / rect.height) * mapRuntime.rows);
+                    if (!rect.width || !rect.height) return;
 
-                    const clickedNpc = mapRuntime.npcsOnMap.find(
-                        (n) => Math.abs(n.x - col) <= 1 && Math.abs(n.y - row) <= 1
-                    );
-                    if (clickedNpc) {
-                        if (!isChapterUnlocked(clickedNpc.ch)) {
-                            showRpgToast(`🔒 Chapter ${String(clickedNpc.ch).padStart(2, "0")} terkunci! Selesaikan Chapter ${String(clickedNpc.ch - 1).padStart(2, "0")} dulu.`);
+                    const col = Math.max(0, Math.min(mapRuntime.cols - 1, Math.floor(((clientX - rect.left) / rect.width) * mapRuntime.cols)));
+                    const row = Math.max(0, Math.min(mapRuntime.rows - 1, Math.floor(((clientY - rect.top) / rect.height) * mapRuntime.rows)));
+
+                    mapRuntime.tapMarker = { x: col, y: row, alpha: 1.0 };
+
+                    if (!isDragMove) {
+                        const clickedNpc = mapRuntime.npcsOnMap.find(
+                            (n) => Math.abs(n.x - col) <= 1 && Math.abs(n.y - row) <= 1
+                        );
+                        if (clickedNpc) {
+                            if (isGuestChapterBlocked(clickedNpc.ch)) {
+                                promptGuestLoginForMoreChapters(clickedNpc.ch);
+                                return;
+                            }
+                            if (!isChapterUnlocked(clickedNpc.ch)) {
+                                showRpgToast(`🔒 Chapter ${String(clickedNpc.ch).padStart(2, "0")} terkunci! Selesaikan Chapter ${String(clickedNpc.ch - 1).padStart(2, "0")} dulu.`);
+                                return;
+                            }
+                            const targetY = Math.min(mapRuntime.rows - 1, clickedNpc.y + 1);
+                            const alreadyNear = Math.hypot(clickedNpc.x - mapRuntime.heroX, targetY - mapRuntime.heroY) <= 1.5;
+
+                            selectChapter(clickedNpc.ch, false);
+                            mapRuntime.heroX = clickedNpc.x;
+                            mapRuntime.heroY = targetY;
+                            checkNearbyNpc();
+
+                            if (alreadyNear) {
+                                openChapterDialogue(clickedNpc.ch, "intro");
+                            } else {
+                                mapRuntime.pendingTalkChapter = clickedNpc.ch;
+                            }
                             return;
                         }
-                        selectChapter(clickedNpc.ch);
-                        openChapterDialogue(clickedNpc.ch, "intro");
-                        return;
                     }
 
-                    mapRuntime.heroX = Math.max(0, Math.min(mapRuntime.cols - 1, col));
-                    mapRuntime.heroY = Math.max(0, Math.min(mapRuntime.rows - 1, row));
+                    mapRuntime.pendingTalkChapter = null;
+                    mapRuntime.heroX = col;
+                    mapRuntime.heroY = row;
                     checkNearbyNpc();
+
+                    if (mapRuntime.nearestNpc && isChapterUnlocked(mapRuntime.nearestNpc.ch) && rpgState.activeChapter !== mapRuntime.nearestNpc.ch) {
+                        selectChapter(mapRuntime.nearestNpc.ch, false);
+                    }
+                };
+
+                canvas.addEventListener("click", (e) => {
+                    handleMapPointInteraction(e.clientX, e.clientY, false);
                 });
+
+                canvas.addEventListener("touchstart", (e) => {
+                    if (e.touches && e.touches.length > 0) {
+                        isTouchDragging = true;
+                        const t = e.touches[0];
+                        handleMapPointInteraction(t.clientX, t.clientY, false);
+                    }
+                }, { passive: true });
+
+                canvas.addEventListener("touchmove", (e) => {
+                    if (!isTouchDragging || !e.touches || e.touches.length === 0) return;
+                    if (!document.getElementById("battle-overlay").classList.contains("hidden")) return;
+                    if (!document.getElementById("dialogue-overlay").classList.contains("hidden")) return;
+                    e.preventDefault();
+                    const t = e.touches[0];
+                    handleMapPointInteraction(t.clientX, t.clientY, true);
+                }, { passive: false });
+
+                canvas.addEventListener("touchend", () => {
+                    isTouchDragging = false;
+                }, { passive: true });
             }
 
             document.addEventListener("keydown", (e) => {
