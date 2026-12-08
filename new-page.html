@@ -90,10 +90,10 @@
 <body class="min-h-screen pb-10 selection:bg-amber-400 selection:text-stone-950">
 
     <!-- HIDDEN HTML5 AUDIO PLAYERS (GITHUB RAW MP3) -->
-    <audio id="bgm-overworld" loop preload="metadata">
+    <audio id="bgm-overworld" loop autoplay preload="auto">
         <source src="https://raw.githubusercontent.com/kauralearningcentre/KLC-Hospitality/main/village-bgm.mp3" type="audio/mpeg">
     </audio>
-    <audio id="bgm-battle" loop preload="metadata">
+    <audio id="bgm-battle" loop autoplay preload="auto">
         <source src="https://raw.githubusercontent.com/kauralearningcentre/KLC-Hospitality/main/battle-bgm.mp3" type="audio/mpeg">
     </audio>
 
@@ -119,8 +119,8 @@
 
                 <!-- Mobile-only right controls (Musik, Akun, Portal) -->
                 <div class="flex sm:hidden items-center gap-1.5 shrink-0">
-                    <button onclick="toggleBgmMusic()" id="btn-bgm-toggle-mob" title="Musik Latar RPG" class="btn-rpg w-8 h-8 rounded-full bg-stone-800 hover:bg-stone-700 text-stone-200 border border-stone-600 flex items-center justify-center text-xs">
-                        <i id="bgm-icon-mob" class="fa-solid fa-volume-xmark text-stone-400"></i>
+                    <button onclick="toggleBgmMusic()" id="btn-bgm-toggle-mob" title="Musik Latar RPG" class="btn-rpg w-8 h-8 rounded-full bg-stone-800 hover:bg-stone-700 text-stone-200 border border-amber-400/60 flex items-center justify-center text-xs">
+                        <i id="bgm-icon-mob" class="fa-solid fa-volume-high text-amber-300"></i>
                     </button>
                     <button onclick="openAuthModal()" title="Akun Siswa & Cloud Sync" class="btn-rpg px-2.5 h-8 rounded-full bg-emerald-800 text-emerald-100 border border-emerald-500/40 font-bold text-[11px] flex items-center gap-1">
                         <i class="fa-solid fa-user-shield text-amber-300"></i>
@@ -155,8 +155,8 @@
 
                 <div class="flex items-center gap-1.5 sm:gap-2">
                     <!-- Desktop BGM Toggle -->
-                    <button onclick="toggleBgmMusic()" id="btn-bgm-toggle" title="Musik Latar RPG" class="hidden sm:flex btn-rpg px-2.5 py-1.5 rounded-full bg-stone-800 hover:bg-stone-700 text-stone-200 border border-stone-600 font-bold text-xs items-center gap-1">
-                        <i id="bgm-icon" class="fa-solid fa-volume-xmark text-stone-400"></i>
+                    <button onclick="toggleBgmMusic()" id="btn-bgm-toggle" title="Musik Latar RPG" class="hidden sm:flex btn-rpg px-2.5 py-1.5 rounded-full bg-stone-800 hover:bg-stone-700 text-stone-200 border border-amber-400/60 font-bold text-xs items-center gap-1">
+                        <i id="bgm-icon" class="fa-solid fa-volume-high text-amber-300"></i>
                         <span id="bgm-label" class="hidden md:inline">Musik</span>
                     </button>
 
@@ -252,7 +252,7 @@
                     </button>
                 </div>
                 <h2 id="active-quest-title" class="font-serif font-extrabold text-lg sm:text-2xl text-white">
-                    Active Quest: Chapter 01 — Warm Greetings
+                    Active Quest: Chapter 01 — Dawn of Greetings
                 </h2>
                 <p id="active-quest-desc" class="text-xs sm:text-sm text-stone-300 line-clamp-2">
                     Temui Elder Wayan di gerbang desa untuk mempelajari seni menyapa, memperkenalkan diri, dan berpamitan!
@@ -936,8 +936,8 @@
         const generalModulesData = [
             // ================= TAHAP 1: ENGLISH KICKSTART (1-11) =================
             {
-                id: 1, track: "lvl1", code: "Module 01", shortTitle: "Warm Greetings",
-                title: "Warm Greetings: Menyapa, Berkenalan & Berpamitan dengan Ramah",
+                id: 1, track: "lvl1", code: "Module 01", shortTitle: "Dawn of Greetings",
+                title: "Chapter 01 • Dawn of Greetings: Seni Menyapa & Perkenalan Desa",
                 icon: "fa-hand-wave",
                 goal: "Mampu menyapa orang lain sesuai waktu, memperkenalkan nama dan asal dengan percaya diri, serta berpamitan dengan sopan.",
                 wordBank: [
@@ -988,8 +988,8 @@
                 ]
             },
             {
-                id: 2, track: "lvl1", code: "Module 02", shortTitle: "To Be Mastery",
-                title: "To Be Mastery: Pakai 'Am, Is, Are' dengan Mudah",
+                id: 2, track: "lvl1", code: "Module 02", shortTitle: "Trial of Identity",
+                title: "Chapter 02 • Trial of Identity: Rahasia 'Am, Is, Are'",
                 icon: "fa-equals",
                 goal: "Menggunakan am, is, are untuk menjelaskan identitas, profesi, lokasi, dan perasaan tanpa kata kerja tindakan.",
                 wordBank: [
@@ -1036,8 +1036,8 @@
                 ]
             },
             {
-                id: 3, track: "lvl1", code: "Module 03", shortTitle: "Action & Existence",
-                title: "Action & Existence: Rahasia Do/Does & There Is/Are",
+                id: 3, track: "lvl1", code: "Module 03", shortTitle: "Scroll of Actions",
+                title: "Chapter 03 • Scroll of Actions: Do/Does & Keberadaan Benda",
                 icon: "fa-list-ol",
                 goal: "Menguasai kata ganti orang, penambahan akhiran -s/-es pada kata kerja, kata bantu tanya do/does, serta menyatakan keberadaan benda.",
                 wordBank: [
@@ -1085,8 +1085,8 @@
                 ]
             },
             {
-                id: 4, track: "lvl1", code: "Module 04", shortTitle: "Everyday Routines",
-                title: "Everyday Routines: Kebiasaan Harian & Menunjuk Benda",
+                id: 4, track: "lvl1", code: "Module 04", shortTitle: "Path of Habits",
+                title: "Chapter 04 • Path of Habits: Ritual Harian & Menunjuk Benda",
                 icon: "fa-repeat",
                 goal: "Menceritakan fakta dan kebiasaan sehari-hari, mengubah kata benda tunggal menjadi jamak, serta menunjuk benda dekat atau jauh.",
                 wordBank: [
@@ -1135,8 +1135,8 @@
                 ]
             },
             {
-                id: 5, track: "lvl1", code: "Module 05", shortTitle: "Family Circle",
-                title: "Family Circle: Cerita Keluarga & Kerabat Dekat",
+                id: 5, track: "lvl1", code: "Module 05", shortTitle: "Clan & Kinship",
+                title: "Chapter 05 • Clan & Kinship: Ikatan Keluarga & Kerabat",
                 icon: "fa-people-roof",
                 goal: "Mengenalkan anggota keluarga dan memahami kosakata hubungan kekerabatan.",
                 wordBank: [
@@ -1185,8 +1185,8 @@
                 ]
             },
             {
-                id: 6, track: "lvl1", code: "Module 06", shortTitle: "Whose Is It?",
-                title: "Whose Is It? Cara Tepat Menyatakan Kepemilikan",
+                id: 6, track: "lvl1", code: "Module 06", shortTitle: "Relic Ownership",
+                title: "Chapter 06 • Relic Ownership: Menjaga Harta & Kepemilikan",
                 icon: "fa-key",
                 goal: "Menyatakan kepemilikan barang menggunakan my, your, his, her, our, their serta tanda petik 's.",
                 wordBank: [
@@ -1236,8 +1236,8 @@
                 ]
             },
             {
-                id: 7, track: "lvl1", code: "Module 07", shortTitle: "Article Rules",
-                title: "Article Rules: Kapan Pakai A, An, dan The?",
+                id: 7, track: "lvl1", code: "Module 07", shortTitle: "Runes of A, An & The",
+                title: "Chapter 07 • Runes of A, An & The: Ketepatan Kata Sandang",
                 icon: "fa-font",
                 goal: "Menentukan kapan memakai kata sandang umum (a/an) dan kata sandang spesifik (the).",
                 wordBank: [
@@ -1292,8 +1292,8 @@
                 ]
             },
             {
-                id: 8, track: "lvl1", code: "Module 08", shortTitle: "Describing Things",
-                title: "Describing Things: Menggambarkan Ciri Benda & Suasana",
+                id: 8, track: "lvl1", code: "Module 08", shortTitle: "Artisan's Palette",
+                title: "Chapter 08 • Artisan's Palette: Melukis Sifat & Suasana",
                 icon: "fa-palette",
                 goal: "Mendeskripsikan sifat benda/orang dengan urutan kata yang benar (Kata Sifat selalu di depan Kata Benda).",
                 wordBank: [
@@ -1351,8 +1351,8 @@
                 ]
             },
             {
-                id: 9, track: "lvl1", code: "Module 09", shortTitle: "Asking Questions",
-                title: "Asking Questions: Cara Bertanya Jelas dengan 5W + 1H",
+                id: 9, track: "lvl1", code: "Module 09", shortTitle: "Seeker's Compass",
+                title: "Chapter 09 • Seeker's Compass: Pencarian Informasi 5W + 1H",
                 icon: "fa-circle-question",
                 goal: "Mengajukan berbagai jenis pertanyaan informasi (5W + 1H) secara akurat.",
                 wordBank: [
@@ -1407,8 +1407,8 @@
                 ]
             },
             {
-                id: 10, track: "lvl1", code: "Module 10", shortTitle: "Polite Permissions",
-                title: "Polite Permissions: Minta Izin & Arahan yang Sopan",
+                id: 10, track: "lvl1", code: "Module 10", shortTitle: "Gate of Courtesy",
+                title: "Chapter 10 • Gate of Courtesy: Etika Izin & Arahan Sopan",
                 icon: "fa-hand-holding-heart",
                 goal: "Menyatakan kemampuan, meminta izin/bantuan secara sopan, serta memberikan instruksi atau larangan singkat.",
                 wordBank: [
@@ -1460,8 +1460,8 @@
                 ]
             },
             {
-                id: 11, track: "lvl1", code: "Module 11", shortTitle: "In, On & At",
-                title: "In, On & At: Panduan Praktis Waktu dan Lokasi",
+                id: 11, track: "lvl1", code: "Module 11", shortTitle: "Chrono Sentinel (Boss)",
+                title: "Chapter 11 • Chrono Sentinel (Boss): Ujian Waktu & Lokasi In/On/At",
                 icon: "fa-location-dot",
                 goal: "Memahami aturan dasar penggunaan in, on, at untuk menunjukkan posisi benda dan keterangan waktu.",
                 wordBank: [
@@ -1517,8 +1517,8 @@
             },
  // ================= TAHAP 2: EVERYDAY TALK (12-21) =================
             {
-                id: 12, track: "lvl2", code: "Module 12", shortTitle: "Telling Time",
-                title: "Telling Time: Menyebutkan Jam & Jadwal Kegiatan",
+                id: 12, track: "lvl2", code: "Module 12", shortTitle: "Harbor Clockwork",
+                title: "Chapter 12 • Harbor Clockwork: Membaca Jam & Jadwal Pelayaran",
                 icon: "fa-clock",
                 goal: "Membaca jam dengan benar dan menceritakan jadwal kegiatan dari bangun tidur hingga istirahat malam.",
                 wordBank: [
@@ -1573,8 +1573,8 @@
                 ]
             },
             {
-                id: 13, track: "lvl2", code: "Module 13", shortTitle: "Right Now (-ing)",
-                title: "Right Now (-ing): Melaporkan Aktivitas yang Sedang Berjalan",
+                id: 13, track: "lvl2", code: "Module 13", shortTitle: "Live Chronicle (-ing)",
+                title: "Chapter 13 • Live Chronicle (-ing): Laporan Aksi Saat Ini",
                 icon: "fa-spinner",
                 goal: "Menjelaskan aktivitas yang sedang berlangsung tepat pada saat berbicara.",
                 wordBank: [
@@ -1629,8 +1629,8 @@
                 ]
             },
             {
-                id: 14, track: "lvl2", code: "Module 14", shortTitle: "Food & Ordering",
-                title: "Food & Ordering: Memesan Makanan, Rasa & Tagihan",
+                id: 14, track: "lvl2", code: "Module 14", shortTitle: "Feast of Manggis",
+                title: "Chapter 14 • Feast of Manggis: Jamuan Kuliner, Rasa & Alergi",
                 icon: "fa-utensils",
                 goal: "Memesan makanan/minuman, menanyakan menu, dan menyampaikan preferensi rasa atau alergi makanan.",
                 wordBank: [
@@ -1684,8 +1684,8 @@
                 ]
             },
             {
-                id: 15, track: "lvl2", code: "Module 15", shortTitle: "Shopping & Sizes",
-                title: "Shopping & Sizes: Cek Harga, Ukuran & Pembayaran",
+                id: 15, track: "lvl2", code: "Module 15", shortTitle: "Bazaar of Weavers",
+                title: "Chapter 15 • Bazaar of Weavers: Tawar Harga, Ukuran & Transaksi",
                 icon: "fa-bag-shopping",
                 goal: "Menanyakan harga, ukuran pakaian, mencoba baju di kamar pas, dan melakukan transaksi pembayaran.",
                 wordBank: [
@@ -1738,8 +1738,8 @@
                 ]
             },
             {
-                id: 16, track: "lvl2", code: "Module 16", shortTitle: "Getting Around",
-                title: "Getting Around: Penunjuk Arah & Transportasi Kota",
+                id: 16, track: "lvl2", code: "Module 16", shortTitle: "Crossroads Navigator",
+                title: "Chapter 16 • Crossroads Navigator: Penunjuk Arah & Rute Kota",
                 icon: "fa-signs-post",
                 goal: "Memberikan dan memahami petunjuk arah di jalan raya serta berkomunikasi seputar transportasi.",
                 wordBank: [
@@ -1795,8 +1795,8 @@
                 ]
             },
             {
-                id: 17, track: "lvl2", code: "Module 17", shortTitle: "Weather & Seasons",
-                title: "Weather & Seasons: Cerita Cuaca & Pergantian Musim",
+                id: 17, track: "lvl2", code: "Module 17", shortTitle: "Winds & Seasons",
+                title: "Chapter 17 • Winds & Seasons: Ramalan Cuaca & Musim Tropis",
                 icon: "fa-cloud-sun",
                 goal: "Membahas kondisi cuaca harian dan perbedaan musim (tropis maupun empat musim).",
                 wordBank: [
@@ -1850,8 +1850,8 @@
                 ]
             },
             {
-                id: 18, track: "lvl2", code: "Module 18", shortTitle: "Hobbies & Free Time",
-                title: "Hobbies & Free Time: Cerita Kesukaan di Akhir Pekan",
+                id: 18, track: "lvl2", code: "Module 18", shortTitle: "Lagoon Adventures",
+                title: "Chapter 18 • Lagoon Adventures: Hobi & Petualangan Akhir Pekan",
                 icon: "fa-person-swimming",
                 goal: "Menceritakan aktivitas kesukaan di waktu senggang menggunakan pola like / love / enjoy + Verb-ing.",
                 wordBank: [
@@ -1904,8 +1904,8 @@
                 ]
             },
             {
-                id: 19, track: "lvl2", code: "Module 19", shortTitle: "Health & Medical",
-                title: "Health & Medical: Menyampaikan Keluhan & Cari Obat",
+                id: 19, track: "lvl2", code: "Module 19", shortTitle: "Apothecary's Remedy",
+                title: "Chapter 19 • Apothecary's Remedy: Keluhan Medis & Ramuan Obat",
                 icon: "fa-kit-medical",
                 goal: "Menjelaskan keluhan sakit ringan, bagian tubuh yang terluka, dan meminta bantuan medis/obat.",
                 wordBank: [
@@ -1959,8 +1959,8 @@
                 ]
             },
             {
-                id: 20, track: "lvl2", code: "Module 20", shortTitle: "Home & Rooms",
-                title: "Home & Rooms: Nama Ruangan & Perabotan di Dalamnya",
+                id: 20, track: "lvl2", code: "Module 20", shortTitle: "Sanctuary Chambers",
+                title: "Chapter 20 • Sanctuary Chambers: Sudut Villa & Perabotan",
                 icon: "fa-couch",
                 goal: "Mengenal nama ruangan dan perabotan di dalam rumah atau kamar penginapan.",
                 wordBank: [
@@ -2015,8 +2015,8 @@
                 ]
             },
             {
-                id: 21, track: "lvl2", code: "Module 21", shortTitle: "Social Etiquette",
-                title: "Social Etiquette: Etika Basa-Basi, Privasi & Uang Tip",
+                id: 21, track: "lvl2", code: "Module 21", shortTitle: "Diplomat's Trial (Boss)",
+                title: "Chapter 21 • Diplomat's Trial (Boss): Etika Basa-Basi & Kehormatan",
                 icon: "fa-comments",
                 goal: "Memahami etika budaya penutur bahasa Inggris dalam hal basa-basi (small talk), kesopanan, dan budaya memberi tip.",
                 wordBank: [
@@ -2069,8 +2069,8 @@
             },
  // ================= TAHAP 3: STORIES, PLANS & COMPARISONS (22-29) =================
             {
-                id: 22, track: "lvl3", code: "Module 22", shortTitle: "Talking Future",
-                title: "Talking Future: Rencana Terjadwal vs Janji Spontan",
+                id: 22, track: "lvl3", code: "Module 22", shortTitle: "Oracle of Destiny",
+                title: "Chapter 22 • Oracle of Destiny: Rencana Matang vs Janji Spontan",
                 icon: "fa-calendar-days",
                 goal: "Membedakan cara menyatakan rencana matang (going to / present continuous) dan keputusan spontan/janji (will).",
                 wordBank: [
@@ -2123,8 +2123,8 @@
                 ]
             },
             {
-                id: 23, track: "lvl3", code: "Module 23", shortTitle: "Talking Past",
-                title: "Talking Past: Berbagi Cerita Masa Lalu dengan Verb 2",
+                id: 23, track: "lvl3", code: "Module 23", shortTitle: "Scrolls of the Past",
+                title: "Chapter 23 • Scrolls of the Past: Hikayat Masa Lalu dengan Verb 2",
                 icon: "fa-clock-rotate-left",
                 goal: "Menceritakan kejadian yang sudah selesai di masa lalu menggunakan kata kerja bentuk kedua (Verb 2).",
                 wordBank: [
@@ -2180,8 +2180,8 @@
                 ]
             },
             {
-                id: 24, track: "lvl3", code: "Module 24", shortTitle: "Past Moments",
-                title: "Past Moments: Merangkai Alur Cerita dengan When & While",
+                id: 24, track: "lvl3", code: "Module 24", shortTitle: "River of Memories",
+                title: "Chapter 24 • River of Memories: Alur Cerita When & While",
                 icon: "fa-timeline",
                 goal: "Menceritakan aktivitas yang sedang berlangsung di masa lampau ketika kejadian lain menyela.",
                 wordBank: [
@@ -2233,8 +2233,8 @@
                 ]
             },
             {
-                id: 25, track: "lvl3", code: "Module 25", shortTitle: "Counting Things",
-                title: "Counting Things: Beda Much, Many, Few & Little",
+                id: 25, track: "lvl3", code: "Module 25", shortTitle: "Quartermaster's Scale",
+                title: "Chapter 25 • Quartermaster's Scale: Takaran Much, Many, Few & Little",
                 icon: "fa-cubes-stacked",
                 goal: "Menyatakan jumlah benda yang bisa dihitung (countable) dan tidak bisa dihitung (uncountable) secara tepat.",
                 wordBank: [
@@ -2286,8 +2286,8 @@
                 ]
             },
             {
-                id: 26, track: "lvl3", code: "Module 26", shortTitle: "Comparing Choices",
-                title: "Comparing Choices: Menyatakan Lebih Baik & Paling Unggul",
+                id: 26, track: "lvl3", code: "Module 26", shortTitle: "Twin Peaks Duel",
+                title: "Chapter 26 • Twin Peaks Duel: Membandingkan Pilihan Terbaik",
                 icon: "fa-ranking-star",
                 goal: "Membandingkan dua hal (lebih...) dan menyatakan tingkat tertinggi (paling...).",
                 wordBank: [
@@ -2343,8 +2343,8 @@
                 ]
             },
             {
-                id: 27, track: "lvl3", code: "Module 27", shortTitle: "Movement & Timing",
-                title: "Movement & Timing: Tepat Waktu & Arah Naik-Turun Kendaraan",
+                id: 27, track: "lvl3", code: "Module 27", shortTitle: "Voyager's Passage",
+                title: "Chapter 27 • Voyager's Passage: Ketepatan Waktu & Transportasi",
                 icon: "fa-right-to-bracket",
                 goal: "Menguasai penggunaan in, on, at tingkat lanjut termasuk preposisi arah dan perpindahan gerak (into, out of, get on, get in).",
                 wordBank: [
@@ -2398,8 +2398,8 @@
                 ]
             },
             {
-                id: 28, track: "lvl3", code: "Module 28", shortTitle: "Giving Advice",
-                title: "Giving Advice: Aturan Wajib, Saran Ramah & Permintaan Halus",
+                id: 28, track: "lvl3", code: "Module 28", shortTitle: "Sage's Counsel",
+                title: "Chapter 28 • Sage's Counsel: Aturan Wajib, Saran & Permintaan",
                 icon: "fa-scale-balanced",
                 goal: "Menyatakan aturan wajib (must), memberikan saran terbaik (should), dan meminta izin/kemungkinan secara sangat sopan (could).",
                 wordBank: [
@@ -2451,8 +2451,8 @@
                 ]
             },
             {
-                id: 29, track: "lvl3", code: "Module 29", shortTitle: "Experiences",
-                title: "Experiences: Menceritakan Pengalaman & Hasil Pekerjaan",
+                id: 29, track: "lvl3", code: "Module 29", shortTitle: "Eternal Odyssey (Boss)",
+                title: "Chapter 29 • Eternal Odyssey (Boss): Jejak Pengalaman & Pencapaian",
                 icon: "fa-check-double",
                 goal: "Menceritakan pengalaman hidup (pernah/belum pernah) dan tindakan yang baru saja selesai dan hasilnya masih terasa sekarang.",
                 wordBank: [
@@ -2508,8 +2508,8 @@
 
             // ================= TAHAP 4: PRO FLUENCY & SURVIVAL BOOSTERS (30-36) =================
             {
-                id: 30, track: "lvl4", code: "Module 30", shortTitle: "Essential Words",
-                title: "Essential Words: 30 Kosakata Inti Percakapan Harian",
+                id: 30, track: "lvl4", code: "Module 30", shortTitle: "Core Lexicon Vault",
+                title: "Chapter 30 • Core Lexicon Vault: 30 Kosakata Inti Petualang",
                 icon: "fa-star",
                 goal: "Menguasai 30 kata kerja, kata benda, dan kata keterangan paling sering muncul dalam percakapan nyata sehari-hari.",
                 wordBank: [
@@ -2568,8 +2568,8 @@
                 ]
             },
             {
-                id: 31, track: "lvl4", code: "Module 31", shortTitle: "Clarifying Talk",
-                title: "Clarifying Talk: Cara Sopan Minta Pengulangan Bicara",
+                id: 31, track: "lvl4", code: "Module 31", shortTitle: "Echoes of Clarity",
+                title: "Chapter 31 • Echoes of Clarity: Seni Meminta Pengulangan Bicara",
                 icon: "fa-life-ring",
                 goal: "Tetap tenang, sopan, dan profesional ketika lawan bicara berbicara terlalu cepat atau menggunakan kosakata yang tidak dimengerti.",
                 wordBank: [
@@ -2622,8 +2622,8 @@
                 ]
             },
             {
-                id: 32, track: "lvl4", code: "Module 32", shortTitle: "Travel Rescue",
-                title: "Travel Rescue: Solusi Telat, Ubah Jadwal & Barang Hilang",
+                id: 32, track: "lvl4", code: "Module 32", shortTitle: "Rescue Expedition",
+                title: "Chapter 32 • Rescue Expedition: Solusi Telat, Jadwal & Barang Hilang",
                 icon: "fa-suitcase-rolling",
                 goal: "Menangani situasi darurat perjalanan seperti keterlambatan transportasi, perubahan jadwal (reschedule), dan kehilangan barang saat bepergian.",
                 wordBank: [
@@ -2678,8 +2678,8 @@
                 ]
             },
             {
-                id: 33, track: "lvl4", code: "Module 33", shortTitle: "Natural English",
-                title: "Natural English: Hindari Jebakan Terjemahan Kaku",
+                id: 33, track: "lvl4", code: "Module 33", shortTitle: "Native Tongue Flow",
+                title: "Chapter 33 • Native Tongue Flow: Bebas Terjemahan Kaku",
                 icon: "fa-triangle-exclamation",
                 goal: "Menghindari kesalahan terjemahan langsung dari bahasa Indonesia ke bahasa Inggris agar terdengar lebih natural.",
                 wordBank: [
@@ -2735,8 +2735,8 @@
                 ]
             },
             {
-                id: 34, track: "lvl4", code: "Module 34", shortTitle: "Numbers & Currency",
-                title: "Numbers & Currency: Membaca Harga Rupiah & Mata Uang Asing",
+                id: 34, track: "lvl4", code: "Module 34", shortTitle: "Treasury of Coins",
+                title: "Chapter 34 • Treasury of Coins: Nominal Rupiah & Valuta Asing",
                 icon: "fa-coins",
                 goal: "Membaca angka ratusan, ribuan, dan jutaan Rupiah dengan lancar serta membantu tamu soal penukaran mata uang asing.",
                 wordBank: [
@@ -2790,8 +2790,8 @@
                 ]
             },
             {
-                id: 35, track: "lvl4", code: "Module 35", shortTitle: "Phone & Messages",
-                title: "Phone & Messages: Etika Telepon & Pesan WhatsApp Sopan",
+                id: 35, track: "lvl4", code: "Module 35", shortTitle: "Herald's Signal",
+                title: "Chapter 35 • Herald's Signal: Etika Telepon & Pesan Resmi",
                 icon: "fa-phone-volume",
                 goal: "Mengangkat telepon dengan salam profesional, meminta penelepon menunggu, dan menulis pesan singkat yang jelas.",
                 wordBank: [
@@ -2844,8 +2844,8 @@
                 ]
             },
             {
-                id: 36, track: "lvl4", code: "Module 36", shortTitle: "Opinions & Reasons",
-                title: "Opinions & Reasons: Menyampaikan Pendapat & Alasan Logis",
+                id: 36, track: "lvl4", code: "Module 36", shortTitle: "Grandmaster's Throne (Boss)",
+                title: "Chapter 36 • Grandmaster's Throne (Boss): Takhta Pendapat & Logika",
                 icon: "fa-lightbulb",
                 goal: "Mengungkapkan pendapat pribadi dengan sopan serta menghubungkan ide menggunakan kata sambung (because, so, however).",
                 wordBank: [
@@ -3168,10 +3168,11 @@
             return true;
         }
 
-        // ================= HTML5 <AUDIO> BGM CONTROLLER =================
+        // ================= HTML5 <AUDIO> AUTO-PLAY BGM CONTROLLER =================
         let bgmRuntime = {
-            enabled: false,
-            mode: "overworld"
+            enabled: true,
+            mode: "overworld",
+            unlocked: false
         };
 
         function getBgmElements() {
@@ -3181,11 +3182,9 @@
             };
         }
 
-        function toggleBgmMusic() {
-            bgmRuntime.enabled = !bgmRuntime.enabled;
+        function syncBgmButtonIcons() {
             const icon = document.getElementById("bgm-icon");
             const btn = document.getElementById("btn-bgm-toggle");
-
             const iconMob = document.getElementById("bgm-icon-mob");
             const btnMob = document.getElementById("btn-bgm-toggle-mob");
             if (bgmRuntime.enabled) {
@@ -3193,12 +3192,21 @@
                 if (btn) btn.classList.add("border-amber-400/60");
                 if (iconMob) iconMob.className = "fa-solid fa-volume-high text-amber-300";
                 if (btnMob) btnMob.classList.add("border-amber-400/60");
-                startBgmTrack(bgmRuntime.mode);
             } else {
                 if (icon) icon.className = "fa-solid fa-volume-xmark text-stone-400";
                 if (btn) btn.classList.remove("border-amber-400/60");
                 if (iconMob) iconMob.className = "fa-solid fa-volume-xmark text-stone-400";
                 if (btnMob) btnMob.classList.remove("border-amber-400/60");
+            }
+        }
+
+        function toggleBgmMusic() {
+            bgmRuntime.enabled = !bgmRuntime.enabled;
+            bgmRuntime.unlocked = true;
+            syncBgmButtonIcons();
+            if (bgmRuntime.enabled) {
+                startBgmTrack(bgmRuntime.mode, true);
+            } else {
                 stopBgmTrack();
                 showRpgToast("🔇 Musik Latar Dimatikan");
             }
@@ -3213,7 +3221,7 @@
             });
         }
 
-        function startBgmTrack(mode) {
+        function startBgmTrack(mode, showToast = true) {
             bgmRuntime.mode = mode;
             const els = getBgmElements();
             const activeEl = mode === "battle" ? els.battle : els.overworld;
@@ -3230,10 +3238,30 @@
 
             activeEl.volume = 0.4;
             activeEl.play().then(() => {
-                showRpgToast(mode === "battle" ? "⚔️ Memutar: Heroic Age" : "🎵 Memutar: Folk Round");
-            }).catch((err) => {
-                console.warn("Audio playback error:", err);
-                showRpgToast("⚠️ Klik tombol Musik sekali lagi untuk memutar audio.");
+                bgmRuntime.unlocked = true;
+                syncBgmButtonIcons();
+                if (showToast) {
+                    showRpgToast(mode === "battle" ? "⚔️ Memutar: Heroic Age" : "🎵 Memutar: Folk Round");
+                }
+            }).catch(() => {
+                // Browser autoplay policy blocked unmuted audio before first gesture;
+                // it will automatically start on the very first tap/click anywhere on screen!
+            });
+        }
+
+        function setupAutoPlayUnlockOnFirstGesture() {
+            const unlockHandler = () => {
+                if (bgmRuntime.enabled && !bgmRuntime.unlocked) {
+                    startBgmTrack(bgmRuntime.mode, false);
+                }
+                if (bgmRuntime.unlocked) {
+                    ["pointerdown", "touchstart", "click", "keydown"].forEach((ev) => {
+                        window.removeEventListener(ev, unlockHandler);
+                    });
+                }
+            };
+            ["pointerdown", "touchstart", "click", "keydown"].forEach((ev) => {
+                window.addEventListener(ev, unlockHandler, { passive: true });
             });
         }
 
@@ -5839,6 +5867,8 @@
             renderChapterQuestList();
             checkNearbyNpc();
             startOverworldAnimationLoop();
+            setupAutoPlayUnlockOnFirstGesture();
+            startBgmTrack("overworld", false);
             prefetchChapterQuestSilently(rpgState.activeChapter);
 
             setInterval(updateStaminaCountdownUi, 1000);
